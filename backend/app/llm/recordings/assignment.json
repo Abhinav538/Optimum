@@ -1,0 +1,238 @@
+{
+  "example_id": "assignment",
+  "prompt": "Assign four engineers to four features so that each engineer builds exactly one feature and every feature gets exactly one engineer. Estimated days of work: Ana would need 9 days for Search, 2 for Checkout, 7 for Profile and 8 for Reports; Ben 6, 4, 3 and 7; Chen 5, 8, 1 and 8; Dana 7, 6, 9 and 4. Minimize the total days of work.",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "recorded_at": "2026-12-14T19:03:17Z",
+  "attempts": 1,
+  "elapsed_ms": 9364.0,
+  "usage": {
+    "input_tokens": 156,
+    "output_tokens": 1179,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 9307
+  },
+  "output": {
+    "kind": "model",
+    "message": "",
+    "model": {
+      "name": "Engineer feature assignment",
+      "summary": "Assign each of four engineers to exactly one of four features so that every feature is covered and the total estimated days of work is minimized.",
+      "sets": [
+        {
+          "name": "Engineers",
+          "label": "Engineers",
+          "elements": [
+            "Ana",
+            "Ben",
+            "Chen",
+            "Dana"
+          ]
+        },
+        {
+          "name": "Features",
+          "label": "Features",
+          "elements": [
+            "Search",
+            "Checkout",
+            "Profile",
+            "Reports"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "days",
+          "label": "Estimated days of work",
+          "unit": "days",
+          "index_sets": [
+            "Engineers",
+            "Features"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Ana",
+                "Search"
+              ],
+              "value": 9
+            },
+            {
+              "key": [
+                "Ana",
+                "Checkout"
+              ],
+              "value": 2
+            },
+            {
+              "key": [
+                "Ana",
+                "Profile"
+              ],
+              "value": 7
+            },
+            {
+              "key": [
+                "Ana",
+                "Reports"
+              ],
+              "value": 8
+            },
+            {
+              "key": [
+                "Ben",
+                "Search"
+              ],
+              "value": 6
+            },
+            {
+              "key": [
+                "Ben",
+                "Checkout"
+              ],
+              "value": 4
+            },
+            {
+              "key": [
+                "Ben",
+                "Profile"
+              ],
+              "value": 3
+            },
+            {
+              "key": [
+                "Ben",
+                "Reports"
+              ],
+              "value": 7
+            },
+            {
+              "key": [
+                "Chen",
+                "Search"
+              ],
+              "value": 5
+            },
+            {
+              "key": [
+                "Chen",
+                "Checkout"
+              ],
+              "value": 8
+            },
+            {
+              "key": [
+                "Chen",
+                "Profile"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Chen",
+                "Reports"
+              ],
+              "value": 8
+            },
+            {
+              "key": [
+                "Dana",
+                "Search"
+              ],
+              "value": 7
+            },
+            {
+              "key": [
+                "Dana",
+                "Checkout"
+              ],
+              "value": 6
+            },
+            {
+              "key": [
+                "Dana",
+                "Profile"
+              ],
+              "value": 9
+            },
+            {
+              "key": [
+                "Dana",
+                "Reports"
+              ],
+              "value": 4
+            }
+          ],
+          "source_text": "Ana would need 9 days for Search, 2 for Checkout, 7 for Profile and 8 for Reports; Ben 6, 4, 3 and 7; Chen 5, 8, 1 and 8; Dana 7, 6, 9 and 4"
+        },
+        {
+          "name": "features_per_engineer",
+          "label": "Features per engineer",
+          "unit": "features",
+          "index_sets": [],
+          "value": 1,
+          "entries": [],
+          "source_text": "exactly one feature"
+        },
+        {
+          "name": "engineers_per_feature",
+          "label": "Engineers per feature",
+          "unit": "engineers",
+          "index_sets": [],
+          "value": 1,
+          "entries": [],
+          "source_text": "exactly one engineer"
+        }
+      ],
+      "variables": [
+        {
+          "name": "assign",
+          "label": "Engineer assigned to feature",
+          "unit": "",
+          "index_sets": [
+            "Engineers",
+            "Features"
+          ],
+          "domain": "binary",
+          "nonnegative": true
+        }
+      ],
+      "objective": {
+        "sense": "minimize",
+        "name": "Total days of work",
+        "unit": "days",
+        "expression": "sum(e in Engineers, f in Features: days[e,f] * assign[e,f])"
+      },
+      "constraints": [
+        {
+          "id": "one_feature_each",
+          "name": "Features per engineer",
+          "forall": "e in Engineers",
+          "lhs": "sum(f in Features: assign[e,f])",
+          "sense": "==",
+          "rhs": "features_per_engineer",
+          "explanation": "Each engineer builds exactly 1 feature.",
+          "source_text": "each engineer builds exactly one feature"
+        },
+        {
+          "id": "one_engineer_each",
+          "name": "Engineers per feature",
+          "forall": "f in Features",
+          "lhs": "sum(e in Engineers: assign[e,f])",
+          "sense": "==",
+          "rhs": "engineers_per_feature",
+          "explanation": "Each feature gets exactly 1 engineer.",
+          "source_text": "every feature gets exactly one engineer"
+        }
+      ],
+      "assumptions": [
+        "The estimated days for each engineer and feature do not change with the rest of the assignment.",
+        "Total work is measured as the sum of the assigned engineers' days, not elapsed calendar time."
+      ],
+      "missing_info": []
+    }
+  },
+  "repaired_issues": []
+}

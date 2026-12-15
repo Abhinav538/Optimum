@@ -1,0 +1,283 @@
+{
+  "example_id": "capital_budgeting",
+  "prompt": "We have six candidate projects for the next two years. Automation has a net present value of $90k and needs $50k in year 1 and $20k in year 2; the new plant $140k NPV, $80k and $60k; the ERP upgrade $50k NPV, $30k and $20k; the solar roof $40k NPV, $35k and nothing in year 2; fleet electrification $70k NPV, $40k and $40k; and the R&D lab $60k NPV, $20k and $50k. The capital budget is $150k in year 1 and $120k in year 2. The ERP upgrade only makes sense if automation is also funded, and the new plant and the R&D lab compete for the same site, so at most one of them can go ahead. Projects cannot be partially funded. Which projects maximize total NPV?",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "recorded_at": "2026-12-14T19:03:17Z",
+  "attempts": 1,
+  "elapsed_ms": 10675.0,
+  "usage": {
+    "input_tokens": 268,
+    "output_tokens": 1441,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 9307
+  },
+  "output": {
+    "kind": "model",
+    "message": "",
+    "model": {
+      "name": "Capital project selection",
+      "summary": "Choose which of six candidate projects to fund to maximize total NPV within the year 1 and year 2 capital budgets, respecting the dependency and site conflict.",
+      "sets": [
+        {
+          "name": "Projects",
+          "label": "Candidate projects",
+          "elements": [
+            "Automation",
+            "New plant",
+            "ERP upgrade",
+            "Solar roof",
+            "Fleet electrification",
+            "R&D lab"
+          ]
+        },
+        {
+          "name": "Years",
+          "label": "Budget years",
+          "elements": [
+            "Year 1",
+            "Year 2"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "npv",
+          "label": "Net present value per project",
+          "unit": "$k",
+          "index_sets": [
+            "Projects"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Automation"
+              ],
+              "value": 90
+            },
+            {
+              "key": [
+                "New plant"
+              ],
+              "value": 140
+            },
+            {
+              "key": [
+                "ERP upgrade"
+              ],
+              "value": 50
+            },
+            {
+              "key": [
+                "Solar roof"
+              ],
+              "value": 40
+            },
+            {
+              "key": [
+                "Fleet electrification"
+              ],
+              "value": 70
+            },
+            {
+              "key": [
+                "R&D lab"
+              ],
+              "value": 60
+            }
+          ],
+          "source_text": "net present value"
+        },
+        {
+          "name": "capital_need",
+          "label": "Capital needed per project and year",
+          "unit": "$k",
+          "index_sets": [
+            "Projects",
+            "Years"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Automation",
+                "Year 1"
+              ],
+              "value": 50
+            },
+            {
+              "key": [
+                "Automation",
+                "Year 2"
+              ],
+              "value": 20
+            },
+            {
+              "key": [
+                "New plant",
+                "Year 1"
+              ],
+              "value": 80
+            },
+            {
+              "key": [
+                "New plant",
+                "Year 2"
+              ],
+              "value": 60
+            },
+            {
+              "key": [
+                "ERP upgrade",
+                "Year 1"
+              ],
+              "value": 30
+            },
+            {
+              "key": [
+                "ERP upgrade",
+                "Year 2"
+              ],
+              "value": 20
+            },
+            {
+              "key": [
+                "Solar roof",
+                "Year 1"
+              ],
+              "value": 35
+            },
+            {
+              "key": [
+                "Solar roof",
+                "Year 2"
+              ],
+              "value": 0
+            },
+            {
+              "key": [
+                "Fleet electrification",
+                "Year 1"
+              ],
+              "value": 40
+            },
+            {
+              "key": [
+                "Fleet electrification",
+                "Year 2"
+              ],
+              "value": 40
+            },
+            {
+              "key": [
+                "R&D lab",
+                "Year 1"
+              ],
+              "value": 20
+            },
+            {
+              "key": [
+                "R&D lab",
+                "Year 2"
+              ],
+              "value": 50
+            }
+          ],
+          "source_text": "needs $50k in year 1 and $20k in year 2"
+        },
+        {
+          "name": "budget",
+          "label": "Capital budget",
+          "unit": "$k",
+          "index_sets": [
+            "Years"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Year 1"
+              ],
+              "value": 150
+            },
+            {
+              "key": [
+                "Year 2"
+              ],
+              "value": 120
+            }
+          ],
+          "source_text": "$150k in year 1 and $120k in year 2"
+        },
+        {
+          "name": "max_site_projects",
+          "label": "Site capacity",
+          "unit": "projects",
+          "index_sets": [],
+          "value": 1,
+          "entries": [],
+          "source_text": "at most one of them"
+        }
+      ],
+      "variables": [
+        {
+          "name": "fund",
+          "label": "Fund project",
+          "unit": "",
+          "index_sets": [
+            "Projects"
+          ],
+          "domain": "binary",
+          "nonnegative": true
+        }
+      ],
+      "objective": {
+        "sense": "maximize",
+        "name": "Total NPV",
+        "unit": "$k",
+        "expression": "sum(p in Projects: npv[p] * fund[p])"
+      },
+      "constraints": [
+        {
+          "id": "capital_budget",
+          "name": "Capital budget",
+          "forall": "t in Years",
+          "lhs": "sum(p in Projects: capital_need[p,t] * fund[p])",
+          "sense": "<=",
+          "rhs": "budget[t]",
+          "explanation": "Capital needed by funded projects cannot exceed the $150k budget in year 1 or the $120k budget in year 2.",
+          "source_text": "The capital budget is $150k in year 1 and $120k in year 2"
+        },
+        {
+          "id": "erp_needs_automation",
+          "name": "ERP requires automation",
+          "forall": "",
+          "lhs": "fund['ERP upgrade']",
+          "sense": "<=",
+          "rhs": "fund['Automation']",
+          "explanation": "The ERP upgrade can be funded only if automation is also funded.",
+          "source_text": "The ERP upgrade only makes sense if automation is also funded"
+        },
+        {
+          "id": "site_conflict",
+          "name": "Site capacity",
+          "forall": "",
+          "lhs": "fund['New plant'] + fund['R&D lab']",
+          "sense": "<=",
+          "rhs": "max_site_projects",
+          "explanation": "The new plant and the R&D lab share the same site, so at most 1 of them can go ahead.",
+          "source_text": "at most one of them can go ahead"
+        }
+      ],
+      "assumptions": [
+        "All amounts are in thousands of dollars.",
+        "Unspent budget in year 1 cannot be carried over to year 2.",
+        "Each project's NPV is independent of which other projects are funded."
+      ],
+      "missing_info": []
+    }
+  },
+  "repaired_issues": []
+}

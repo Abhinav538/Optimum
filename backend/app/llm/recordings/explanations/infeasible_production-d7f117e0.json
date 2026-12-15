@@ -1,0 +1,91 @@
+{
+  "example_id": "infeasible_production",
+  "facts_hash": "d7f117e0f225ddf8",
+  "topic": "diagnosis",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:07:54+00:00",
+  "attempts": 1,
+  "elapsed_ms": 2004.0,
+  "usage": {
+    "input_tokens": 795,
+    "output_tokens": 125,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2443
+  },
+  "text": "The workshop cannot meet both minimum orders within its carpentry time: building at least 30 chairs and 25 tables takes more than the 160 carpentry hours available, so no plan works. The smallest fix is to raise carpentry hours to 185. Alternatively, lower the table minimum to 20 tables, or the chair minimum to 17 chairs.",
+  "facts": {
+    "problem": "Workshop chairs and tables",
+    "goal": "maximize Profit",
+    "objective_unit": "$",
+    "status": "infeasible",
+    "decisions": [
+      {
+        "symbol": "x",
+        "name": "Chairs",
+        "unit": "chairs"
+      },
+      {
+        "symbol": "y",
+        "name": "Tables",
+        "unit": "tables"
+      }
+    ],
+    "solver_summary": "No plan satisfies every constraint. These 3 constraints cannot all hold at once: Available carpentry hours, Minimum chairs and Minimum tables. The smallest single change that fixes it: raise Available carpentry hours from 160 to 185 hours (+25).",
+    "conflicting_constraints": [
+      {
+        "name": "Available carpentry hours",
+        "rule": "2x + 5y ≤ 160",
+        "limit": "160 hours"
+      },
+      {
+        "name": "Minimum chairs",
+        "rule": "x ≥ 30",
+        "limit": "30 chairs"
+      },
+      {
+        "name": "Minimum tables",
+        "rule": "y ≥ 25",
+        "limit": "25 tables"
+      }
+    ],
+    "conflict_is_minimal": true,
+    "single_changes_that_fix_it": [
+      {
+        "change": "Raise Available carpentry hours from 160 to 185 hours (+25)",
+        "relative_size": "15.6%"
+      },
+      {
+        "change": "Lower Minimum tables from 25 to 20 tables (−5)",
+        "relative_size": "20%"
+      },
+      {
+        "change": "Lower Minimum chairs from 30 to 17 chairs (−13)",
+        "relative_size": "43.3%"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Available carpentry hours",
+        "value": "160 hours"
+      },
+      {
+        "name": "Minimum chairs",
+        "value": "30 chairs"
+      },
+      {
+        "name": "Minimum tables",
+        "value": "25 tables"
+      },
+      {
+        "name": "Profit per chair",
+        "value": "$45 per chair"
+      },
+      {
+        "name": "Profit per table",
+        "value": "$80 per table"
+      }
+    ]
+  }
+}

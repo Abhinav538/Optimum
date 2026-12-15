@@ -1,0 +1,113 @@
+{
+  "example_id": "knapsack",
+  "facts_hash": "6e21ee380aee9c51",
+  "topic": "solution",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:09:31+00:00",
+  "attempts": 1,
+  "elapsed_ms": 2200.0,
+  "usage": {
+    "input_tokens": 1196,
+    "output_tokens": 161,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2443
+  },
+  "text": "Load the Laptop, Camera kit, Medical supplies, Tablet and Audio gear parcels for $292 in delivery fees, leaving Drone parts, Books and Phone cases behind. The 20 kg payload limit is fully used and is what holds earnings back: as a rough estimate, each extra kg of capacity would be worth about $13 in fees, holding up to around 26 kg. Because parcels can only be loaded whole, these values are indicative only.",
+  "facts": {
+    "problem": "Drone cargo",
+    "goal": "maximize Delivery fees",
+    "objective_unit": "$",
+    "status": "optimal",
+    "objective_value": "$292",
+    "decisions": [
+      {
+        "symbol": "load[Laptop]",
+        "name": "Parcel loaded (Laptop)",
+        "value": "1",
+        "objective_coefficient": "$50",
+        "plan_stays_optimal_while_coefficient_is": "at least $39.43"
+      },
+      {
+        "symbol": "load[Camera kit]",
+        "name": "Parcel loaded (Camera kit)",
+        "value": "1",
+        "objective_coefficient": "$60",
+        "plan_stays_optimal_while_coefficient_is": "at least $52.57"
+      },
+      {
+        "symbol": "load[Medical supplies]",
+        "name": "Parcel loaded (Medical supplies)",
+        "value": "1",
+        "objective_coefficient": "$72",
+        "plan_stays_optimal_while_coefficient_is": "at least $65.71"
+      },
+      {
+        "symbol": "load[Tablet]",
+        "name": "Parcel loaded (Tablet)",
+        "value": "1",
+        "objective_coefficient": "$18",
+        "plan_stays_optimal_while_coefficient_is": "at least $13.14"
+      },
+      {
+        "symbol": "load[Audio gear]",
+        "name": "Parcel loaded (Audio gear)",
+        "value": "1",
+        "objective_coefficient": "$92",
+        "plan_stays_optimal_while_coefficient_is": "$77 to $93.33"
+      }
+    ],
+    "decisions_at_zero": 3,
+    "binding_limits": [
+      {
+        "name": "Payload limit",
+        "rule": "3·load[Laptop] + 4·load[Camera kit] + 5·load[Medical supplies] + 6·load[Drone parts] + 2·load[Books] + load[Tablet] + … ≤ 20",
+        "limit": "20 kg",
+        "used": "20 kg",
+        "objective_change_if_limit_rises_by_one": "+$13.14 per kg",
+        "that_change_holds_while_limit_is": "19 kg to 26 kg"
+      }
+    ],
+    "limits_with_room": [],
+    "about_these_values": "Every variable is integer, so these numbers come from the LP relaxation (integrality dropped). Its optimum (293.143) differs from the integer optimum (292), so treat them as indicative only.",
+    "parameters": [
+      {
+        "name": "Payload limit",
+        "value": "20 kg"
+      },
+      {
+        "name": "Delivery fee (Laptop)",
+        "value": "$50"
+      },
+      {
+        "name": "Delivery fee (Camera kit)",
+        "value": "$60"
+      },
+      {
+        "name": "Delivery fee (Medical supplies)",
+        "value": "$72"
+      },
+      {
+        "name": "Delivery fee (Drone parts)",
+        "value": "$80"
+      },
+      {
+        "name": "Delivery fee (Books)",
+        "value": "$22"
+      },
+      {
+        "name": "Delivery fee (Tablet)",
+        "value": "$18"
+      },
+      {
+        "name": "Delivery fee (Audio gear)",
+        "value": "$92"
+      },
+      {
+        "name": "Delivery fee (Phone cases)",
+        "value": "$20"
+      }
+    ]
+  }
+}

@@ -1,0 +1,35 @@
+# Formulates every benchmark prompt with Claude and grades the models (spends API credits).
+# Run it by hand from the Actions tab; it needs an ANTHROPIC_API_KEY repository secret.
+name: LLM benchmarks
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  claude:
+    name: Claude formulates the 15 benchmarks
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/pyproject.toml
+      - run: pip install -e ".[dev]"
+      - name: Grade Claude's models
+        run: optimum-bench llm --json llm-results.json >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: llm-results
+          path: backend/llm-results.json
+          if-no-files-found: ignore

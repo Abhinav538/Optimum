@@ -1,0 +1,174 @@
+{
+  "example_id": "assignment",
+  "facts_hash": "b0b3e1eb057099c5",
+  "topic": "solution",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:07:15+00:00",
+  "attempts": 1,
+  "elapsed_ms": 2161.0,
+  "usage": {
+    "input_tokens": 2419,
+    "output_tokens": 170,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2443
+  },
+  "text": "Assign Ana to Checkout, Ben to Search, Chen to Profile and Dana to Reports, for a total of 13 days of work. Every engineer takes exactly one feature and every feature gets exactly one engineer, so there is no slack anywhere. The plan is robust: Ana's Checkout estimate could rise to 6 days and Ben's Search estimate to 7 days before a different assignment would be better. The per-person value figures are only estimates here, since several equally valid readings exist.",
+  "facts": {
+    "problem": "Engineer feature assignment",
+    "goal": "minimize Total days of work",
+    "objective_unit": "days",
+    "status": "optimal",
+    "objective_value": "13 days",
+    "decisions": [
+      {
+        "symbol": "assign[Ana, Checkout]",
+        "name": "Engineer assigned to feature (Ana, Checkout)",
+        "value": "1",
+        "objective_coefficient": "2 days",
+        "plan_stays_optimal_while_coefficient_is": "at most 6 days"
+      },
+      {
+        "symbol": "assign[Ben, Search]",
+        "name": "Engineer assigned to feature (Ben, Search)",
+        "value": "1",
+        "objective_coefficient": "6 days",
+        "plan_stays_optimal_while_coefficient_is": "1 days to 7 days"
+      },
+      {
+        "symbol": "assign[Chen, Profile]",
+        "name": "Engineer assigned to feature (Chen, Profile)",
+        "value": "1",
+        "objective_coefficient": "1 days",
+        "plan_stays_optimal_while_coefficient_is": "at most 2 days"
+      },
+      {
+        "symbol": "assign[Dana, Reports]",
+        "name": "Engineer assigned to feature (Dana, Reports)",
+        "value": "1",
+        "objective_coefficient": "4 days",
+        "plan_stays_optimal_while_coefficient_is": "0 days to 5 days"
+      }
+    ],
+    "decisions_at_zero": 12,
+    "binding_limits": [
+      {
+        "name": "Features per engineer (Dana)",
+        "rule": "assign[Dana, Search] + assign[Dana, Checkout] + assign[Dana, Profile] + assign[Dana, Reports] = 1",
+        "limit": "1 features",
+        "used": "1 features",
+        "objective_change_if_limit_rises_by_one": "+4 days per feature",
+        "that_change_holds_while_limit_is": "exactly 1 features"
+      },
+      {
+        "name": "Features per engineer (Ben)",
+        "rule": "assign[Ben, Search] + assign[Ben, Checkout] + assign[Ben, Profile] + assign[Ben, Reports] = 1",
+        "limit": "1 features",
+        "used": "1 features",
+        "objective_change_if_limit_rises_by_one": "+3 days per feature",
+        "that_change_holds_while_limit_is": "exactly 1 features"
+      },
+      {
+        "name": "Engineers per feature (Search)",
+        "rule": "assign[Ana, Search] + assign[Ben, Search] + assign[Chen, Search] + assign[Dana, Search] = 1",
+        "limit": "1 engineers",
+        "used": "1 engineers",
+        "objective_change_if_limit_rises_by_one": "+3 days per engineer",
+        "that_change_holds_while_limit_is": "exactly 1 engineers"
+      },
+      {
+        "name": "Features per engineer (Ana)",
+        "rule": "assign[Ana, Search] + assign[Ana, Checkout] + assign[Ana, Profile] + assign[Ana, Reports] = 1",
+        "limit": "1 features",
+        "used": "1 features",
+        "objective_change_if_limit_rises_by_one": "+2 days per feature",
+        "that_change_holds_while_limit_is": "exactly 1 features"
+      },
+      {
+        "name": "Features per engineer (Chen)",
+        "rule": "assign[Chen, Search] + assign[Chen, Checkout] + assign[Chen, Profile] + assign[Chen, Reports] = 1",
+        "limit": "1 features",
+        "used": "1 features",
+        "objective_change_if_limit_rises_by_one": "+1 days per feature",
+        "that_change_holds_while_limit_is": "exactly 1 features"
+      },
+      {
+        "name": "Engineers per feature (Checkout)",
+        "rule": "assign[Ana, Checkout] + assign[Ben, Checkout] + assign[Chen, Checkout] + assign[Dana, Checkout] = 1",
+        "limit": "1 engineers",
+        "used": "1 engineers",
+        "objective_change_if_limit_rises_by_one": "0 days per engineer",
+        "that_change_holds_while_limit_is": "exactly 1 engineers"
+      },
+      {
+        "name": "Engineers per feature (Profile)",
+        "rule": "assign[Ana, Profile] + assign[Ben, Profile] + assign[Chen, Profile] + assign[Dana, Profile] = 1",
+        "limit": "1 engineers",
+        "used": "1 engineers",
+        "objective_change_if_limit_rises_by_one": "0 days per engineer",
+        "that_change_holds_while_limit_is": "exactly 1 engineers"
+      },
+      {
+        "name": "Engineers per feature (Reports)",
+        "rule": "assign[Ana, Reports] + assign[Ben, Reports] + assign[Chen, Reports] + assign[Dana, Reports] = 1",
+        "limit": "1 engineers",
+        "used": "1 engineers",
+        "objective_change_if_limit_rises_by_one": "0 days per engineer",
+        "that_change_holds_while_limit_is": "exactly 1 engineers"
+      }
+    ],
+    "limits_with_room": [],
+    "about_these_values": "Every variable is integer, so these numbers come from the LP relaxation (integrality dropped). It reaches the same optimum (13), so they describe the integer model near this solution. The optimum is degenerate: some shadow prices are one valid choice among several.",
+    "parameters": [
+      {
+        "name": "Features per engineer",
+        "value": "1 features"
+      },
+      {
+        "name": "Engineers per feature",
+        "value": "1 engineers"
+      },
+      {
+        "name": "Estimated days of work (Ana, Search)",
+        "value": "9 days"
+      },
+      {
+        "name": "Estimated days of work (Ana, Checkout)",
+        "value": "2 days"
+      },
+      {
+        "name": "Estimated days of work (Ana, Profile)",
+        "value": "7 days"
+      },
+      {
+        "name": "Estimated days of work (Ana, Reports)",
+        "value": "8 days"
+      },
+      {
+        "name": "Estimated days of work (Ben, Search)",
+        "value": "6 days"
+      },
+      {
+        "name": "Estimated days of work (Ben, Checkout)",
+        "value": "4 days"
+      },
+      {
+        "name": "Estimated days of work (Ben, Profile)",
+        "value": "3 days"
+      },
+      {
+        "name": "Estimated days of work (Ben, Reports)",
+        "value": "7 days"
+      },
+      {
+        "name": "Estimated days of work (Chen, Search)",
+        "value": "5 days"
+      },
+      {
+        "name": "Estimated days of work (Chen, Checkout)",
+        "value": "8 days"
+      }
+    ]
+  }
+}

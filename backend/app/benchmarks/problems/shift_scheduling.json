@@ -1,0 +1,51 @@
+{
+  "id": "shift_scheduling",
+  "title": "Shift scheduling",
+  "category": "Scheduling",
+  "tags": ["integer", "covering", "7 variables", "classic"],
+  "prompt": "A mail sorting center needs at least 17 employees on duty on Monday, 13 on Tuesday, 15 on Wednesday, 19 on Thursday, 14 on Friday, 16 on Saturday and 11 on Sunday. Every employee works five consecutive days and then has two days off, and the schedule repeats every week, so someone who starts on Friday works Friday through Tuesday. Employees can start their five-day stretch on any day of the week. What is the smallest number of employees that covers every day?",
+  "expected": {
+    "status": "optimal",
+    "objective": 23,
+    "reference": "Winston's post-office staffing problem: its LP relaxation needs 22⅓ employees, so no schedule uses fewer than 23; HiGHS and CP-SAT find one with 23."
+  },
+  "ir": {
+    "ir_version": "1.0",
+    "name": "Weekly staffing",
+    "summary": "Choose how many employees start their five-day work stretch on each day of the week so every day is covered, using as few employees as possible.",
+    "sets": [
+      {"name": "Days", "label": "Days", "elements": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]}
+    ],
+    "parameters": [
+      {"name": "required", "label": "Employees needed", "unit": "employees", "index_sets": ["Days"], "value": null,
+       "entries": [
+         {"key": ["Monday"], "value": 17}, {"key": ["Tuesday"], "value": 13}, {"key": ["Wednesday"], "value": 15}, {"key": ["Thursday"], "value": 19},
+         {"key": ["Friday"], "value": 14}, {"key": ["Saturday"], "value": 16}, {"key": ["Sunday"], "value": 11}
+       ],
+       "default": null, "source_text": "needs at least 17 employees on duty on Monday"},
+      {"name": "works", "label": "On duty (start day, day)", "unit": null, "index_sets": ["Days", "Days"], "value": null,
+       "entries": [
+         {"key": ["Monday", "Saturday"], "value": 0}, {"key": ["Monday", "Sunday"], "value": 0},
+         {"key": ["Tuesday", "Sunday"], "value": 0}, {"key": ["Tuesday", "Monday"], "value": 0},
+         {"key": ["Wednesday", "Monday"], "value": 0}, {"key": ["Wednesday", "Tuesday"], "value": 0},
+         {"key": ["Thursday", "Tuesday"], "value": 0}, {"key": ["Thursday", "Wednesday"], "value": 0},
+         {"key": ["Friday", "Wednesday"], "value": 0}, {"key": ["Friday", "Thursday"], "value": 0},
+         {"key": ["Saturday", "Thursday"], "value": 0}, {"key": ["Saturday", "Friday"], "value": 0},
+         {"key": ["Sunday", "Friday"], "value": 0}, {"key": ["Sunday", "Saturday"], "value": 0}
+       ],
+       "default": 1, "source_text": "Every employee works five consecutive days and then has two days off"}
+    ],
+    "variables": [
+      {"name": "start", "label": "Employees starting", "unit": "employees", "index_sets": ["Days"], "domain": "integer", "lower_bound": 0, "upper_bound": null}
+    ],
+    "objective": {"sense": "minimize", "name": "Employees", "unit": "employees",
+                  "expression": "sum(d in Days: start[d])"},
+    "constraints": [
+      {"id": "coverage", "name": "Daily coverage", "forall": "d in Days", "lhs": "sum(s in Days: works[s,d] * start[s])", "sense": ">=", "rhs": "required[d]",
+       "explanation": "Everyone whose five-day stretch includes a day is on duty that day, and together they must meet that day's requirement.",
+       "source_text": "Every employee works five consecutive days and then has two days off"}
+    ],
+    "assumptions": ["The weekly pattern repeats, so a stretch can wrap from Sunday into Monday.", "Employees are whole people."],
+    "missing_info": []
+  }
+}

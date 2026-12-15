@@ -1,0 +1,52 @@
+{
+  "id": "assignment",
+  "title": "Assignment",
+  "category": "Scheduling",
+  "tags": ["binary", "indexed", "16 variables", "matching"],
+  "prompt": "Assign four engineers to four features so that each engineer builds exactly one feature and every feature gets exactly one engineer. Estimated days of work: Ana would need 9 days for Search, 2 for Checkout, 7 for Profile and 8 for Reports; Ben 6, 4, 3 and 7; Chen 5, 8, 1 and 8; Dana 7, 6, 9 and 4. Minimize the total days of work.",
+  "expected": {
+    "status": "optimal",
+    "objective": 13,
+    "values": {
+      "assign[Ana, Checkout]": 1,
+      "assign[Ben, Search]": 1,
+      "assign[Chen, Profile]": 1,
+      "assign[Dana, Reports]": 1,
+      "assign[Ana, Search]": 0,
+      "assign[Ben, Profile]": 0
+    },
+    "reference": "Exhaustive check of all 24 one-to-one assignments: 13 days is the unique minimum (the next best takes 14)."
+  },
+  "ir": {
+    "ir_version": "1.0",
+    "name": "Engineer assignment",
+    "summary": "Match each engineer to exactly one feature, and each feature to exactly one engineer, so the total estimated days of work is as small as possible.",
+    "sets": [
+      {"name": "Engineers", "label": "Engineers", "elements": ["Ana", "Ben", "Chen", "Dana"]},
+      {"name": "Features", "label": "Features", "elements": ["Search", "Checkout", "Profile", "Reports"]}
+    ],
+    "parameters": [
+      {"name": "days", "label": "Estimated days", "unit": "days", "index_sets": ["Engineers", "Features"], "value": null,
+       "entries": [
+         {"key": ["Ana", "Search"], "value": 9}, {"key": ["Ana", "Checkout"], "value": 2}, {"key": ["Ana", "Profile"], "value": 7}, {"key": ["Ana", "Reports"], "value": 8},
+         {"key": ["Ben", "Search"], "value": 6}, {"key": ["Ben", "Checkout"], "value": 4}, {"key": ["Ben", "Profile"], "value": 3}, {"key": ["Ben", "Reports"], "value": 7},
+         {"key": ["Chen", "Search"], "value": 5}, {"key": ["Chen", "Checkout"], "value": 8}, {"key": ["Chen", "Profile"], "value": 1}, {"key": ["Chen", "Reports"], "value": 8},
+         {"key": ["Dana", "Search"], "value": 7}, {"key": ["Dana", "Checkout"], "value": 6}, {"key": ["Dana", "Profile"], "value": 9}, {"key": ["Dana", "Reports"], "value": 4}
+       ],
+       "default": null, "source_text": "Ana would need 9 days for Search, 2 for Checkout, 7 for Profile and 8 for Reports"}
+    ],
+    "variables": [
+      {"name": "assign", "label": "Assigned", "unit": null, "index_sets": ["Engineers", "Features"], "domain": "binary", "lower_bound": 0, "upper_bound": 1}
+    ],
+    "objective": {"sense": "minimize", "name": "Total days of work", "unit": "days",
+                  "expression": "sum(e in Engineers, f in Features: days[e,f] * assign[e,f])"},
+    "constraints": [
+      {"id": "one_feature_each", "name": "One feature per engineer", "forall": "e in Engineers", "lhs": "sum(f in Features: assign[e,f])", "sense": "==", "rhs": "1",
+       "explanation": "Every engineer builds exactly one feature.", "source_text": "each engineer builds exactly one feature"},
+      {"id": "one_engineer_each", "name": "One engineer per feature", "forall": "f in Features", "lhs": "sum(e in Engineers: assign[e,f])", "sense": "==", "rhs": "1",
+       "explanation": "Every feature is built by exactly one engineer.", "source_text": "every feature gets exactly one engineer"}
+    ],
+    "assumptions": ["An engineer's estimate does not depend on who builds the other features."],
+    "missing_info": []
+  }
+}

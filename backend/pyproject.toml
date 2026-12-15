@@ -1,0 +1,73 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "optimum-backend"
+version = "0.1.0"
+description = "Natural-language optimization IDE: English -> typed model IR -> Pyomo/HiGHS -> explained results."
+requires-python = ">=3.11"
+license = { text = "MIT" }
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.4",
+    "pyomo>=6.8",
+    "highspy>=1.8",
+    "ortools>=9.10",
+    "anthropic>=2.0",
+    "numpy>=1.26",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "httpx>=0.27",
+    "ruff>=0.6",
+    "mypy>=1.11",
+]
+
+[project.scripts]
+optimum-bench = "app.benchmarks.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["app"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -m 'not llm'"
+markers = [
+    "llm: calls the real Claude API (spends credits; excluded by default, run with -m llm)",
+    "slow: slower end-to-end tests (exported scripts in subprocesses)",
+]
+filterwarnings = [
+    "ignore::DeprecationWarning:pyomo.*",
+    # OR-Tools' SWIG bindings trip a Python 3.11+ import-time warning that we cannot fix.
+    "ignore:builtin type .* has no __module__ attribute:DeprecationWarning",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF", "N", "C4", "PT"]
+ignore = ["E501", "RUF001", "RUF002", "RUF003"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["N802", "PT011", "PT018"]
+
+[tool.mypy]
+python_version = "3.11"
+packages = ["app"]
+strict = true
+warn_unreachable = true
+disallow_any_generics = false
+ignore_missing_imports = true
+plugins = ["pydantic.mypy"]
+
+[[tool.mypy.overrides]]
+module = ["pyomo.*", "highspy.*", "ortools.*"]
+ignore_missing_imports = true
+follow_imports = "skip"

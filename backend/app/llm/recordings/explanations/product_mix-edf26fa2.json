@@ -1,0 +1,80 @@
+{
+  "example_id": "product_mix",
+  "facts_hash": "edf26fa26678d1fc",
+  "topic": "solution",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:06:57+00:00",
+  "attempts": 1,
+  "elapsed_ms": 2831.0,
+  "usage": {
+    "input_tokens": 760,
+    "output_tokens": 160,
+    "cache_creation_input_tokens": 2443,
+    "cache_read_input_tokens": 0
+  },
+  "text": "Make 60 units of Product A and 40 units of Product B for a profit of $3,600. Both production capacity and labor are fully used, so they hold profit back. By estimate, each extra unit of capacity would add about $20 of profit (while capacity stays between 80 and 160 units), and each extra labor hour about $10 (between 100 and 200 hours). The plan stays best as long as Product A earns $30 to $60 per unit and Product B $20 to $40.",
+  "facts": {
+    "problem": "Factory product mix",
+    "goal": "maximize Profit",
+    "objective_unit": "$",
+    "status": "optimal",
+    "objective_value": "$3,600",
+    "decisions": [
+      {
+        "symbol": "x",
+        "name": "Product A",
+        "value": "60 units",
+        "objective_coefficient": "$40 per unit",
+        "plan_stays_optimal_while_coefficient_is": "$30 per unit to $60 per unit"
+      },
+      {
+        "symbol": "y",
+        "name": "Product B",
+        "value": "40 units",
+        "objective_coefficient": "$30 per unit",
+        "plan_stays_optimal_while_coefficient_is": "$20 per unit to $40 per unit"
+      }
+    ],
+    "decisions_at_zero": 0,
+    "binding_limits": [
+      {
+        "name": "Production capacity",
+        "rule": "x + y ≤ 100",
+        "limit": "100 units",
+        "used": "100 units",
+        "objective_change_if_limit_rises_by_one": "+$20 per unit",
+        "that_change_holds_while_limit_is": "80 units to 160 units"
+      },
+      {
+        "name": "Available labor",
+        "rule": "2x + y ≤ 160",
+        "limit": "160 hours",
+        "used": "160 hours",
+        "objective_change_if_limit_rises_by_one": "+$10 per hour",
+        "that_change_holds_while_limit_is": "100 hours to 200 hours"
+      }
+    ],
+    "limits_with_room": [],
+    "about_these_values": "Every variable is integer, so these numbers come from the LP relaxation (integrality dropped). It reaches the same optimum (3,600), so they describe the integer model near this solution.",
+    "parameters": [
+      {
+        "name": "Production capacity",
+        "value": "100 units"
+      },
+      {
+        "name": "Available labor",
+        "value": "160 hours"
+      },
+      {
+        "name": "Profit per unit of Product A",
+        "value": "$40 per unit"
+      },
+      {
+        "name": "Profit per unit of Product B",
+        "value": "$30 per unit"
+      }
+    ]
+  }
+}

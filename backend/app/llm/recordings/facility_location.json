@@ -1,0 +1,375 @@
+{
+  "example_id": "facility_location",
+  "prompt": "A retailer is choosing which of four candidate distribution centers to open. Columbus would cost $120,000 a year to run and can handle 9,000 pallets a year; Memphis $100,000 and 8,000 pallets; Reno $90,000 and 6,000 pallets; Dallas $110,000 and 7,000 pallets. Five markets need pallets each year: New York 4,000, Chicago 3,000, Atlanta 3,500, Los Angeles 4,500 and Houston 2,500. Shipping costs per pallet are: from Columbus $8 to New York, $5 to Chicago, $9 to Atlanta, $30 to Los Angeles and $17 to Houston; from Memphis $14, $8, $6, $26 and $9; from Reno $32, $24, $30, $7 and $22; from Dallas $21, $13, $12, $19 and $4. Only open centers can ship. Which centers should open, and how should the markets be supplied, to minimize total yearly cost?",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "recorded_at": "2026-12-14T19:03:17Z",
+  "attempts": 1,
+  "elapsed_ms": 17645.0,
+  "usage": {
+    "input_tokens": 342,
+    "output_tokens": 2287,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 9307
+  },
+  "output": {
+    "kind": "model",
+    "message": "",
+    "model": {
+      "name": "Distribution center location",
+      "summary": "Decide which of four distribution centers to open and how many pallets each open center ships to each of five markets, so that total yearly operating and shipping cost is as low as possible.",
+      "sets": [
+        {
+          "name": "Centers",
+          "label": "Candidate distribution centers",
+          "elements": [
+            "Columbus",
+            "Memphis",
+            "Reno",
+            "Dallas"
+          ]
+        },
+        {
+          "name": "Markets",
+          "label": "Markets",
+          "elements": [
+            "New York",
+            "Chicago",
+            "Atlanta",
+            "Los Angeles",
+            "Houston"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "fixed_cost",
+          "label": "Yearly operating cost of a center",
+          "unit": "$/year",
+          "index_sets": [
+            "Centers"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Columbus"
+              ],
+              "value": 120000
+            },
+            {
+              "key": [
+                "Memphis"
+              ],
+              "value": 100000
+            },
+            {
+              "key": [
+                "Reno"
+              ],
+              "value": 90000
+            },
+            {
+              "key": [
+                "Dallas"
+              ],
+              "value": 110000
+            }
+          ],
+          "source_text": "Columbus would cost $120,000 a year to run"
+        },
+        {
+          "name": "capacity",
+          "label": "Center capacity",
+          "unit": "pallets/year",
+          "index_sets": [
+            "Centers"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Columbus"
+              ],
+              "value": 9000
+            },
+            {
+              "key": [
+                "Memphis"
+              ],
+              "value": 8000
+            },
+            {
+              "key": [
+                "Reno"
+              ],
+              "value": 6000
+            },
+            {
+              "key": [
+                "Dallas"
+              ],
+              "value": 7000
+            }
+          ],
+          "source_text": "can handle 9,000 pallets a year"
+        },
+        {
+          "name": "demand",
+          "label": "Market demand",
+          "unit": "pallets/year",
+          "index_sets": [
+            "Markets"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "New York"
+              ],
+              "value": 4000
+            },
+            {
+              "key": [
+                "Chicago"
+              ],
+              "value": 3000
+            },
+            {
+              "key": [
+                "Atlanta"
+              ],
+              "value": 3500
+            },
+            {
+              "key": [
+                "Los Angeles"
+              ],
+              "value": 4500
+            },
+            {
+              "key": [
+                "Houston"
+              ],
+              "value": 2500
+            }
+          ],
+          "source_text": "New York 4,000, Chicago 3,000, Atlanta 3,500, Los Angeles 4,500 and Houston 2,500"
+        },
+        {
+          "name": "ship_cost",
+          "label": "Shipping cost per pallet",
+          "unit": "$/pallet",
+          "index_sets": [
+            "Centers",
+            "Markets"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Columbus",
+                "New York"
+              ],
+              "value": 8
+            },
+            {
+              "key": [
+                "Columbus",
+                "Chicago"
+              ],
+              "value": 5
+            },
+            {
+              "key": [
+                "Columbus",
+                "Atlanta"
+              ],
+              "value": 9
+            },
+            {
+              "key": [
+                "Columbus",
+                "Los Angeles"
+              ],
+              "value": 30
+            },
+            {
+              "key": [
+                "Columbus",
+                "Houston"
+              ],
+              "value": 17
+            },
+            {
+              "key": [
+                "Memphis",
+                "New York"
+              ],
+              "value": 14
+            },
+            {
+              "key": [
+                "Memphis",
+                "Chicago"
+              ],
+              "value": 8
+            },
+            {
+              "key": [
+                "Memphis",
+                "Atlanta"
+              ],
+              "value": 6
+            },
+            {
+              "key": [
+                "Memphis",
+                "Los Angeles"
+              ],
+              "value": 26
+            },
+            {
+              "key": [
+                "Memphis",
+                "Houston"
+              ],
+              "value": 9
+            },
+            {
+              "key": [
+                "Reno",
+                "New York"
+              ],
+              "value": 32
+            },
+            {
+              "key": [
+                "Reno",
+                "Chicago"
+              ],
+              "value": 24
+            },
+            {
+              "key": [
+                "Reno",
+                "Atlanta"
+              ],
+              "value": 30
+            },
+            {
+              "key": [
+                "Reno",
+                "Los Angeles"
+              ],
+              "value": 7
+            },
+            {
+              "key": [
+                "Reno",
+                "Houston"
+              ],
+              "value": 22
+            },
+            {
+              "key": [
+                "Dallas",
+                "New York"
+              ],
+              "value": 21
+            },
+            {
+              "key": [
+                "Dallas",
+                "Chicago"
+              ],
+              "value": 13
+            },
+            {
+              "key": [
+                "Dallas",
+                "Atlanta"
+              ],
+              "value": 12
+            },
+            {
+              "key": [
+                "Dallas",
+                "Los Angeles"
+              ],
+              "value": 19
+            },
+            {
+              "key": [
+                "Dallas",
+                "Houston"
+              ],
+              "value": 4
+            }
+          ],
+          "source_text": "Shipping costs per pallet are"
+        }
+      ],
+      "variables": [
+        {
+          "name": "open",
+          "label": "Open center",
+          "unit": "",
+          "index_sets": [
+            "Centers"
+          ],
+          "domain": "binary",
+          "nonnegative": true
+        },
+        {
+          "name": "ship",
+          "label": "Pallets shipped",
+          "unit": "pallets/year",
+          "index_sets": [
+            "Centers",
+            "Markets"
+          ],
+          "domain": "continuous",
+          "nonnegative": true
+        }
+      ],
+      "objective": {
+        "sense": "minimize",
+        "name": "Total yearly cost",
+        "unit": "$/year",
+        "expression": "sum(i in Centers: fixed_cost[i] * open[i]) + sum(i in Centers, j in Markets: ship_cost[i,j] * ship[i,j])"
+      },
+      "constraints": [
+        {
+          "id": "market_demand",
+          "name": "Market demand",
+          "forall": "j in Markets",
+          "lhs": "sum(i in Centers: ship[i,j])",
+          "sense": ">=",
+          "rhs": "demand[j]",
+          "explanation": "Each market must receive its yearly need: 4,000 pallets for New York, 3,000 for Chicago, 3,500 for Atlanta, 4,500 for Los Angeles and 2,500 for Houston.",
+          "source_text": "Five markets need pallets each year"
+        },
+        {
+          "id": "center_capacity",
+          "name": "Center capacity",
+          "forall": "i in Centers",
+          "lhs": "sum(j in Markets: ship[i,j])",
+          "sense": "<=",
+          "rhs": "capacity[i] * open[i]",
+          "explanation": "An open center ships at most its capacity (9,000 pallets for Columbus, 8,000 for Memphis, 6,000 for Reno, 7,000 for Dallas), and a closed center ships nothing.",
+          "source_text": "Only open centers can ship"
+        }
+      ],
+      "assumptions": [
+        "Pallet flows are treated as divisible; with whole-number demands and capacities the optimal flows are typically whole numbers anyway.",
+        "Operating cost is paid in full for each open center regardless of how much it ships.",
+        "Shipping cost is proportional to the number of pallets shipped.",
+        "Any center may ship to any market."
+      ],
+      "missing_info": []
+    }
+  },
+  "repaired_issues": []
+}

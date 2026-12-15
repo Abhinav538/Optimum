@@ -1,0 +1,153 @@
+{
+  "example_id": "infeasible_production",
+  "prompt": "A workshop makes chairs and tables. Each chair earns $45 profit and takes 2 hours of carpentry; each table earns $80 and takes 5 hours. The workshop has 160 carpentry hours this week. Contracts require at least 30 chairs and 25 tables. Maximize profit.",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "recorded_at": "2026-12-14T19:03:17Z",
+  "attempts": 1,
+  "elapsed_ms": 9967.0,
+  "usage": {
+    "input_tokens": 112,
+    "output_tokens": 1195,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 9307
+  },
+  "output": {
+    "kind": "model",
+    "message": "",
+    "model": {
+      "name": "Workshop chairs and tables",
+      "summary": "Choose how many chairs and tables to make this week to maximize profit within the available carpentry hours while meeting contract minimums.",
+      "sets": [],
+      "parameters": [
+        {
+          "name": "profit_chair",
+          "label": "Profit per chair",
+          "unit": "$/chair",
+          "index_sets": [],
+          "value": 45,
+          "entries": [],
+          "source_text": "Each chair earns $45 profit"
+        },
+        {
+          "name": "profit_table",
+          "label": "Profit per table",
+          "unit": "$/table",
+          "index_sets": [],
+          "value": 80,
+          "entries": [],
+          "source_text": "each table earns $80"
+        },
+        {
+          "name": "carp_chair",
+          "label": "Carpentry hours per chair",
+          "unit": "hours/chair",
+          "index_sets": [],
+          "value": 2,
+          "entries": [],
+          "source_text": "takes 2 hours of carpentry"
+        },
+        {
+          "name": "carp_table",
+          "label": "Carpentry hours per table",
+          "unit": "hours/table",
+          "index_sets": [],
+          "value": 5,
+          "entries": [],
+          "source_text": "takes 5 hours"
+        },
+        {
+          "name": "carpentry_hours",
+          "label": "Available carpentry hours",
+          "unit": "hours",
+          "index_sets": [],
+          "value": 160,
+          "entries": [],
+          "source_text": "160 carpentry hours"
+        },
+        {
+          "name": "min_chairs",
+          "label": "Minimum chairs",
+          "unit": "chairs",
+          "index_sets": [],
+          "value": 30,
+          "entries": [],
+          "source_text": "at least 30 chairs"
+        },
+        {
+          "name": "min_tables",
+          "label": "Minimum tables",
+          "unit": "tables",
+          "index_sets": [],
+          "value": 25,
+          "entries": [],
+          "source_text": "25 tables"
+        }
+      ],
+      "variables": [
+        {
+          "name": "x",
+          "label": "Chairs",
+          "unit": "chairs",
+          "index_sets": [],
+          "domain": "integer",
+          "nonnegative": true
+        },
+        {
+          "name": "y",
+          "label": "Tables",
+          "unit": "tables",
+          "index_sets": [],
+          "domain": "integer",
+          "nonnegative": true
+        }
+      ],
+      "objective": {
+        "sense": "maximize",
+        "name": "Profit",
+        "unit": "$",
+        "expression": "profit_chair*x + profit_table*y"
+      },
+      "constraints": [
+        {
+          "id": "carpentry",
+          "name": "Available carpentry hours",
+          "forall": "",
+          "lhs": "carp_chair*x + carp_table*y",
+          "sense": "<=",
+          "rhs": "carpentry_hours",
+          "explanation": "Each chair needs 2 carpentry hours and each table 5; together they cannot use more than the 160 hours available this week.",
+          "source_text": "The workshop has 160 carpentry hours this week"
+        },
+        {
+          "id": "min_chair",
+          "name": "Minimum chairs",
+          "forall": "",
+          "lhs": "x",
+          "sense": ">=",
+          "rhs": "min_chairs",
+          "explanation": "Contracts require at least 30 chairs.",
+          "source_text": "at least 30 chairs"
+        },
+        {
+          "id": "min_table",
+          "name": "Minimum tables",
+          "forall": "",
+          "lhs": "y",
+          "sense": ">=",
+          "rhs": "min_tables",
+          "explanation": "Contracts require at least 25 tables.",
+          "source_text": "25 tables"
+        }
+      ],
+      "assumptions": [
+        "Chairs and tables are made in whole units.",
+        "Everything made earns the stated profit.",
+        "As stated, the contract minimums need 30×2 + 25×5 = 185 carpentry hours, more than the 160 available, so the model will be infeasible unless a number is adjusted."
+      ],
+      "missing_info": []
+    }
+  },
+  "repaired_issues": []
+}

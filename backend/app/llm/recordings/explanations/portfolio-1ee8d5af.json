@@ -1,0 +1,118 @@
+{
+  "example_id": "portfolio",
+  "facts_hash": "1ee8d5afd2a7d0d0",
+  "topic": "solution",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:09:48+00:00",
+  "attempts": 2,
+  "elapsed_ms": 4993.0,
+  "usage": {
+    "input_tokens": 3179,
+    "output_tokens": 341,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 4886
+  },
+  "text": "Put $162,500 in corporate bonds, $175,000 in dividend stocks and $162,500 in the real estate fund, with nothing in treasury bonds or growth stocks, for an expected return of $34,187.50 a year. The result is held back by investing the full $500,000, the average risk limit and the dividend stocks cap. Each extra dollar to invest would add about $0.03 of return, up to about $506,250, while loosening the risk limit by one unit would add $0.0125.",
+  "facts": {
+    "problem": "Fund allocation",
+    "goal": "maximize Expected annual return",
+    "objective_unit": "$",
+    "status": "optimal",
+    "objective_value": "$34,187.50",
+    "decisions": [
+      {
+        "symbol": "invest[Corporate bonds]",
+        "name": "Amount invested (Corporate bonds)",
+        "value": "$162,500",
+        "objective_coefficient": "$0.055 per $1",
+        "plan_stays_optimal_while_coefficient_is": "$0.0533 per $1 to $0.06 per $1"
+      },
+      {
+        "symbol": "invest[Dividend stocks]",
+        "name": "Amount invested (Dividend stocks)",
+        "value": "$175,000",
+        "objective_coefficient": "$0.07 per $1",
+        "plan_stays_optimal_while_coefficient_is": "at least $0.0675 per $1"
+      },
+      {
+        "symbol": "invest[Real estate fund]",
+        "name": "Amount invested (Real estate fund)",
+        "value": "$162,500",
+        "objective_coefficient": "$0.08 per $1",
+        "plan_stays_optimal_while_coefficient_is": "$0.0783 per $1 to $0.085 per $1"
+      }
+    ],
+    "decisions_at_zero": 2,
+    "binding_limits": [
+      {
+        "name": "Invest everything",
+        "rule": "invest[Treasury bonds] + invest[Corporate bonds] + invest[Dividend stocks] + invest[Growth stocks] + invest[Real estate fund] = 500,000",
+        "limit": "$500,000",
+        "used": "$500,000",
+        "objective_change_if_limit_rises_by_one": "+$0.03 per $1",
+        "that_change_holds_while_limit_is": "$493,750 to $506,250"
+      },
+      {
+        "name": "Average risk",
+        "rule": "invest[Treasury bonds] + 2·invest[Corporate bonds] + 3·invest[Dividend stocks] + 5·invest[Growth stocks] + 4·invest[Real estate fund] ≤ 1,500,000",
+        "limit": "1,500,000",
+        "used": "1,500,000",
+        "objective_change_if_limit_rises_by_one": "+$0.0125 per unit",
+        "that_change_holds_while_limit_is": "1,475,000 to 1,525,000"
+      },
+      {
+        "name": "Cap per fund (Dividend stocks)",
+        "rule": "invest[Dividend stocks] ≤ 175,000",
+        "limit": "175,000",
+        "used": "175,000",
+        "objective_change_if_limit_rises_by_one": "+$0.0025 per unit",
+        "that_change_holds_while_limit_is": "150,000 to 200,000"
+      }
+    ],
+    "limits_with_room": [
+      {
+        "name": "Cap per fund (Treasury bonds)",
+        "rule": "invest[Treasury bonds] ≤ 175,000",
+        "limit": "175,000",
+        "used": "0",
+        "margin": "175,000"
+      },
+      {
+        "name": "Cap per fund (Corporate bonds)",
+        "rule": "invest[Corporate bonds] ≤ 175,000",
+        "limit": "175,000",
+        "used": "162,500",
+        "margin": "12,500"
+      },
+      {
+        "name": "Cap per fund (Growth stocks)",
+        "rule": "invest[Growth stocks] ≤ 175,000",
+        "limit": "175,000",
+        "used": "0",
+        "margin": "175,000"
+      },
+      {
+        "name": "Cap per fund (Real estate fund)",
+        "rule": "invest[Real estate fund] ≤ 175,000",
+        "limit": "175,000",
+        "used": "162,500",
+        "margin": "12,500"
+      },
+      {
+        "name": "Minimum in bonds",
+        "rule": "invest[Treasury bonds] + invest[Corporate bonds] ≥ 150,000",
+        "limit": "150,000",
+        "used": "162,500",
+        "margin": "12,500"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Amount to invest",
+        "value": "$500,000"
+      }
+    ]
+  }
+}

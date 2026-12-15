@@ -1,0 +1,13 @@
+# Secrets never go into an image: settings are passed as environment variables.
+.env
+.env.*
+!.env.example
+
+.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+tests/
+scripts/

@@ -1,0 +1,62 @@
+{
+  "example_id": "unbounded_promotion",
+  "facts_hash": "d814619013f4914e",
+  "topic": "diagnosis",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:07:58+00:00",
+  "attempts": 1,
+  "elapsed_ms": 2512.0,
+  "usage": {
+    "input_tokens": 545,
+    "output_tokens": 172,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2443
+  },
+  "text": "As described, daily profit has no ceiling: the bakery could keep selling more cakes and cupcakes together, roughly one cake for every two cupcakes, and each such step adds $9 of profit without breaking any rule. The only requirement given is a minimum of 50 cupcakes a day, which sets a floor but no upper limit. To get a real plan, add the missing limits, such as oven or labor capacity, ingredient budget, or a cap on how many cakes and cupcakes customers will actually buy.",
+  "facts": {
+    "problem": "Bakery cake and cupcake sales",
+    "goal": "maximize Daily profit",
+    "objective_unit": "$",
+    "status": "unbounded",
+    "decisions": [
+      {
+        "symbol": "x",
+        "name": "Cakes sold per day",
+        "unit": "cakes"
+      },
+      {
+        "symbol": "y",
+        "name": "Cupcakes sold per day",
+        "unit": "cupcakes"
+      }
+    ],
+    "solver_summary": "Daily profit can increase without limit: increasing Cakes sold per day and Cupcakes sold per day together (in the ratio 0.5 : 1) never violates a constraint, and each step adds $9 to daily profit. The description probably leaves out a limit on Cakes sold per day and Cupcakes sold per day, such as a capacity, budget or demand cap.",
+    "direction_of_unlimited_improvement": [
+      {
+        "name": "Cakes sold per day",
+        "step": "0.5"
+      },
+      {
+        "name": "Cupcakes sold per day",
+        "step": "1"
+      }
+    ],
+    "objective_change_per_step": "$9",
+    "parameters": [
+      {
+        "name": "Minimum daily cupcake sales",
+        "value": "50 cupcakes"
+      },
+      {
+        "name": "Profit per cake",
+        "value": "$12 per cake"
+      },
+      {
+        "name": "Profit per cupcake",
+        "value": "$3 per cupcake"
+      }
+    ]
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "example_id": "infeasible_production",
+  "facts_hash": "c911f331ce1ed14f",
+  "topic": "diagnosis",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:07:56+00:00",
+  "attempts": 1,
+  "elapsed_ms": 1979.0,
+  "usage": {
+    "input_tokens": 771,
+    "output_tokens": 144,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2443
+  },
+  "text": "There is no workable plan because the 160 carpentry hours are not enough to build the 30 chairs and 25 tables that the contracts require. Chairs take 2 hours each and tables 5 hours each, so the contracts need more time than the workshop has. The smallest fix is to raise carpentry hours to 185. Alternatively, reduce the table contract to 20 tables, or the chair contract to 17 chairs.",
+  "facts": {
+    "problem": "Workshop contracts",
+    "goal": "maximize Profit",
+    "objective_unit": "$",
+    "status": "infeasible",
+    "decisions": [
+      {
+        "symbol": "x",
+        "name": "Chairs",
+        "unit": "chairs"
+      },
+      {
+        "symbol": "y",
+        "name": "Tables",
+        "unit": "tables"
+      }
+    ],
+    "solver_summary": "No plan satisfies every constraint. These 3 constraints cannot all hold at once: Carpentry hours, Chair contract and Table contract. The smallest single change that fixes it: raise Carpentry hours from 160 to 185 hours (+25).",
+    "conflicting_constraints": [
+      {
+        "name": "Carpentry hours",
+        "rule": "2x + 5y ≤ 160",
+        "limit": "160 hours"
+      },
+      {
+        "name": "Chair contract",
+        "rule": "x ≥ 30",
+        "limit": "30 chairs"
+      },
+      {
+        "name": "Table contract",
+        "rule": "y ≥ 25",
+        "limit": "25 tables"
+      }
+    ],
+    "conflict_is_minimal": true,
+    "single_changes_that_fix_it": [
+      {
+        "change": "Raise Carpentry hours from 160 to 185 hours (+25)",
+        "relative_size": "15.6%"
+      },
+      {
+        "change": "Lower Table contract from 25 to 20 tables (−5)",
+        "relative_size": "20%"
+      },
+      {
+        "change": "Lower Chair contract from 30 to 17 chairs (−13)",
+        "relative_size": "43.3%"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Carpentry hours",
+        "value": "160 hours"
+      },
+      {
+        "name": "Chair contract",
+        "value": "30 chairs"
+      },
+      {
+        "name": "Table contract",
+        "value": "25 tables"
+      },
+      {
+        "name": "Profit per chair",
+        "value": "$45 per chair"
+      },
+      {
+        "name": "Profit per table",
+        "value": "$80 per table"
+      }
+    ]
+  }
+}

@@ -1,0 +1,488 @@
+{
+  "example_id": "shift_scheduling",
+  "prompt": "A mail sorting center needs at least 17 employees on duty on Monday, 13 on Tuesday, 15 on Wednesday, 19 on Thursday, 14 on Friday, 16 on Saturday and 11 on Sunday. Every employee works five consecutive days and then has two days off, and the schedule repeats every week, so someone who starts on Friday works Friday through Tuesday. Employees can start their five-day stretch on any day of the week. What is the smallest number of employees that covers every day?",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "recorded_at": "2026-12-14T19:03:17Z",
+  "attempts": 1,
+  "elapsed_ms": 18621.0,
+  "usage": {
+    "input_tokens": 178,
+    "output_tokens": 2525,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 9307
+  },
+  "output": {
+    "kind": "model",
+    "message": "",
+    "model": {
+      "name": "Mail center weekly staffing",
+      "summary": "Choose how many employees start their five-day work stretch on each day of the week so that every day's minimum staffing is met with the fewest employees.",
+      "sets": [
+        {
+          "name": "Days",
+          "label": "Days of the week",
+          "elements": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "min_staff",
+          "label": "Minimum staff on duty",
+          "unit": "employees",
+          "index_sets": [
+            "Days"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Monday"
+              ],
+              "value": 17
+            },
+            {
+              "key": [
+                "Tuesday"
+              ],
+              "value": 13
+            },
+            {
+              "key": [
+                "Wednesday"
+              ],
+              "value": 15
+            },
+            {
+              "key": [
+                "Thursday"
+              ],
+              "value": 19
+            },
+            {
+              "key": [
+                "Friday"
+              ],
+              "value": 14
+            },
+            {
+              "key": [
+                "Saturday"
+              ],
+              "value": 16
+            },
+            {
+              "key": [
+                "Sunday"
+              ],
+              "value": 11
+            }
+          ],
+          "source_text": "at least 17 employees on duty on Monday, 13 on Tuesday, 15 on Wednesday, 19 on Thursday, 14 on Friday, 16 on Saturday and 11 on Sunday"
+        },
+        {
+          "name": "works",
+          "label": "Whether an employee starting on a given day works on another day (1 = on duty)",
+          "unit": "",
+          "index_sets": [
+            "Days",
+            "Days"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Monday",
+                "Monday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Monday",
+                "Tuesday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Monday",
+                "Wednesday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Monday",
+                "Thursday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Monday",
+                "Friday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Monday",
+                "Saturday"
+              ],
+              "value": 0
+            },
+            {
+              "key": [
+                "Monday",
+                "Sunday"
+              ],
+              "value": 0
+            },
+            {
+              "key": [
+                "Tuesday",
+                "Monday"
+              ],
+              "value": 0
+            },
+            {
+              "key": [
+                "Tuesday",
+                "Tuesday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Tuesday",
+                "Wednesday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Tuesday",
+                "Thursday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Tuesday",
+                "Friday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Tuesday",
+                "Saturday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Tuesday",
+                "Sunday"
+              ],
+              "value": 0
+            },
+            {
+              "key": [
+                "Wednesday",
+                "Monday"
+              ],
+              "value": 0
+            },
+            {
+              "key": [
+                "Wednesday",
+                "Tuesday"
+              ],
+              "value": 0
+            },
+            {
+              "key": [
+                "Wednesday",
+                "Wednesday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Wednesday",
+                "Thursday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Wednesday",
+                "Friday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Wednesday",
+                "Saturday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Wednesday",
+                "Sunday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Thursday",
+                "Monday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Thursday",
+                "Tuesday"
+              ],
+              "value": 0
+            },
+            {
+              "key": [
+                "Thursday",
+                "Wednesday"
+              ],
+              "value": 0
+            },
+            {
+              "key": [
+                "Thursday",
+                "Thursday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Thursday",
+                "Friday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Thursday",
+                "Saturday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Thursday",
+                "Sunday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Friday",
+                "Monday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Friday",
+                "Tuesday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Friday",
+                "Wednesday"
+              ],
+              "value": 0
+            },
+            {
+              "key": [
+                "Friday",
+                "Thursday"
+              ],
+              "value": 0
+            },
+            {
+              "key": [
+                "Friday",
+                "Friday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Friday",
+                "Saturday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Friday",
+                "Sunday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Saturday",
+                "Monday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Saturday",
+                "Tuesday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Saturday",
+                "Wednesday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Saturday",
+                "Thursday"
+              ],
+              "value": 0
+            },
+            {
+              "key": [
+                "Saturday",
+                "Friday"
+              ],
+              "value": 0
+            },
+            {
+              "key": [
+                "Saturday",
+                "Saturday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Saturday",
+                "Sunday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Sunday",
+                "Monday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Sunday",
+                "Tuesday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Sunday",
+                "Wednesday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Sunday",
+                "Thursday"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Sunday",
+                "Friday"
+              ],
+              "value": 0
+            },
+            {
+              "key": [
+                "Sunday",
+                "Saturday"
+              ],
+              "value": 0
+            },
+            {
+              "key": [
+                "Sunday",
+                "Sunday"
+              ],
+              "value": 1
+            }
+          ],
+          "source_text": "works five consecutive days and then has two days off"
+        }
+      ],
+      "variables": [
+        {
+          "name": "start",
+          "label": "Employees starting their five-day stretch",
+          "unit": "employees",
+          "index_sets": [
+            "Days"
+          ],
+          "domain": "integer",
+          "nonnegative": true
+        }
+      ],
+      "objective": {
+        "sense": "minimize",
+        "name": "Total employees",
+        "unit": "employees",
+        "expression": "sum(s in Days: start[s])"
+      },
+      "constraints": [
+        {
+          "id": "coverage",
+          "name": "Minimum staff on duty",
+          "forall": "d in Days",
+          "lhs": "sum(s in Days: works[s,d] * start[s])",
+          "sense": ">=",
+          "rhs": "min_staff[d]",
+          "explanation": "Everyone whose five-day stretch includes a given day counts toward that day's requirement of 17 (Monday), 13 (Tuesday), 15 (Wednesday), 19 (Thursday), 14 (Friday), 16 (Saturday) or 11 (Sunday) employees.",
+          "source_text": "needs at least 17 employees on duty on Monday, 13 on Tuesday, 15 on Wednesday, 19 on Thursday, 14 on Friday, 16 on Saturday and 11 on Sunday"
+        }
+      ],
+      "assumptions": [
+        "Employees are counted in whole people.",
+        "The weekly schedule wraps around, so a stretch starting late in the week continues into the next week's first days.",
+        "The 0/1 work pattern table is derived from the rule of five consecutive working days followed by two days off."
+      ],
+      "missing_info": []
+    }
+  },
+  "repaired_issues": []
+}

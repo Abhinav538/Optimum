@@ -1,0 +1,62 @@
+{
+  "example_id": "unbounded_promotion",
+  "facts_hash": "31558b97026accbf",
+  "topic": "diagnosis",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:08:01+00:00",
+  "attempts": 1,
+  "elapsed_ms": 2749.0,
+  "usage": {
+    "input_tokens": 504,
+    "output_tokens": 173,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2443
+  },
+  "text": "As described, daily profit has no ceiling: nothing stops the bakery from making ever more Cakes and Cupcakes. Adding half a cake for every extra cupcake breaks no rule and adds $9 of profit each time, and the only requirement, at least 50 cupcakes, sets a floor rather than a cap. The description most likely leaves out a real limit, such as oven or labor capacity, an ingredient budget or a cap on what customers will buy. Adding that limit would produce a sensible plan.",
+  "facts": {
+    "problem": "Bakery promotion",
+    "goal": "maximize Daily profit",
+    "objective_unit": "$",
+    "status": "unbounded",
+    "decisions": [
+      {
+        "symbol": "x",
+        "name": "Cakes",
+        "unit": "cakes"
+      },
+      {
+        "symbol": "y",
+        "name": "Cupcakes",
+        "unit": "cupcakes"
+      }
+    ],
+    "solver_summary": "Daily profit can increase without limit: increasing Cakes and Cupcakes together (in the ratio 0.5 : 1) never violates a constraint, and each step adds $9 to daily profit. The description probably leaves out a limit on Cakes and Cupcakes, such as a capacity, budget or demand cap.",
+    "direction_of_unlimited_improvement": [
+      {
+        "name": "Cakes",
+        "step": "0.5"
+      },
+      {
+        "name": "Cupcakes",
+        "step": "1"
+      }
+    ],
+    "objective_change_per_step": "$9",
+    "parameters": [
+      {
+        "name": "Minimum cupcakes",
+        "value": "50 cupcakes"
+      },
+      {
+        "name": "Profit per cake",
+        "value": "$12 per cake"
+      },
+      {
+        "name": "Profit per cupcake",
+        "value": "$3 per cupcake"
+      }
+    ]
+  }
+}

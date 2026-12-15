@@ -1,0 +1,169 @@
+{
+  "example_id": "diet",
+  "facts_hash": "4f30a9ec805e7ab7",
+  "topic": "solution",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:07:05+00:00",
+  "attempts": 1,
+  "elapsed_ms": 2658.0,
+  "usage": {
+    "input_tokens": 2211,
+    "output_tokens": 184,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2443
+  },
+  "text": "The cheapest menu is 4 servings of oatmeal, 4.5 of whole milk and 2 of cherry pie a day, costing 92.5 cents; chicken, eggs and pork with beans are left out. The energy requirement and the variety caps on oatmeal and cherry pie are what hold the cost up. Allowing one more serving of cherry pie would save about 3.6 cents (valid only up to about 2.3 servings), and one more of oatmeal about 3.2 cents. Protein and calcium are comfortably met.",
+  "facts": {
+    "problem": "Cheapest daily menu",
+    "goal": "minimize Daily menu cost",
+    "objective_unit": "cents",
+    "status": "optimal",
+    "objective_value": "92.5 cents",
+    "decisions": [
+      {
+        "symbol": "servings[Oatmeal]",
+        "name": "Servings per day (Oatmeal)",
+        "value": "4 servings",
+        "objective_coefficient": "3 cents/serving",
+        "plan_stays_optimal_while_coefficient_is": "at most 6.1875 cents/serving"
+      },
+      {
+        "symbol": "servings[Whole milk]",
+        "name": "Servings per day (Whole milk)",
+        "value": "4.5 servings",
+        "objective_coefficient": "9 cents/serving",
+        "plan_stays_optimal_while_coefficient_is": "7.61905 cents/serving to 11.6923 cents/serving"
+      },
+      {
+        "symbol": "servings[Cherry pie]",
+        "name": "Servings per day (Cherry pie)",
+        "value": "2 servings",
+        "objective_coefficient": "20 cents/serving",
+        "plan_stays_optimal_while_coefficient_is": "at most 23.625 cents/serving"
+      }
+    ],
+    "decisions_at_zero": 3,
+    "binding_limits": [
+      {
+        "name": "Variety limit (Cherry pie)",
+        "rule": "servings[Cherry pie] ≤ 2",
+        "limit": "2 servings",
+        "used": "2 servings",
+        "objective_change_if_limit_rises_by_one": "-3.625 cents per serving",
+        "that_change_holds_while_limit_is": "0.666667 servings to 2.29412 servings"
+      },
+      {
+        "name": "Variety limit (Oatmeal)",
+        "rule": "servings[Oatmeal] ≤ 4",
+        "limit": "4 servings",
+        "used": "4 servings",
+        "objective_change_if_limit_rises_by_one": "-3.1875 cents per serving",
+        "that_change_holds_while_limit_is": "0 servings to 6.75604 servings"
+      },
+      {
+        "name": "Minimum daily nutrient requirement (Energy)",
+        "rule": "110·servings[Oatmeal] + 205·servings[Chicken] + 160·servings[Eggs] + 160·servings[Whole milk] + 420·servings[Cherry pie] + 260·servings[Pork with beans] ≥ 2,000",
+        "limit": "2,000 kcal, g or mg",
+        "used": "2,000 kcal, g or mg",
+        "objective_change_if_limit_rises_by_one": "+0.05625 cents per kcal, g or mg",
+        "that_change_holds_while_limit_is": "1,900 kcal, g or mg to 2,560 kcal, g or mg"
+      }
+    ],
+    "limits_with_room": [
+      {
+        "name": "Minimum daily nutrient requirement (Protein)",
+        "rule": "4·servings[Oatmeal] + 32·servings[Chicken] + 13·servings[Eggs] + 8·servings[Whole milk] + 4·servings[Cherry pie] + 14·servings[Pork with beans] ≥ 55",
+        "limit": "55 kcal, g or mg",
+        "used": "60 kcal, g or mg",
+        "margin": "5 kcal, g or mg"
+      },
+      {
+        "name": "Minimum daily nutrient requirement (Calcium)",
+        "rule": "2·servings[Oatmeal] + 12·servings[Chicken] + 54·servings[Eggs] + 285·servings[Whole milk] + 22·servings[Cherry pie] + 80·servings[Pork with beans] ≥ 800",
+        "limit": "800 kcal, g or mg",
+        "used": "1,334.5 kcal, g or mg",
+        "margin": "534.5 kcal, g or mg"
+      },
+      {
+        "name": "Variety limit (Chicken)",
+        "rule": "servings[Chicken] ≤ 3",
+        "limit": "3 servings",
+        "used": "0 servings",
+        "margin": "3 servings"
+      },
+      {
+        "name": "Variety limit (Eggs)",
+        "rule": "servings[Eggs] ≤ 2",
+        "limit": "2 servings",
+        "used": "0 servings",
+        "margin": "2 servings"
+      },
+      {
+        "name": "Variety limit (Whole milk)",
+        "rule": "servings[Whole milk] ≤ 8",
+        "limit": "8 servings",
+        "used": "4.5 servings",
+        "margin": "3.5 servings"
+      },
+      {
+        "name": "Variety limit (Pork with beans)",
+        "rule": "servings[Pork with beans] ≤ 2",
+        "limit": "2 servings",
+        "used": "0 servings",
+        "margin": "2 servings"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Minimum daily nutrient requirement (Energy)",
+        "value": "2,000 kcal, g or mg"
+      },
+      {
+        "name": "Minimum daily nutrient requirement (Protein)",
+        "value": "55 kcal, g or mg"
+      },
+      {
+        "name": "Minimum daily nutrient requirement (Calcium)",
+        "value": "800 kcal, g or mg"
+      },
+      {
+        "name": "Variety limit (Oatmeal)",
+        "value": "4 servings"
+      },
+      {
+        "name": "Variety limit (Chicken)",
+        "value": "3 servings"
+      },
+      {
+        "name": "Variety limit (Eggs)",
+        "value": "2 servings"
+      },
+      {
+        "name": "Variety limit (Whole milk)",
+        "value": "8 servings"
+      },
+      {
+        "name": "Variety limit (Cherry pie)",
+        "value": "2 servings"
+      },
+      {
+        "name": "Variety limit (Pork with beans)",
+        "value": "2 servings"
+      },
+      {
+        "name": "Cost per serving (Oatmeal)",
+        "value": "3 cents/serving"
+      },
+      {
+        "name": "Cost per serving (Chicken)",
+        "value": "24 cents/serving"
+      },
+      {
+        "name": "Cost per serving (Eggs)",
+        "value": "13 cents/serving"
+      }
+    ]
+  }
+}

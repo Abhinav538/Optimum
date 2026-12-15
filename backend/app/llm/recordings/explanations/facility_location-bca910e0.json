@@ -1,0 +1,205 @@
+{
+  "example_id": "facility_location",
+  "facts_hash": "bca910e0eafd9836",
+  "topic": "solution",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:07:40+00:00",
+  "attempts": 1,
+  "elapsed_ms": 2603.0,
+  "usage": {
+    "input_tokens": 3290,
+    "output_tokens": 214,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2443
+  },
+  "text": "Open centers in Columbus, Memphis and Reno, leaving Dallas closed, for a total yearly cost of $432,000. Columbus ships 4,000 pallets to New York and 3,000 to Chicago, Memphis ships 3,500 to Atlanta and 2,500 to Houston, and Reno ships 4,500 to Los Angeles. Market demand drives the cost: each extra pallet of yearly demand adds roughly $5 (Chicago) to $9 (Houston). No open center is full; Columbus and Memphis each have 2,000 pallets of spare capacity and Reno 1,500.",
+  "facts": {
+    "problem": "Distribution center location",
+    "goal": "minimize Total yearly cost",
+    "objective_unit": "$/year",
+    "status": "optimal",
+    "objective_value": "$432,000 per year",
+    "decisions": [
+      {
+        "symbol": "open[Columbus]",
+        "name": "Open center (Columbus)",
+        "value": "1",
+        "objective_coefficient": "$120,000 per year"
+      },
+      {
+        "symbol": "open[Memphis]",
+        "name": "Open center (Memphis)",
+        "value": "1",
+        "objective_coefficient": "$100,000 per year"
+      },
+      {
+        "symbol": "open[Reno]",
+        "name": "Open center (Reno)",
+        "value": "1",
+        "objective_coefficient": "$90,000 per year"
+      },
+      {
+        "symbol": "ship[Columbus, New York]",
+        "name": "Pallets shipped (Columbus, New York)",
+        "value": "4,000 pallets/year",
+        "objective_coefficient": "$8 per year/pallets/year",
+        "plan_stays_optimal_while_coefficient_is": "$0 per year/pallets/year to $14 per year/pallets/year"
+      },
+      {
+        "symbol": "ship[Columbus, Chicago]",
+        "name": "Pallets shipped (Columbus, Chicago)",
+        "value": "3,000 pallets/year",
+        "objective_coefficient": "$5 per year/pallets/year",
+        "plan_stays_optimal_while_coefficient_is": "$0 per year/pallets/year to $8 per year/pallets/year"
+      },
+      {
+        "symbol": "ship[Memphis, Atlanta]",
+        "name": "Pallets shipped (Memphis, Atlanta)",
+        "value": "3,500 pallets/year",
+        "objective_coefficient": "$6 per year/pallets/year",
+        "plan_stays_optimal_while_coefficient_is": "$0 per year/pallets/year to $9 per year/pallets/year"
+      },
+      {
+        "symbol": "ship[Memphis, Houston]",
+        "name": "Pallets shipped (Memphis, Houston)",
+        "value": "2,500 pallets/year",
+        "objective_coefficient": "$9 per year/pallets/year",
+        "plan_stays_optimal_while_coefficient_is": "$4 per year/pallets/year to $17 per year/pallets/year"
+      },
+      {
+        "symbol": "ship[Reno, Los Angeles]",
+        "name": "Pallets shipped (Reno, Los Angeles)",
+        "value": "4,500 pallets/year",
+        "objective_coefficient": "$7 per year/pallets/year",
+        "plan_stays_optimal_while_coefficient_is": "$0 per year/pallets/year to $24 per year/pallets/year"
+      }
+    ],
+    "decisions_at_zero": 16,
+    "binding_limits": [
+      {
+        "name": "Market demand (Houston)",
+        "rule": "ship[Columbus, Houston] + ship[Memphis, Houston] + ship[Reno, Houston] + ship[Dallas, Houston] ≥ 2,500",
+        "limit": "2,500 pallets/year",
+        "used": "2,500 pallets/year",
+        "objective_change_if_limit_rises_by_one": "+$9 per year per pallets/year",
+        "that_change_holds_while_limit_is": "0 pallets/year to 4,500 pallets/year"
+      },
+      {
+        "name": "Market demand (New York)",
+        "rule": "ship[Columbus, New York] + ship[Memphis, New York] + ship[Reno, New York] + ship[Dallas, New York] ≥ 4,000",
+        "limit": "4,000 pallets/year",
+        "used": "4,000 pallets/year",
+        "objective_change_if_limit_rises_by_one": "+$8 per year per pallets/year",
+        "that_change_holds_while_limit_is": "0 pallets/year to 6,000 pallets/year"
+      },
+      {
+        "name": "Market demand (Los Angeles)",
+        "rule": "ship[Columbus, Los Angeles] + ship[Memphis, Los Angeles] + ship[Reno, Los Angeles] + ship[Dallas, Los Angeles] ≥ 4,500",
+        "limit": "4,500 pallets/year",
+        "used": "4,500 pallets/year",
+        "objective_change_if_limit_rises_by_one": "+$7 per year per pallets/year",
+        "that_change_holds_while_limit_is": "0 pallets/year to 6,000 pallets/year"
+      },
+      {
+        "name": "Market demand (Atlanta)",
+        "rule": "ship[Columbus, Atlanta] + ship[Memphis, Atlanta] + ship[Reno, Atlanta] + ship[Dallas, Atlanta] ≥ 3,500",
+        "limit": "3,500 pallets/year",
+        "used": "3,500 pallets/year",
+        "objective_change_if_limit_rises_by_one": "+$6 per year per pallets/year",
+        "that_change_holds_while_limit_is": "0 pallets/year to 5,500 pallets/year"
+      },
+      {
+        "name": "Market demand (Chicago)",
+        "rule": "ship[Columbus, Chicago] + ship[Memphis, Chicago] + ship[Reno, Chicago] + ship[Dallas, Chicago] ≥ 3,000",
+        "limit": "3,000 pallets/year",
+        "used": "3,000 pallets/year",
+        "objective_change_if_limit_rises_by_one": "+$5 per year per pallets/year",
+        "that_change_holds_while_limit_is": "0 pallets/year to 5,000 pallets/year"
+      },
+      {
+        "name": "Center capacity (Dallas)",
+        "rule": "ship[Dallas, New York] + ship[Dallas, Chicago] + ship[Dallas, Atlanta] + ship[Dallas, Los Angeles] + ship[Dallas, Houston] − 7,000·open[Dallas] ≤ 0",
+        "limit": "0",
+        "used": "0",
+        "objective_change_if_limit_rises_by_one": "-$5 per year per unit",
+        "that_change_holds_while_limit_is": "0 to 2,500"
+      }
+    ],
+    "limits_with_room": [
+      {
+        "name": "Center capacity (Columbus)",
+        "rule": "ship[Columbus, New York] + ship[Columbus, Chicago] + ship[Columbus, Atlanta] + ship[Columbus, Los Angeles] + ship[Columbus, Houston] − 9,000·open[Columbus] ≤ 0",
+        "limit": "0",
+        "used": "-2,000",
+        "margin": "2,000"
+      },
+      {
+        "name": "Center capacity (Memphis)",
+        "rule": "ship[Memphis, New York] + ship[Memphis, Chicago] + ship[Memphis, Atlanta] + ship[Memphis, Los Angeles] + ship[Memphis, Houston] − 8,000·open[Memphis] ≤ 0",
+        "limit": "0",
+        "used": "-2,000",
+        "margin": "2,000"
+      },
+      {
+        "name": "Center capacity (Reno)",
+        "rule": "ship[Reno, New York] + ship[Reno, Chicago] + ship[Reno, Atlanta] + ship[Reno, Los Angeles] + ship[Reno, Houston] − 6,000·open[Reno] ≤ 0",
+        "limit": "0",
+        "used": "-1,500",
+        "margin": "1,500"
+      }
+    ],
+    "about_these_values": "The model has integer variables, so the integer decisions were fixed at their optimal values and the remaining linear program re-solved. The prices describe the continuous part of the plan for those decisions. The optimum is degenerate: some shadow prices are one valid choice among several.",
+    "parameters": [
+      {
+        "name": "Market demand (New York)",
+        "value": "4,000 pallets/year"
+      },
+      {
+        "name": "Market demand (Chicago)",
+        "value": "3,000 pallets/year"
+      },
+      {
+        "name": "Market demand (Atlanta)",
+        "value": "3,500 pallets/year"
+      },
+      {
+        "name": "Market demand (Los Angeles)",
+        "value": "4,500 pallets/year"
+      },
+      {
+        "name": "Market demand (Houston)",
+        "value": "2,500 pallets/year"
+      },
+      {
+        "name": "Yearly operating cost of a center (Columbus)",
+        "value": "$120,000 per year"
+      },
+      {
+        "name": "Yearly operating cost of a center (Memphis)",
+        "value": "$100,000 per year"
+      },
+      {
+        "name": "Yearly operating cost of a center (Reno)",
+        "value": "$90,000 per year"
+      },
+      {
+        "name": "Yearly operating cost of a center (Dallas)",
+        "value": "$110,000 per year"
+      },
+      {
+        "name": "Shipping cost per pallet (Columbus, New York)",
+        "value": "$8 per pallet"
+      },
+      {
+        "name": "Shipping cost per pallet (Columbus, Chicago)",
+        "value": "$5 per pallet"
+      },
+      {
+        "name": "Shipping cost per pallet (Columbus, Atlanta)",
+        "value": "$9 per pallet"
+      }
+    ]
+  }
+}

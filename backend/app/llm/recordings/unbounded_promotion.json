@@ -1,0 +1,116 @@
+{
+  "example_id": "unbounded_promotion",
+  "prompt": "A bakery earns $12 profit on each cake and $3 on each cupcake. For every cake it sells it must also sell at least 2 cupcakes, and it must sell at least 50 cupcakes a day. Maximize daily profit.",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "recorded_at": "2026-12-14T19:03:17Z",
+  "attempts": 1,
+  "elapsed_ms": 12101.0,
+  "usage": {
+    "input_tokens": 90,
+    "output_tokens": 1392,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 9307
+  },
+  "output": {
+    "kind": "model",
+    "message": "",
+    "model": {
+      "name": "Bakery cake and cupcake sales",
+      "summary": "Choose how many cakes and cupcakes to sell each day to maximize profit while meeting the cupcake-to-cake ratio and the minimum cupcake sales.",
+      "sets": [],
+      "parameters": [
+        {
+          "name": "profit_cake",
+          "label": "Profit per cake",
+          "unit": "$/cake",
+          "index_sets": [],
+          "value": 12,
+          "entries": [],
+          "source_text": "$12 profit on each cake"
+        },
+        {
+          "name": "profit_cupcake",
+          "label": "Profit per cupcake",
+          "unit": "$/cupcake",
+          "index_sets": [],
+          "value": 3,
+          "entries": [],
+          "source_text": "$3 on each cupcake"
+        },
+        {
+          "name": "cupcakes_per_cake",
+          "label": "Minimum cupcakes per cake sold",
+          "unit": "cupcakes/cake",
+          "index_sets": [],
+          "value": 2,
+          "entries": [],
+          "source_text": "at least 2 cupcakes"
+        },
+        {
+          "name": "min_cupcakes",
+          "label": "Minimum daily cupcake sales",
+          "unit": "cupcakes",
+          "index_sets": [],
+          "value": 50,
+          "entries": [],
+          "source_text": "at least 50 cupcakes a day"
+        }
+      ],
+      "variables": [
+        {
+          "name": "x",
+          "label": "Cakes sold per day",
+          "unit": "cakes",
+          "index_sets": [],
+          "domain": "integer",
+          "nonnegative": true
+        },
+        {
+          "name": "y",
+          "label": "Cupcakes sold per day",
+          "unit": "cupcakes",
+          "index_sets": [],
+          "domain": "integer",
+          "nonnegative": true
+        }
+      ],
+      "objective": {
+        "sense": "maximize",
+        "name": "Daily profit",
+        "unit": "$",
+        "expression": "profit_cake*x + profit_cupcake*y"
+      },
+      "constraints": [
+        {
+          "id": "cupcake_ratio",
+          "name": "Minimum cupcakes per cake sold",
+          "forall": "",
+          "lhs": "y",
+          "sense": ">=",
+          "rhs": "cupcakes_per_cake*x",
+          "explanation": "For every cake sold the bakery must sell at least 2 cupcakes, so cupcakes must be at least twice the number of cakes.",
+          "source_text": "For every cake it sells it must also sell at least 2 cupcakes"
+        },
+        {
+          "id": "cupcake_minimum",
+          "name": "Minimum daily cupcake sales",
+          "forall": "",
+          "lhs": "y",
+          "sense": ">=",
+          "rhs": "min_cupcakes",
+          "explanation": "The bakery must sell at least 50 cupcakes each day.",
+          "source_text": "it must sell at least 50 cupcakes a day"
+        }
+      ],
+      "assumptions": [
+        "Cakes and cupcakes are sold in whole units.",
+        "Profit per item does not depend on how many are sold.",
+        "The description states no upper limit on production, demand or capacity, so as written profit can grow without bound; add a capacity or demand limit to get a finite plan."
+      ],
+      "missing_info": []
+    }
+  },
+  "repaired_issues": []
+}

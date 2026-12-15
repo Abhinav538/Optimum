@@ -1,0 +1,133 @@
+{
+  "example_id": "product_mix",
+  "prompt": "Maximize factory profit when Product A earns $40 and Product B earns $30 per unit. Product A requires two labor hours and Product B requires one. We can make at most 100 units total and have 160 labor hours.",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "recorded_at": "2026-12-14T19:01:52Z",
+  "attempts": 1,
+  "elapsed_ms": 7575.0,
+  "usage": {
+    "input_tokens": 82,
+    "output_tokens": 875,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 9307
+  },
+  "output": {
+    "kind": "model",
+    "message": "",
+    "model": {
+      "name": "Factory product mix",
+      "summary": "Choose how many units of Product A and Product B to make to maximize profit within the labor hours and total production limit.",
+      "sets": [],
+      "parameters": [
+        {
+          "name": "profit_a",
+          "label": "Profit per unit of Product A",
+          "unit": "$/unit",
+          "index_sets": [],
+          "value": 40,
+          "entries": [],
+          "source_text": "Product A earns $40"
+        },
+        {
+          "name": "profit_b",
+          "label": "Profit per unit of Product B",
+          "unit": "$/unit",
+          "index_sets": [],
+          "value": 30,
+          "entries": [],
+          "source_text": "Product B earns $30 per unit"
+        },
+        {
+          "name": "labor_a",
+          "label": "Labor hours per unit of Product A",
+          "unit": "hours/unit",
+          "index_sets": [],
+          "value": 2,
+          "entries": [],
+          "source_text": "Product A requires two labor hours"
+        },
+        {
+          "name": "labor_b",
+          "label": "Labor hours per unit of Product B",
+          "unit": "hours/unit",
+          "index_sets": [],
+          "value": 1,
+          "entries": [],
+          "source_text": "Product B requires one"
+        },
+        {
+          "name": "max_units",
+          "label": "Production capacity",
+          "unit": "units",
+          "index_sets": [],
+          "value": 100,
+          "entries": [],
+          "source_text": "at most 100 units total"
+        },
+        {
+          "name": "labor_hours",
+          "label": "Available labor",
+          "unit": "hours",
+          "index_sets": [],
+          "value": 160,
+          "entries": [],
+          "source_text": "160 labor hours"
+        }
+      ],
+      "variables": [
+        {
+          "name": "x",
+          "label": "Product A",
+          "unit": "units",
+          "index_sets": [],
+          "domain": "integer",
+          "nonnegative": true
+        },
+        {
+          "name": "y",
+          "label": "Product B",
+          "unit": "units",
+          "index_sets": [],
+          "domain": "integer",
+          "nonnegative": true
+        }
+      ],
+      "objective": {
+        "sense": "maximize",
+        "name": "Profit",
+        "unit": "$",
+        "expression": "profit_a*x + profit_b*y"
+      },
+      "constraints": [
+        {
+          "id": "capacity",
+          "name": "Production capacity",
+          "forall": "",
+          "lhs": "x + y",
+          "sense": "<=",
+          "rhs": "max_units",
+          "explanation": "Together, units of Product A and Product B cannot exceed 100.",
+          "source_text": "We can make at most 100 units total"
+        },
+        {
+          "id": "labor",
+          "name": "Available labor",
+          "forall": "",
+          "lhs": "labor_a*x + labor_b*y",
+          "sense": "<=",
+          "rhs": "labor_hours",
+          "explanation": "Each unit of Product A needs 2 labor hours and each unit of Product B needs 1; together they cannot use more than the 160 hours available.",
+          "source_text": "have 160 labor hours"
+        }
+      ],
+      "assumptions": [
+        "Products are made in whole units.",
+        "Everything produced is sold at the stated profit."
+      ],
+      "missing_info": []
+    }
+  },
+  "repaired_issues": []
+}

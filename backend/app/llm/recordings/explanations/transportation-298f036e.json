@@ -1,0 +1,149 @@
+{
+  "example_id": "transportation",
+  "facts_hash": "298f036eb8d0cfd9",
+  "topic": "solution",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:07:10+00:00",
+  "attempts": 1,
+  "elapsed_ms": 3144.0,
+  "usage": {
+    "input_tokens": 1813,
+    "output_tokens": 180,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2443
+  },
+  "text": "Seattle ships 300 cases to Chicago and 50 to New York, and San Diego ships 275 cases to New York and 275 to Topeka, for a total shipping cost of $153,675. Every market gets exactly what it demands, and Seattle's full 350 cases are used. San Diego has 50 cases to spare. Each extra case of demand would add $225 in New York, $153 in Chicago or $126 in Topeka. More Seattle capacity would save nothing, because San Diego can serve New York at the same cost.",
+  "facts": {
+    "problem": "Canned goods transportation plan",
+    "goal": "minimize Total shipping cost",
+    "objective_unit": "$",
+    "status": "optimal",
+    "objective_value": "$153,675",
+    "decisions": [
+      {
+        "symbol": "ship[Seattle, New York]",
+        "name": "Cases shipped (Seattle, New York)",
+        "value": "50 cases",
+        "objective_coefficient": "$225 per case",
+        "plan_stays_optimal_while_coefficient_is": "$216 per case to $225 per case"
+      },
+      {
+        "symbol": "ship[Seattle, Chicago]",
+        "name": "Cases shipped (Seattle, Chicago)",
+        "value": "300 cases",
+        "objective_coefficient": "$153 per case",
+        "plan_stays_optimal_while_coefficient_is": "$0 per case to $162 per case"
+      },
+      {
+        "symbol": "ship[San Diego, New York]",
+        "name": "Cases shipped (San Diego, New York)",
+        "value": "275 cases",
+        "objective_coefficient": "$225 per case",
+        "plan_stays_optimal_while_coefficient_is": "$225 per case to $234 per case"
+      },
+      {
+        "symbol": "ship[San Diego, Topeka]",
+        "name": "Cases shipped (San Diego, Topeka)",
+        "value": "275 cases",
+        "objective_coefficient": "$126 per case",
+        "plan_stays_optimal_while_coefficient_is": "$0 per case to $162 per case"
+      }
+    ],
+    "decisions_at_zero": 2,
+    "binding_limits": [
+      {
+        "name": "Market demand (New York)",
+        "rule": "ship[Seattle, New York] + ship[San Diego, New York] ≥ 325",
+        "limit": "325 cases",
+        "used": "325 cases",
+        "objective_change_if_limit_rises_by_one": "+$225 per case",
+        "that_change_holds_while_limit_is": "50 cases to 375 cases"
+      },
+      {
+        "name": "Market demand (Chicago)",
+        "rule": "ship[Seattle, Chicago] + ship[San Diego, Chicago] ≥ 300",
+        "limit": "300 cases",
+        "used": "300 cases",
+        "objective_change_if_limit_rises_by_one": "+$153 per case",
+        "that_change_holds_while_limit_is": "25 cases to 350 cases"
+      },
+      {
+        "name": "Market demand (Topeka)",
+        "rule": "ship[Seattle, Topeka] + ship[San Diego, Topeka] ≥ 275",
+        "limit": "275 cases",
+        "used": "275 cases",
+        "objective_change_if_limit_rises_by_one": "+$126 per case",
+        "that_change_holds_while_limit_is": "0 cases to 325 cases"
+      },
+      {
+        "name": "Plant supply (Seattle)",
+        "rule": "ship[Seattle, New York] + ship[Seattle, Chicago] + ship[Seattle, Topeka] ≤ 350",
+        "limit": "350 cases",
+        "used": "350 cases",
+        "objective_change_if_limit_rises_by_one": "$0 per case",
+        "that_change_holds_while_limit_is": "300 cases to 625 cases"
+      }
+    ],
+    "limits_with_room": [
+      {
+        "name": "Plant supply (San Diego)",
+        "rule": "ship[San Diego, New York] + ship[San Diego, Chicago] + ship[San Diego, Topeka] ≤ 600",
+        "limit": "600 cases",
+        "used": "550 cases",
+        "margin": "50 cases"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Plant supply (Seattle)",
+        "value": "350 cases"
+      },
+      {
+        "name": "Plant supply (San Diego)",
+        "value": "600 cases"
+      },
+      {
+        "name": "Market demand (New York)",
+        "value": "325 cases"
+      },
+      {
+        "name": "Market demand (Chicago)",
+        "value": "300 cases"
+      },
+      {
+        "name": "Market demand (Topeka)",
+        "value": "275 cases"
+      },
+      {
+        "name": "Freight cost per case per thousand miles",
+        "value": "$90 per (case·thousand miles)"
+      },
+      {
+        "name": "Distance between plant and market (Seattle, New York)",
+        "value": "2.5 thousand miles"
+      },
+      {
+        "name": "Distance between plant and market (Seattle, Chicago)",
+        "value": "1.7 thousand miles"
+      },
+      {
+        "name": "Distance between plant and market (Seattle, Topeka)",
+        "value": "1.8 thousand miles"
+      },
+      {
+        "name": "Distance between plant and market (San Diego, New York)",
+        "value": "2.5 thousand miles"
+      },
+      {
+        "name": "Distance between plant and market (San Diego, Chicago)",
+        "value": "1.8 thousand miles"
+      },
+      {
+        "name": "Distance between plant and market (San Diego, Topeka)",
+        "value": "1.4 thousand miles"
+      }
+    ]
+  }
+}

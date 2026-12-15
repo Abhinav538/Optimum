@@ -1,0 +1,27 @@
+# Optimum: `docker compose up --build`, then open http://localhost:8080
+#
+# The backend reads backend/.env when it exists (copy backend/.env.example). Without an
+# API key the example prompts still work; set DEMO_MODE=true for a public demo that never
+# calls Claude. Only nginx is published: the API is reachable through it at /api.
+services:
+  backend:
+    build: ./backend
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      # nginx is the only client and appends the caller's address to X-Forwarded-For.
+      TRUST_PROXY_HEADERS: "true"
+      CORS_ORIGINS: http://localhost:8080
+    expose:
+      - "8000"
+    restart: unless-stopped
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "8080:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped

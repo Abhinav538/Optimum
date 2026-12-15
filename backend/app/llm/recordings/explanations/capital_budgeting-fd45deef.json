@@ -1,0 +1,130 @@
+{
+  "example_id": "capital_budgeting",
+  "facts_hash": "fd45deef07457797",
+  "topic": "solution",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:09:38+00:00",
+  "attempts": 1,
+  "elapsed_ms": 2303.0,
+  "usage": {
+    "input_tokens": 1622,
+    "output_tokens": 178,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2443
+  },
+  "text": "Fund Automation, Solar roof, Fleet electrification and the R&D lab for a total NPV of $260 k, leaving the New plant and ERP upgrade unfunded. Both years' capital budgets are fully spent and the single site slot goes to the R&D lab, so these limits hold the result back. As rough estimates only, each extra $1 k of Year 1 budget would be worth about $1.25 k of NPV (up to about $180 k), and each extra $1 k in Year 2 about $0.50 k.",
+  "facts": {
+    "problem": "Capital project selection",
+    "goal": "maximize Total NPV",
+    "objective_unit": "$k",
+    "status": "optimal",
+    "objective_value": "$260 k",
+    "decisions": [
+      {
+        "symbol": "fund[Automation]",
+        "name": "Fund project (Automation)",
+        "value": "1",
+        "objective_coefficient": "$90 k",
+        "plan_stays_optimal_while_coefficient_is": "at least $72.50 k"
+      },
+      {
+        "symbol": "fund[Solar roof]",
+        "name": "Fund project (Solar roof)",
+        "value": "1",
+        "objective_coefficient": "$40 k",
+        "plan_stays_optimal_while_coefficient_is": "at most $43.75 k"
+      },
+      {
+        "symbol": "fund[Fleet electrification]",
+        "name": "Fund project (Fleet electrification)",
+        "value": "1",
+        "objective_coefficient": "$70 k",
+        "plan_stays_optimal_while_coefficient_is": "$53.33 k to $75.56 k"
+      },
+      {
+        "symbol": "fund[R&D lab]",
+        "name": "Fund project (R&D lab)",
+        "value": "1",
+        "objective_coefficient": "$60 k",
+        "plan_stays_optimal_while_coefficient_is": "$47.50 k to $65.36 k"
+      }
+    ],
+    "decisions_at_zero": 2,
+    "binding_limits": [
+      {
+        "name": "Site capacity",
+        "rule": "fund[New plant] + fund[R&D lab] ≤ 1",
+        "limit": "1 projects",
+        "used": "1 projects",
+        "objective_change_if_limit_rises_by_one": "+$10 k per project",
+        "that_change_holds_while_limit_is": "0.75 projects to 1.46429 projects"
+      },
+      {
+        "name": "Capital budget (Year 1)",
+        "rule": "50·fund[Automation] + 80·fund[New plant] + 30·fund[ERP upgrade] + 35·fund[Solar roof] + 40·fund[Fleet electrification] + 20·fund[R&D lab] ≤ 150",
+        "limit": "$150 k",
+        "used": "$150 k",
+        "objective_change_if_limit_rises_by_one": "+$1.25 k per $k",
+        "that_change_holds_while_limit_is": "$130 k to $180 k"
+      },
+      {
+        "name": "Capital budget (Year 2)",
+        "rule": "20·fund[Automation] + 60·fund[New plant] + 20·fund[ERP upgrade] + 40·fund[Fleet electrification] + 50·fund[R&D lab] ≤ 120",
+        "limit": "$120 k",
+        "used": "$120 k",
+        "objective_change_if_limit_rises_by_one": "+$0.50 k per $k",
+        "that_change_holds_while_limit_is": "$98.33 k to $131.67 k"
+      },
+      {
+        "name": "ERP requires automation",
+        "rule": "fund[ERP upgrade] − fund[Automation] ≤ 0",
+        "limit": "0",
+        "used": "0",
+        "objective_change_if_limit_rises_by_one": "$0 k per unit",
+        "that_change_holds_while_limit_is": "at least 0"
+      }
+    ],
+    "limits_with_room": [],
+    "about_these_values": "Every variable is integer, so these numbers come from the LP relaxation (integrality dropped). Its optimum (277.5) differs from the integer optimum (260), so treat them as indicative only. The optimum is degenerate: some shadow prices are one valid choice among several.",
+    "parameters": [
+      {
+        "name": "Capital budget (Year 1)",
+        "value": "$150 k"
+      },
+      {
+        "name": "Capital budget (Year 2)",
+        "value": "$120 k"
+      },
+      {
+        "name": "Site capacity",
+        "value": "1 projects"
+      },
+      {
+        "name": "Net present value per project (Automation)",
+        "value": "$90 k"
+      },
+      {
+        "name": "Net present value per project (New plant)",
+        "value": "$140 k"
+      },
+      {
+        "name": "Net present value per project (ERP upgrade)",
+        "value": "$50 k"
+      },
+      {
+        "name": "Net present value per project (Solar roof)",
+        "value": "$40 k"
+      },
+      {
+        "name": "Net present value per project (Fleet electrification)",
+        "value": "$70 k"
+      },
+      {
+        "name": "Net present value per project (R&D lab)",
+        "value": "$60 k"
+      }
+    ]
+  }
+}

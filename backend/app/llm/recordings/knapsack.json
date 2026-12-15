@@ -1,0 +1,207 @@
+{
+  "example_id": "knapsack",
+  "prompt": "A cargo drone can carry at most 20 kg on its next flight. Eight parcels are waiting, each with a weight and a delivery fee: a laptop (3 kg, $50), a camera kit (4 kg, $60), medical supplies (5 kg, $72), drone parts (6 kg, $80), books (2 kg, $22), a tablet (1 kg, $18), audio gear (7 kg, $92) and phone cases (2 kg, $20). Each parcel either flies whole or waits for a later flight. Which parcels should fly to earn the most in fees?",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "recorded_at": "2026-12-14T19:03:17Z",
+  "attempts": 1,
+  "elapsed_ms": 7763.0,
+  "usage": {
+    "input_tokens": 200,
+    "output_tokens": 936,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 9307
+  },
+  "output": {
+    "kind": "model",
+    "message": "",
+    "model": {
+      "name": "Drone parcel selection",
+      "summary": "Choose which parcels to load on the drone's next flight to maximize delivery fees without exceeding its 20 kg payload.",
+      "sets": [
+        {
+          "name": "Parcels",
+          "label": "Parcels",
+          "elements": [
+            "Laptop",
+            "Camera kit",
+            "Medical supplies",
+            "Drone parts",
+            "Books",
+            "Tablet",
+            "Audio gear",
+            "Phone cases"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "capacity",
+          "label": "Payload capacity",
+          "unit": "kg",
+          "index_sets": [],
+          "value": 20,
+          "entries": [],
+          "source_text": "at most 20 kg"
+        },
+        {
+          "name": "weight",
+          "label": "Parcel weight",
+          "unit": "kg",
+          "index_sets": [
+            "Parcels"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Laptop"
+              ],
+              "value": 3
+            },
+            {
+              "key": [
+                "Camera kit"
+              ],
+              "value": 4
+            },
+            {
+              "key": [
+                "Medical supplies"
+              ],
+              "value": 5
+            },
+            {
+              "key": [
+                "Drone parts"
+              ],
+              "value": 6
+            },
+            {
+              "key": [
+                "Books"
+              ],
+              "value": 2
+            },
+            {
+              "key": [
+                "Tablet"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Audio gear"
+              ],
+              "value": 7
+            },
+            {
+              "key": [
+                "Phone cases"
+              ],
+              "value": 2
+            }
+          ],
+          "source_text": "each with a weight"
+        },
+        {
+          "name": "fee",
+          "label": "Delivery fee per parcel",
+          "unit": "$",
+          "index_sets": [
+            "Parcels"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Laptop"
+              ],
+              "value": 50
+            },
+            {
+              "key": [
+                "Camera kit"
+              ],
+              "value": 60
+            },
+            {
+              "key": [
+                "Medical supplies"
+              ],
+              "value": 72
+            },
+            {
+              "key": [
+                "Drone parts"
+              ],
+              "value": 80
+            },
+            {
+              "key": [
+                "Books"
+              ],
+              "value": 22
+            },
+            {
+              "key": [
+                "Tablet"
+              ],
+              "value": 18
+            },
+            {
+              "key": [
+                "Audio gear"
+              ],
+              "value": 92
+            },
+            {
+              "key": [
+                "Phone cases"
+              ],
+              "value": 20
+            }
+          ],
+          "source_text": "a delivery fee"
+        }
+      ],
+      "variables": [
+        {
+          "name": "fly",
+          "label": "Parcel flies on next flight",
+          "unit": "",
+          "index_sets": [
+            "Parcels"
+          ],
+          "domain": "binary",
+          "nonnegative": true
+        }
+      ],
+      "objective": {
+        "sense": "maximize",
+        "name": "Delivery fees",
+        "unit": "$",
+        "expression": "sum(p in Parcels: fee[p] * fly[p])"
+      },
+      "constraints": [
+        {
+          "id": "payload",
+          "name": "Payload capacity",
+          "forall": "",
+          "lhs": "sum(p in Parcels: weight[p] * fly[p])",
+          "sense": "<=",
+          "rhs": "capacity",
+          "explanation": "The parcels loaded, weighing between 1 kg and 7 kg each, cannot together exceed the drone's 20 kg limit.",
+          "source_text": "A cargo drone can carry at most 20 kg on its next flight"
+        }
+      ],
+      "assumptions": [
+        "A parcel's fee is earned only if it flies on this flight.",
+        "Weight is the only loading limit; parcel volume or shape does not matter."
+      ],
+      "missing_info": []
+    }
+  },
+  "repaired_issues": []
+}

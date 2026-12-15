@@ -1,0 +1,145 @@
+{
+  "example_id": "shift_scheduling",
+  "facts_hash": "cf8458d7588d576b",
+  "topic": "solution",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:07:34+00:00",
+  "attempts": 1,
+  "elapsed_ms": 2384.0,
+  "usage": {
+    "input_tokens": 2057,
+    "output_tokens": 178,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2443
+  },
+  "text": "The mail center needs 23 employees: 7 starting their five-day stretch on Monday, 4 on Tuesday, 8 on Thursday and 4 on Saturday, with no one starting on the other days. The minimums for Monday, Wednesday, Thursday and Saturday are met exactly and drive the headcount. As a rough estimate, raising any of those daily minimums by one person would add about a third of an employee overall. Tuesday and Friday have spare coverage, with Friday about 5 people above its minimum.",
+  "facts": {
+    "problem": "Mail center weekly staffing",
+    "goal": "minimize Total employees",
+    "objective_unit": "employees",
+    "status": "optimal",
+    "objective_value": "23 employees",
+    "decisions": [
+      {
+        "symbol": "start[Monday]",
+        "name": "Employees starting their five-day stretch (Monday)",
+        "value": "7 employees",
+        "objective_coefficient": "1 employees/employee",
+        "plan_stays_optimal_while_coefficient_is": "0 employees/employee to 1 employees/employee"
+      },
+      {
+        "symbol": "start[Tuesday]",
+        "name": "Employees starting their five-day stretch (Tuesday)",
+        "value": "4 employees",
+        "objective_coefficient": "1 employees/employee",
+        "plan_stays_optimal_while_coefficient_is": "exactly 1 employees/employee"
+      },
+      {
+        "symbol": "start[Thursday]",
+        "name": "Employees starting their five-day stretch (Thursday)",
+        "value": "8 employees",
+        "objective_coefficient": "1 employees/employee",
+        "plan_stays_optimal_while_coefficient_is": "0 employees/employee to 1.5 employees/employee"
+      },
+      {
+        "symbol": "start[Saturday]",
+        "name": "Employees starting their five-day stretch (Saturday)",
+        "value": "4 employees",
+        "objective_coefficient": "1 employees/employee",
+        "plan_stays_optimal_while_coefficient_is": "0 employees/employee to 1.5 employees/employee"
+      }
+    ],
+    "decisions_at_zero": 3,
+    "binding_limits": [
+      {
+        "name": "Minimum staff on duty (Thursday)",
+        "rule": "start[Monday] + start[Tuesday] + start[Wednesday] + start[Thursday] + start[Sunday] ≥ 19",
+        "limit": "19 employees",
+        "used": "19 employees",
+        "objective_change_if_limit_rises_by_one": "+0.333333 employees per employee",
+        "that_change_holds_while_limit_is": "18 employees to 24 employees"
+      },
+      {
+        "name": "Minimum staff on duty (Monday)",
+        "rule": "start[Monday] + start[Thursday] + start[Friday] + start[Saturday] + start[Sunday] ≥ 17",
+        "limit": "17 employees",
+        "used": "17 employees",
+        "objective_change_if_limit_rises_by_one": "+0.333333 employees per employee",
+        "that_change_holds_while_limit_is": "14.5 employees to 17.5 employees"
+      },
+      {
+        "name": "Minimum staff on duty (Wednesday)",
+        "rule": "start[Monday] + start[Tuesday] + start[Wednesday] + start[Saturday] + start[Sunday] ≥ 15",
+        "limit": "15 employees",
+        "used": "15 employees",
+        "objective_change_if_limit_rises_by_one": "+0.333333 employees per employee",
+        "that_change_holds_while_limit_is": "14 employees to 26 employees"
+      },
+      {
+        "name": "Minimum staff on duty (Saturday)",
+        "rule": "start[Tuesday] + start[Wednesday] + start[Thursday] + start[Friday] + start[Saturday] ≥ 16",
+        "limit": "16 employees",
+        "used": "16 employees",
+        "objective_change_if_limit_rises_by_one": "+0.333333 employees per employee",
+        "that_change_holds_while_limit_is": "13.5 employees to 16.5 employees"
+      },
+      {
+        "name": "Minimum staff on duty (Sunday)",
+        "rule": "start[Wednesday] + start[Thursday] + start[Friday] + start[Saturday] + start[Sunday] ≥ 11",
+        "limit": "11 employees",
+        "used": "11 employees",
+        "objective_change_if_limit_rises_by_one": "0 employees per employee",
+        "that_change_holds_while_limit_is": "10.6667 employees to 12.6667 employees"
+      }
+    ],
+    "limits_with_room": [
+      {
+        "name": "Minimum staff on duty (Tuesday)",
+        "rule": "start[Monday] + start[Tuesday] + start[Friday] + start[Saturday] + start[Sunday] ≥ 13",
+        "limit": "13 employees",
+        "used": "14.6667 employees",
+        "margin": "1.66667 employees"
+      },
+      {
+        "name": "Minimum staff on duty (Friday)",
+        "rule": "start[Monday] + start[Tuesday] + start[Wednesday] + start[Thursday] + start[Friday] ≥ 14",
+        "limit": "14 employees",
+        "used": "19 employees",
+        "margin": "5 employees"
+      }
+    ],
+    "about_these_values": "Every variable is integer, so these numbers come from the LP relaxation (integrality dropped). Its optimum (22.3333) differs from the integer optimum (23), so treat them as indicative only.",
+    "parameters": [
+      {
+        "name": "Minimum staff on duty (Monday)",
+        "value": "17 employees"
+      },
+      {
+        "name": "Minimum staff on duty (Tuesday)",
+        "value": "13 employees"
+      },
+      {
+        "name": "Minimum staff on duty (Wednesday)",
+        "value": "15 employees"
+      },
+      {
+        "name": "Minimum staff on duty (Thursday)",
+        "value": "19 employees"
+      },
+      {
+        "name": "Minimum staff on duty (Friday)",
+        "value": "14 employees"
+      },
+      {
+        "name": "Minimum staff on duty (Saturday)",
+        "value": "16 employees"
+      },
+      {
+        "name": "Minimum staff on duty (Sunday)",
+        "value": "11 employees"
+      }
+    ]
+  }
+}

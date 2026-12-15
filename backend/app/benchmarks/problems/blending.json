@@ -1,0 +1,64 @@
+{
+  "id": "blending",
+  "title": "Feed blending",
+  "category": "Blending",
+  "tags": ["LP", "indexed", "4 variables", "quality limits"],
+  "prompt": "A feed mill mixes a 1,000 kg batch of chicken feed from corn, soybean meal, wheat bran and limestone. Corn costs $0.25/kg and contains 8% protein and 3% fiber. Soybean meal costs $0.50/kg with 48% protein and 7% fiber. Wheat bran costs $0.15/kg with 16% protein and 12% fiber. Limestone costs $0.06/kg and is 40% calcium; it has no protein or fiber, and the other ingredients contain no calcium. The feed must contain at least 18% protein, at most 5% fiber, and between 1% and 1.2% calcium. Find the cheapest blend.",
+  "expected": {
+    "status": "optimal",
+    "objective": 288.8,
+    "values": {
+      "amount[Corn]": 610,
+      "amount[Soybean meal]": 230,
+      "amount[Wheat bran]": 130,
+      "amount[Limestone]": 30
+    },
+    "reference": "Hand-built instance; HiGHS and GLOP agree on $288.80, with protein, fiber and the calcium ceiling binding."
+  },
+  "ir": {
+    "ir_version": "1.0",
+    "name": "Chicken feed blend",
+    "summary": "Choose how many kilograms of each ingredient go into a 1,000 kg batch so the feed meets its protein, fiber and calcium limits at the lowest cost.",
+    "sets": [
+      {"name": "Ingredients", "label": "Ingredients", "elements": ["Corn", "Soybean meal", "Wheat bran", "Limestone"]}
+    ],
+    "parameters": [
+      {"name": "cost", "label": "Ingredient cost", "unit": "$/kg", "index_sets": ["Ingredients"], "value": null,
+       "entries": [{"key": ["Corn"], "value": 0.25}, {"key": ["Soybean meal"], "value": 0.5}, {"key": ["Wheat bran"], "value": 0.15}, {"key": ["Limestone"], "value": 0.06}],
+       "default": null, "source_text": "Corn costs $0.25/kg"},
+      {"name": "protein", "label": "Protein content", "unit": "%", "index_sets": ["Ingredients"], "value": null,
+       "entries": [{"key": ["Corn"], "value": 8}, {"key": ["Soybean meal"], "value": 48}, {"key": ["Wheat bran"], "value": 16}, {"key": ["Limestone"], "value": 0}],
+       "default": null, "source_text": "contains 8% protein"},
+      {"name": "fiber", "label": "Fiber content", "unit": "%", "index_sets": ["Ingredients"], "value": null,
+       "entries": [{"key": ["Corn"], "value": 3}, {"key": ["Soybean meal"], "value": 7}, {"key": ["Wheat bran"], "value": 12}, {"key": ["Limestone"], "value": 0}],
+       "default": null, "source_text": "8% protein and 3% fiber"},
+      {"name": "calcium", "label": "Calcium content", "unit": "%", "index_sets": ["Ingredients"], "value": null,
+       "entries": [{"key": ["Corn"], "value": 0}, {"key": ["Soybean meal"], "value": 0}, {"key": ["Wheat bran"], "value": 0}, {"key": ["Limestone"], "value": 40}],
+       "default": null, "source_text": "is 40% calcium"},
+      {"name": "batch", "label": "Batch size", "unit": "kg", "index_sets": [], "value": 1000, "entries": [], "default": null, "source_text": "a 1,000 kg batch"},
+      {"name": "min_protein", "label": "Minimum protein", "unit": "%", "index_sets": [], "value": 18, "entries": [], "default": null, "source_text": "at least 18% protein"},
+      {"name": "max_fiber", "label": "Maximum fiber", "unit": "%", "index_sets": [], "value": 5, "entries": [], "default": null, "source_text": "at most 5% fiber"},
+      {"name": "min_calcium", "label": "Minimum calcium", "unit": "%", "index_sets": [], "value": 1, "entries": [], "default": null, "source_text": "between 1% and 1.2% calcium"},
+      {"name": "max_calcium", "label": "Maximum calcium", "unit": "%", "index_sets": [], "value": 1.2, "entries": [], "default": null, "source_text": "between 1% and 1.2% calcium"}
+    ],
+    "variables": [
+      {"name": "amount", "label": "Amount in the batch", "unit": "kg", "index_sets": ["Ingredients"], "domain": "continuous", "lower_bound": 0, "upper_bound": null}
+    ],
+    "objective": {"sense": "minimize", "name": "Batch cost", "unit": "$",
+                  "expression": "sum(i in Ingredients: cost[i] * amount[i])"},
+    "constraints": [
+      {"id": "batch_size", "name": "Batch size", "forall": null, "lhs": "sum(i in Ingredients: amount[i])", "sense": "==", "rhs": "batch",
+       "explanation": "The ingredients must add up to exactly one 1,000 kg batch.", "source_text": "mixes a 1,000 kg batch"},
+      {"id": "protein_min", "name": "Minimum protein", "forall": null, "lhs": "sum(i in Ingredients: protein[i] * amount[i])", "sense": ">=", "rhs": "min_protein * batch",
+       "explanation": "Protein from all ingredients must be at least 18% of the batch.", "source_text": "at least 18% protein"},
+      {"id": "fiber_max", "name": "Maximum fiber", "forall": null, "lhs": "sum(i in Ingredients: fiber[i] * amount[i])", "sense": "<=", "rhs": "max_fiber * batch",
+       "explanation": "Fiber from all ingredients can be at most 5% of the batch.", "source_text": "at most 5% fiber"},
+      {"id": "calcium_min", "name": "Minimum calcium", "forall": null, "lhs": "sum(i in Ingredients: calcium[i] * amount[i])", "sense": ">=", "rhs": "min_calcium * batch",
+       "explanation": "Calcium must be at least 1% of the batch.", "source_text": "between 1% and 1.2% calcium"},
+      {"id": "calcium_max", "name": "Maximum calcium", "forall": null, "lhs": "sum(i in Ingredients: calcium[i] * amount[i])", "sense": "<=", "rhs": "max_calcium * batch",
+       "explanation": "Calcium can be at most 1.2% of the batch.", "source_text": "between 1% and 1.2% calcium"}
+    ],
+    "assumptions": ["Nutrient percentages blend linearly by weight.", "Any amount of each ingredient is available."],
+    "missing_info": []
+  }
+}

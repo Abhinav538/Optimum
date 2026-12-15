@@ -1,0 +1,108 @@
+{
+  "example_id": "toy_workshop",
+  "facts_hash": "73ca3a3b9d70bb1d",
+  "topic": "solution",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:09:24+00:00",
+  "attempts": 1,
+  "elapsed_ms": 2271.0,
+  "usage": {
+    "input_tokens": 1048,
+    "output_tokens": 169,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2443
+  },
+  "text": "Make 20 toy soldiers and 60 toy trains each week for a profit of $180. Finishing and carpentry hours are both fully used and are what hold profit back: an extra hour of either would add an estimated $1, holding for finishing between 80 and 120 hours and for carpentry between 60 and 100 hours. Soldier demand is not a constraint, with room for 20 more. The plan stays best while soldier profit is between $2 and $4 and train profit between $1.50 and $3.",
+  "facts": {
+    "problem": "Toy workshop weekly production",
+    "goal": "maximize Weekly profit",
+    "objective_unit": "$",
+    "status": "optimal",
+    "objective_value": "$180",
+    "decisions": [
+      {
+        "symbol": "x",
+        "name": "Toy soldiers",
+        "value": "20 soldiers",
+        "objective_coefficient": "$3 per soldier",
+        "plan_stays_optimal_while_coefficient_is": "$2 per soldier to $4 per soldier"
+      },
+      {
+        "symbol": "y",
+        "name": "Toy trains",
+        "value": "60 trains",
+        "objective_coefficient": "$2 per train",
+        "plan_stays_optimal_while_coefficient_is": "$1.50 per train to $3 per train"
+      }
+    ],
+    "decisions_at_zero": 0,
+    "binding_limits": [
+      {
+        "name": "Available finishing hours",
+        "rule": "2x + y ≤ 100",
+        "limit": "100 hours",
+        "used": "100 hours",
+        "objective_change_if_limit_rises_by_one": "+$1 per hour",
+        "that_change_holds_while_limit_is": "80 hours to 120 hours"
+      },
+      {
+        "name": "Available carpentry hours",
+        "rule": "x + y ≤ 80",
+        "limit": "80 hours",
+        "used": "80 hours",
+        "objective_change_if_limit_rises_by_one": "+$1 per hour",
+        "that_change_holds_while_limit_is": "60 hours to 100 hours"
+      }
+    ],
+    "limits_with_room": [
+      {
+        "name": "Maximum soldier demand",
+        "rule": "x ≤ 40",
+        "limit": "40 soldiers",
+        "used": "20 soldiers",
+        "margin": "20 soldiers"
+      }
+    ],
+    "about_these_values": "Every variable is integer, so these numbers come from the LP relaxation (integrality dropped). It reaches the same optimum (180), so they describe the integer model near this solution.",
+    "parameters": [
+      {
+        "name": "Available finishing hours",
+        "value": "100 hours"
+      },
+      {
+        "name": "Available carpentry hours",
+        "value": "80 hours"
+      },
+      {
+        "name": "Maximum soldier demand",
+        "value": "40 soldiers"
+      },
+      {
+        "name": "Selling price per soldier",
+        "value": "$27 per soldier"
+      },
+      {
+        "name": "Raw material cost per soldier",
+        "value": "$10 per soldier"
+      },
+      {
+        "name": "Labor and overhead cost per soldier",
+        "value": "$14 per soldier"
+      },
+      {
+        "name": "Selling price per train",
+        "value": "$21 per train"
+      },
+      {
+        "name": "Raw material cost per train",
+        "value": "$9 per train"
+      },
+      {
+        "name": "Labor and overhead cost per train",
+        "value": "$10 per train"
+      }
+    ]
+  }
+}

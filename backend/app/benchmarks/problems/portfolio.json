@@ -1,0 +1,63 @@
+{
+  "id": "portfolio",
+  "title": "Portfolio allocation",
+  "category": "Finance",
+  "tags": ["LP", "indexed", "5 variables", "risk limit"],
+  "prompt": "Invest $500,000 across five funds to maximize expected annual return. Expected returns are 4% for Treasury bonds, 5.5% for corporate bonds, 7% for dividend stocks, 9% for growth stocks and 8% for a real estate fund, and their risk scores are 1, 2, 3, 5 and 4. The whole amount must be invested, with no more than 35% of it in any single fund, at least 30% in bonds (Treasury plus corporate), and a weighted average risk score of at most 3.",
+  "expected": {
+    "status": "optimal",
+    "objective": 34187.5,
+    "values": {
+      "invest[Treasury bonds]": 0,
+      "invest[Corporate bonds]": 162500,
+      "invest[Dividend stocks]": 175000,
+      "invest[Growth stocks]": 0,
+      "invest[Real estate fund]": 162500
+    },
+    "reference": "Hand-built instance; HiGHS and GLOP agree on $34,187.50 a year (6.84%), with the risk limit and the cap on dividend stocks binding."
+  },
+  "ir": {
+    "ir_version": "1.0",
+    "name": "Fund allocation",
+    "summary": "Split $500,000 across five funds to maximize expected annual return, within the per-fund cap, the minimum in bonds and the average risk limit.",
+    "sets": [
+      {"name": "Funds", "label": "Funds", "elements": ["Treasury bonds", "Corporate bonds", "Dividend stocks", "Growth stocks", "Real estate fund"]}
+    ],
+    "parameters": [
+      {"name": "capital", "label": "Amount to invest", "unit": "$", "index_sets": [], "value": 500000, "entries": [], "default": null, "source_text": "Invest $500,000"},
+      {"name": "expected_return", "label": "Expected return", "unit": "%", "index_sets": ["Funds"], "value": null,
+       "entries": [
+         {"key": ["Treasury bonds"], "value": 4}, {"key": ["Corporate bonds"], "value": 5.5}, {"key": ["Dividend stocks"], "value": 7},
+         {"key": ["Growth stocks"], "value": 9}, {"key": ["Real estate fund"], "value": 8}
+       ],
+       "default": null, "source_text": "Expected returns are 4% for Treasury bonds"},
+      {"name": "risk", "label": "Risk score", "unit": null, "index_sets": ["Funds"], "value": null,
+       "entries": [
+         {"key": ["Treasury bonds"], "value": 1}, {"key": ["Corporate bonds"], "value": 2}, {"key": ["Dividend stocks"], "value": 3},
+         {"key": ["Growth stocks"], "value": 5}, {"key": ["Real estate fund"], "value": 4}
+       ],
+       "default": null, "source_text": "their risk scores are 1, 2, 3, 5 and 4"},
+      {"name": "max_share", "label": "Cap per fund", "unit": "%", "index_sets": [], "value": 35, "entries": [], "default": null, "source_text": "no more than 35% of it in any single fund"},
+      {"name": "min_bonds", "label": "Minimum in bonds", "unit": "%", "index_sets": [], "value": 30, "entries": [], "default": null, "source_text": "at least 30% in bonds"},
+      {"name": "max_risk", "label": "Maximum average risk", "unit": null, "index_sets": [], "value": 3, "entries": [], "default": null, "source_text": "a weighted average risk score of at most 3"}
+    ],
+    "variables": [
+      {"name": "invest", "label": "Amount invested", "unit": "$", "index_sets": ["Funds"], "domain": "continuous", "lower_bound": 0, "upper_bound": null}
+    ],
+    "objective": {"sense": "maximize", "name": "Expected annual return", "unit": "$",
+                  "expression": "sum(f in Funds: expected_return[f] / 100 * invest[f])"},
+    "constraints": [
+      {"id": "invest_all", "name": "Invest everything", "forall": null, "lhs": "sum(f in Funds: invest[f])", "sense": "==", "rhs": "capital",
+       "explanation": "The whole $500,000 is invested.", "source_text": "The whole amount must be invested"},
+      {"id": "fund_cap", "name": "Cap per fund", "forall": "f in Funds", "lhs": "invest[f]", "sense": "<=", "rhs": "max_share / 100 * capital",
+       "explanation": "No single fund can hold more than 35% of the money.", "source_text": "no more than 35% of it in any single fund"},
+      {"id": "bond_floor", "name": "Minimum in bonds", "forall": null, "lhs": "invest['Treasury bonds'] + invest['Corporate bonds']", "sense": ">=", "rhs": "min_bonds / 100 * capital",
+       "explanation": "Treasury and corporate bonds together must hold at least 30% of the money.", "source_text": "at least 30% in bonds (Treasury plus corporate)"},
+      {"id": "risk_limit", "name": "Average risk", "forall": null, "lhs": "sum(f in Funds: risk[f] * invest[f])", "sense": "<=", "rhs": "max_risk * capital",
+       "explanation": "The risk score averaged over the money invested can be at most 3; with everything invested, that is the risk-weighted total over the $500,000.",
+       "source_text": "a weighted average risk score of at most 3"}
+    ],
+    "assumptions": ["Returns and risk scores are fixed estimates; the model has no variance term.", "Any amount can go into any fund, with no fees or minimums."],
+    "missing_info": []
+  }
+}

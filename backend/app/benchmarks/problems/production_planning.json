@@ -1,0 +1,62 @@
+{
+  "id": "production_planning",
+  "title": "Production planning",
+  "category": "Production",
+  "tags": ["LP", "multi-period", "inventory", "12 variables"],
+  "prompt": "A bicycle maker plans production for January to April. Demand is 300 bikes in January, 500 in February, 600 in March and 400 in April, and it must be met on time. Each month the plant can build up to 450 bikes on regular time at $200 per bike, plus up to 100 more on overtime at $260 per bike. Bikes built early can be stored at $15 per bike per month, charged on the stock left at the end of each month. The warehouse is empty at the start of January. Plan production to minimize total production and storage cost.",
+  "expected": {
+    "status": "optimal",
+    "objective": 366750,
+    "values": {
+      "regular[January]": 450,
+      "regular[February]": 450,
+      "regular[March]": 450,
+      "regular[April]": 400,
+      "overtime[January]": 0,
+      "overtime[February]": 0,
+      "overtime[March]": 50,
+      "overtime[April]": 0,
+      "stock[January]": 150,
+      "stock[February]": 100,
+      "stock[March]": 0,
+      "stock[April]": 0
+    },
+    "reference": "Hand-built instance; HiGHS and GLOP agree on $366,750: build ahead in January and February and use 50 overtime bikes in March."
+  },
+  "ir": {
+    "ir_version": "1.0",
+    "name": "Bicycle production plan",
+    "summary": "Decide how many bikes to build on regular time and overtime each month, and how many to carry in stock, so demand is met on time at the lowest production and storage cost.",
+    "sets": [
+      {"name": "Months", "label": "Months", "elements": ["January", "February", "March", "April"]}
+    ],
+    "parameters": [
+      {"name": "demand", "label": "Demand", "unit": "bikes", "index_sets": ["Months"], "value": null,
+       "entries": [{"key": ["January"], "value": 300}, {"key": ["February"], "value": 500}, {"key": ["March"], "value": 600}, {"key": ["April"], "value": 400}],
+       "default": null, "source_text": "Demand is 300 bikes in January, 500 in February, 600 in March and 400 in April"},
+      {"name": "regular_capacity", "label": "Regular-time capacity", "unit": "bikes", "index_sets": [], "value": 450, "entries": [], "default": null, "source_text": "up to 450 bikes on regular time"},
+      {"name": "overtime_capacity", "label": "Overtime capacity", "unit": "bikes", "index_sets": [], "value": 100, "entries": [], "default": null, "source_text": "up to 100 more on overtime"},
+      {"name": "regular_cost", "label": "Regular-time cost", "unit": "$/bike", "index_sets": [], "value": 200, "entries": [], "default": null, "source_text": "at $200 per bike"},
+      {"name": "overtime_cost", "label": "Overtime cost", "unit": "$/bike", "index_sets": [], "value": 260, "entries": [], "default": null, "source_text": "at $260 per bike"},
+      {"name": "holding_cost", "label": "Storage cost", "unit": "$/bike", "index_sets": [], "value": 15, "entries": [], "default": null, "source_text": "stored at $15 per bike per month"}
+    ],
+    "variables": [
+      {"name": "regular", "label": "Built on regular time", "unit": "bikes", "index_sets": ["Months"], "domain": "continuous", "lower_bound": 0, "upper_bound": null},
+      {"name": "overtime", "label": "Built on overtime", "unit": "bikes", "index_sets": ["Months"], "domain": "continuous", "lower_bound": 0, "upper_bound": null},
+      {"name": "stock", "label": "Stock at month end", "unit": "bikes", "index_sets": ["Months"], "domain": "continuous", "lower_bound": 0, "upper_bound": null}
+    ],
+    "objective": {"sense": "minimize", "name": "Total cost", "unit": "$",
+                  "expression": "sum(m in Months: regular_cost * regular[m] + overtime_cost * overtime[m] + holding_cost * stock[m])"},
+    "constraints": [
+      {"id": "balance", "name": "Stock balance", "forall": "m in Months", "lhs": "stock[m]", "sense": "==", "rhs": "stock[m-1] + regular[m] + overtime[m] - demand[m]",
+       "explanation": "Stock at the end of a month is last month's stock plus this month's production minus this month's demand; the warehouse starts empty, and stock can never go negative, so demand is met on time.",
+       "source_text": "it must be met on time"},
+      {"id": "regular_limit", "name": "Regular-time capacity", "forall": "m in Months", "lhs": "regular[m]", "sense": "<=", "rhs": "regular_capacity",
+       "explanation": "At most 450 bikes can be built on regular time in any month.", "source_text": "up to 450 bikes on regular time"},
+      {"id": "overtime_limit", "name": "Overtime capacity", "forall": "m in Months", "lhs": "overtime[m]", "sense": "<=", "rhs": "overtime_capacity",
+       "explanation": "At most 100 extra bikes can be built on overtime in any month.", "source_text": "up to 100 more on overtime"}
+    ],
+    "assumptions": ["Production is treated as continuous; the optimum is whole bikes anyway.", "Bikes built in a month can meet that month's demand."],
+    "missing_info": []
+  }
+}

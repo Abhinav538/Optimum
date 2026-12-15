@@ -1,0 +1,54 @@
+{
+  "id": "toy_workshop",
+  "title": "Toy workshop",
+  "category": "Production",
+  "tags": ["LP", "2 variables", "shadow prices", "classic"],
+  "prompt": "A small workshop makes wooden toy soldiers and toy trains. A soldier sells for $27, uses $10 of raw materials and adds $14 of labor and overhead. A train sells for $21, uses $9 of raw materials and adds $10 of labor and overhead. Each soldier needs 2 hours of finishing and 1 hour of carpentry; each train needs 1 hour of finishing and 1 hour of carpentry. Each week there are 100 finishing hours and 80 carpentry hours available. Demand for trains is unlimited, but at most 40 soldiers sell per week. How many of each toy should the workshop make each week to maximize profit?",
+  "expected": {
+    "status": "optimal",
+    "objective": 180,
+    "values": {"soldiers": 20, "trains": 60},
+    "reference": "Winston, Operations Research: Applications and Algorithms, ch. 3 (the Giapetto woodcarving LP): $180 a week from 20 soldiers and 60 trains."
+  },
+  "ir": {
+    "ir_version": "1.0",
+    "name": "Toy workshop",
+    "summary": "Choose how many toy soldiers and trains to make each week to maximize profit within the finishing and carpentry hours and the demand for soldiers.",
+    "sets": [],
+    "parameters": [
+      {"name": "soldier_price", "label": "Soldier price", "unit": "$/toy", "index_sets": [], "value": 27, "entries": [], "default": null, "source_text": "A soldier sells for $27"},
+      {"name": "soldier_materials", "label": "Soldier raw materials", "unit": "$/toy", "index_sets": [], "value": 10, "entries": [], "default": null, "source_text": "uses $10 of raw materials"},
+      {"name": "soldier_overhead", "label": "Soldier labor and overhead", "unit": "$/toy", "index_sets": [], "value": 14, "entries": [], "default": null, "source_text": "adds $14 of labor and overhead"},
+      {"name": "train_price", "label": "Train price", "unit": "$/toy", "index_sets": [], "value": 21, "entries": [], "default": null, "source_text": "A train sells for $21"},
+      {"name": "train_materials", "label": "Train raw materials", "unit": "$/toy", "index_sets": [], "value": 9, "entries": [], "default": null, "source_text": "uses $9 of raw materials"},
+      {"name": "train_overhead", "label": "Train labor and overhead", "unit": "$/toy", "index_sets": [], "value": 10, "entries": [], "default": null, "source_text": "adds $10 of labor and overhead"},
+      {"name": "soldier_finishing", "label": "Finishing hours per soldier", "unit": "hours/toy", "index_sets": [], "value": 2, "entries": [], "default": null, "source_text": "Each soldier needs 2 hours of finishing"},
+      {"name": "soldier_carpentry", "label": "Carpentry hours per soldier", "unit": "hours/toy", "index_sets": [], "value": 1, "entries": [], "default": null, "source_text": "Each soldier needs 2 hours of finishing and 1 hour of carpentry"},
+      {"name": "train_finishing", "label": "Finishing hours per train", "unit": "hours/toy", "index_sets": [], "value": 1, "entries": [], "default": null, "source_text": "each train needs 1 hour of finishing"},
+      {"name": "train_carpentry", "label": "Carpentry hours per train", "unit": "hours/toy", "index_sets": [], "value": 1, "entries": [], "default": null, "source_text": "each train needs 1 hour of finishing and 1 hour of carpentry"},
+      {"name": "finishing_hours", "label": "Finishing hours available", "unit": "hours", "index_sets": [], "value": 100, "entries": [], "default": null, "source_text": "100 finishing hours"},
+      {"name": "carpentry_hours", "label": "Carpentry hours available", "unit": "hours", "index_sets": [], "value": 80, "entries": [], "default": null, "source_text": "80 carpentry hours"},
+      {"name": "soldier_demand", "label": "Soldier demand", "unit": "toys", "index_sets": [], "value": 40, "entries": [], "default": null, "source_text": "at most 40 soldiers sell per week"}
+    ],
+    "variables": [
+      {"name": "soldiers", "label": "Soldiers", "unit": "toys", "index_sets": [], "domain": "continuous", "lower_bound": 0, "upper_bound": null},
+      {"name": "trains", "label": "Trains", "unit": "toys", "index_sets": [], "domain": "continuous", "lower_bound": 0, "upper_bound": null}
+    ],
+    "objective": {"sense": "maximize", "name": "Weekly profit", "unit": "$",
+                  "expression": "(soldier_price - soldier_materials - soldier_overhead)*soldiers + (train_price - train_materials - train_overhead)*trains"},
+    "constraints": [
+      {"id": "finishing", "name": "Finishing hours", "forall": null, "lhs": "soldier_finishing*soldiers + train_finishing*trains", "sense": "<=", "rhs": "finishing_hours",
+       "explanation": "A soldier takes 2 finishing hours and a train 1; together they cannot use more than the 100 hours available each week.", "source_text": "100 finishing hours"},
+      {"id": "carpentry", "name": "Carpentry hours", "forall": null, "lhs": "soldier_carpentry*soldiers + train_carpentry*trains", "sense": "<=", "rhs": "carpentry_hours",
+       "explanation": "Each toy takes 1 carpentry hour, and only 80 are available each week.", "source_text": "80 carpentry hours"},
+      {"id": "soldier_sales", "name": "Soldier demand", "forall": null, "lhs": "soldiers", "sense": "<=", "rhs": "soldier_demand",
+       "explanation": "There is no point making more soldiers than the 40 that sell each week.", "source_text": "at most 40 soldiers sell per week"}
+    ],
+    "assumptions": [
+      "Profit per toy is its price minus raw materials and labor and overhead.",
+      "Every train made sells; soldiers sell up to the weekly demand.",
+      "The plan is treated as continuous; its optimum is whole numbers anyway."
+    ],
+    "missing_info": []
+  }
+}

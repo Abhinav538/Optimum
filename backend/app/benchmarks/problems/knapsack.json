@@ -1,0 +1,56 @@
+{
+  "id": "knapsack",
+  "title": "Knapsack",
+  "category": "Selection",
+  "tags": ["binary", "indexed", "8 variables", "classic"],
+  "prompt": "A cargo drone can carry at most 20 kg on its next flight. Eight parcels are waiting, each with a weight and a delivery fee: a laptop (3 kg, $50), a camera kit (4 kg, $60), medical supplies (5 kg, $72), drone parts (6 kg, $80), books (2 kg, $22), a tablet (1 kg, $18), audio gear (7 kg, $92) and phone cases (2 kg, $20). Each parcel either flies whole or waits for a later flight. Which parcels should fly to earn the most in fees?",
+  "expected": {
+    "status": "optimal",
+    "objective": 292,
+    "values": {
+      "load[Laptop]": 1,
+      "load[Camera kit]": 1,
+      "load[Medical supplies]": 1,
+      "load[Drone parts]": 0,
+      "load[Books]": 0,
+      "load[Tablet]": 1,
+      "load[Audio gear]": 1,
+      "load[Phone cases]": 0
+    },
+    "reference": "Exhaustive check of all 256 loads: $292 is the unique best (loading parcels by fee per kg earns only $280)."
+  },
+  "ir": {
+    "ir_version": "1.0",
+    "name": "Drone cargo",
+    "summary": "Choose which parcels to load on the drone's next flight to earn the most in delivery fees without exceeding its 20 kg payload.",
+    "sets": [
+      {"name": "Parcels", "label": "Parcels", "elements": ["Laptop", "Camera kit", "Medical supplies", "Drone parts", "Books", "Tablet", "Audio gear", "Phone cases"]}
+    ],
+    "parameters": [
+      {"name": "weight", "label": "Parcel weight", "unit": "kg", "index_sets": ["Parcels"], "value": null,
+       "entries": [
+         {"key": ["Laptop"], "value": 3}, {"key": ["Camera kit"], "value": 4}, {"key": ["Medical supplies"], "value": 5}, {"key": ["Drone parts"], "value": 6},
+         {"key": ["Books"], "value": 2}, {"key": ["Tablet"], "value": 1}, {"key": ["Audio gear"], "value": 7}, {"key": ["Phone cases"], "value": 2}
+       ],
+       "default": null, "source_text": "each with a weight and a delivery fee"},
+      {"name": "fee", "label": "Delivery fee", "unit": "$", "index_sets": ["Parcels"], "value": null,
+       "entries": [
+         {"key": ["Laptop"], "value": 50}, {"key": ["Camera kit"], "value": 60}, {"key": ["Medical supplies"], "value": 72}, {"key": ["Drone parts"], "value": 80},
+         {"key": ["Books"], "value": 22}, {"key": ["Tablet"], "value": 18}, {"key": ["Audio gear"], "value": 92}, {"key": ["Phone cases"], "value": 20}
+       ],
+       "default": null, "source_text": "each with a weight and a delivery fee"},
+      {"name": "payload", "label": "Payload limit", "unit": "kg", "index_sets": [], "value": 20, "entries": [], "default": null, "source_text": "can carry at most 20 kg"}
+    ],
+    "variables": [
+      {"name": "load", "label": "Parcel loaded", "unit": null, "index_sets": ["Parcels"], "domain": "binary", "lower_bound": 0, "upper_bound": 1}
+    ],
+    "objective": {"sense": "maximize", "name": "Delivery fees", "unit": "$",
+                  "expression": "sum(p in Parcels: fee[p] * load[p])"},
+    "constraints": [
+      {"id": "payload_limit", "name": "Payload limit", "forall": null, "lhs": "sum(p in Parcels: weight[p] * load[p])", "sense": "<=", "rhs": "payload",
+       "explanation": "The parcels on board cannot weigh more than the drone's 20 kg payload.", "source_text": "A cargo drone can carry at most 20 kg on its next flight"}
+    ],
+    "assumptions": ["A parcel cannot be split: it flies whole or not at all.", "Parcels that wait earn nothing on this flight."],
+    "missing_info": []
+  }
+}

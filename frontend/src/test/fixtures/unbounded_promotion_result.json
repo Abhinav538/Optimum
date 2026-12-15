@@ -1,0 +1,1684 @@
+{
+ "ir": {
+  "ir_version": "1.0",
+  "name": "Bakery promotion",
+  "summary": "Choose daily cake and cupcake sales to maximize profit, with at least two cupcakes per cake and at least 50 cupcakes.",
+  "sets": [],
+  "parameters": [
+   {
+    "name": "profit_cake",
+    "label": "Profit per cake",
+    "unit": "$/cake",
+    "index_sets": [],
+    "value": 12.0,
+    "entries": [],
+    "default": null,
+    "source_text": "$12 profit on each cake"
+   },
+   {
+    "name": "profit_cupcake",
+    "label": "Profit per cupcake",
+    "unit": "$/cupcake",
+    "index_sets": [],
+    "value": 3.0,
+    "entries": [],
+    "default": null,
+    "source_text": "$3 on each cupcake"
+   },
+   {
+    "name": "cupcakes_per_cake",
+    "label": "Cupcakes per cake",
+    "unit": "cupcakes/cake",
+    "index_sets": [],
+    "value": 2.0,
+    "entries": [],
+    "default": null,
+    "source_text": "at least 2 cupcakes"
+   },
+   {
+    "name": "min_cupcakes",
+    "label": "Minimum cupcakes",
+    "unit": "cupcakes",
+    "index_sets": [],
+    "value": 50.0,
+    "entries": [],
+    "default": null,
+    "source_text": "at least 50 cupcakes a day"
+   }
+  ],
+  "variables": [
+   {
+    "name": "x",
+    "label": "Cakes",
+    "unit": "cakes",
+    "index_sets": [],
+    "domain": "integer",
+    "lower_bound": 0.0,
+    "upper_bound": null
+   },
+   {
+    "name": "y",
+    "label": "Cupcakes",
+    "unit": "cupcakes",
+    "index_sets": [],
+    "domain": "integer",
+    "lower_bound": 0.0,
+    "upper_bound": null
+   }
+  ],
+  "objective": {
+   "sense": "maximize",
+   "name": "Daily profit",
+   "unit": "$",
+   "expression": "profit_cake*x + profit_cupcake*y"
+  },
+  "constraints": [
+   {
+    "id": "pairing",
+    "name": "Cupcakes per cake",
+    "forall": null,
+    "lhs": "y",
+    "sense": ">=",
+    "rhs": "cupcakes_per_cake*x",
+    "explanation": "Each cake sold must be matched by at least 2 cupcakes sold.",
+    "source_text": "For every cake it sells it must also sell at least 2 cupcakes"
+   },
+   {
+    "id": "min_cupcake_sales",
+    "name": "Minimum cupcakes",
+    "forall": null,
+    "lhs": "y",
+    "sense": ">=",
+    "rhs": "min_cupcakes",
+    "explanation": "At least 50 cupcakes must be sold each day.",
+    "source_text": "at least 50 cupcakes a day"
+   }
+  ],
+  "assumptions": [
+   "Cakes and cupcakes are sold in whole units.",
+   "Every item made can be sold."
+  ],
+  "missing_info": []
+ },
+ "validation": {
+  "ok": true,
+  "issues": [
+   {
+    "severity": "warning",
+    "code": "LIKELY_UNBOUNDED",
+    "message": "Increasing y improves the objective and no constraint or bound stops it, so the objective is probably unbounded.",
+    "path": "/variables/1",
+    "start": null,
+    "end": null,
+    "hint": "Add the missing capacity, demand or budget limit."
+   }
+  ],
+  "stats": {
+   "variables": 2,
+   "constraints": 2,
+   "integer_variables": 2,
+   "binary_variables": 0,
+   "nonzeros": 3,
+   "problem_class": "IP"
+  },
+  "needs_input": []
+ },
+ "latex": {
+  "document": "\\begin{aligned}\n\\max \\quad & Z = 12x + 3y \\\\\n\\text{s.t.} \\quad & y \\ge 2x && \\text{Cupcakes per cake} \\\\\n& y \\ge 50 && \\text{Minimum cupcakes} \\\\\n& x,\\ y \\in \\mathbb{Z}_{\\ge 0}\n\\end{aligned}",
+  "rows": [
+   {
+    "kind": "objective",
+    "id": null,
+    "label": "Daily profit",
+    "math": "\\max\\ Z = 12x + 3y"
+   },
+   {
+    "kind": "constraint",
+    "id": "pairing",
+    "label": "Cupcakes per cake",
+    "math": "y \\ge 2x"
+   },
+   {
+    "kind": "constraint",
+    "id": "min_cupcake_sales",
+    "label": "Minimum cupcakes",
+    "math": "y \\ge 50"
+   },
+   {
+    "kind": "domain",
+    "id": null,
+    "label": "",
+    "math": "x,\\ y \\in \\mathbb{Z}_{\\ge 0}"
+   }
+  ]
+ },
+ "solution": {
+  "status": "unbounded",
+  "status_message": "The objective can improve without limit",
+  "objective": null,
+  "objective_name": "Daily profit",
+  "objective_unit": "$",
+  "sense": "maximize",
+  "solver_id": "highs",
+  "solver_name": "HiGHS 1.16.1 (via Pyomo)",
+  "selection_reason": "Auto: every variable is integer, solved with HiGHS branch-and-cut (CP-SAT also fits).",
+  "solve_time_ms": 12.0,
+  "mip_gap": null,
+  "best_bound": null,
+  "problem_class": "IP",
+  "variables": [
+   {
+    "index": 0,
+    "name": "x",
+    "key": [],
+    "label": "x",
+    "title": "Cakes",
+    "unit": "cakes",
+    "domain": "integer",
+    "value": null
+   },
+   {
+    "index": 1,
+    "name": "y",
+    "key": [],
+    "label": "y",
+    "title": "Cupcakes",
+    "unit": "cupcakes",
+    "domain": "integer",
+    "value": null
+   }
+  ],
+  "constraints": [
+   {
+    "index": 0,
+    "id": "pairing",
+    "key": [],
+    "label": "pairing",
+    "title": "Cupcakes per cake",
+    "sense": ">=",
+    "rhs": -0.0,
+    "activity": null,
+    "slack": null,
+    "binding": null
+   },
+   {
+    "index": 1,
+    "id": "min_cupcake_sales",
+    "key": [],
+    "label": "min_cupcake_sales",
+    "title": "Minimum cupcakes",
+    "sense": ">=",
+    "rhs": 50.0,
+    "activity": null,
+    "slack": null,
+    "binding": null
+   }
+  ],
+  "notes": [
+   "The solver could only tell the model is infeasible or unbounded; a feasibility check showed it is unbounded."
+  ]
+ },
+ "sensitivity": null,
+ "diagnosis": {
+  "kind": "unbounded",
+  "summary": "Daily profit can increase without limit: increasing Cakes and Cupcakes together (in the ratio 0.5 : 1) never violates a constraint, and each step adds $9 to daily profit. The description probably leaves out a limit on Cakes and Cupcakes, such as a capacity, budget or demand cap.",
+  "conflict": [],
+  "conflict_complete": true,
+  "fixes": [],
+  "combined_fix": [],
+  "ray": [
+   {
+    "index": 0,
+    "label": "x",
+    "title": "Cakes",
+    "unit": "cakes",
+    "step": 0.5
+   },
+   {
+    "index": 1,
+    "label": "y",
+    "title": "Cupcakes",
+    "unit": "cupcakes",
+    "step": 1.0
+   }
+  ],
+  "objective_rate": 9.0,
+  "notes": []
+ },
+ "plot": {
+  "kind": "region",
+  "region": {
+   "x": {
+    "var_index": 0,
+    "label": "x",
+    "title": "Cakes",
+    "unit": "cakes",
+    "integer": true
+   },
+   "y": {
+    "var_index": 1,
+    "label": "y",
+    "title": "Cupcakes",
+    "unit": "cupcakes",
+    "integer": true
+   },
+   "viewport": {
+    "xmin": 0.0,
+    "xmax": 30.0,
+    "ymin": 0.0,
+    "ymax": 60.0
+   },
+   "lines": [
+    {
+     "kind": "constraint",
+     "row_index": 0,
+     "constraint_id": "pairing",
+     "label": "Cupcakes per cake",
+     "a": [
+      -2.0,
+      1.0
+     ],
+     "b": -0.0,
+     "sense": ">=",
+     "segment": [
+      [
+       0.0,
+       0.0
+      ],
+      [
+       30.0,
+       60.0
+      ]
+     ],
+     "binding": false
+    },
+    {
+     "kind": "constraint",
+     "row_index": 1,
+     "constraint_id": "min_cupcake_sales",
+     "label": "Minimum cupcakes",
+     "a": [
+      0.0,
+      1.0
+     ],
+     "b": 50.0,
+     "sense": ">=",
+     "segment": [
+      [
+       0.0,
+       50.0
+      ],
+      [
+       30.0,
+       50.0
+      ]
+     ],
+     "binding": false
+    }
+   ],
+   "polygon": [
+    [
+     25.0,
+     50.0
+    ],
+    [
+     30.0,
+     60.0
+    ],
+    [
+     0.0,
+     60.0
+    ],
+    [
+     0.0,
+     50.0
+    ]
+   ],
+   "region": "unbounded",
+   "vertices": [
+    {
+     "x": 25.0,
+     "y": 50.0,
+     "objective": 450.0,
+     "lines": [
+      "Cupcakes per cake",
+      "Minimum cupcakes"
+     ]
+    },
+    {
+     "x": 0.0,
+     "y": 50.0,
+     "objective": 150.0,
+     "lines": [
+      "Minimum cupcakes"
+     ]
+    }
+   ],
+   "optimum": null,
+   "objective": {
+    "coefficients": [
+     12.0,
+     3.0
+    ],
+    "value": null,
+    "segment": null
+   },
+   "lattice": {
+    "points": [
+     [
+      0.0,
+      50.0
+     ],
+     [
+      0.0,
+      51.0
+     ],
+     [
+      0.0,
+      52.0
+     ],
+     [
+      0.0,
+      53.0
+     ],
+     [
+      0.0,
+      54.0
+     ],
+     [
+      0.0,
+      55.0
+     ],
+     [
+      0.0,
+      56.0
+     ],
+     [
+      0.0,
+      57.0
+     ],
+     [
+      0.0,
+      58.0
+     ],
+     [
+      0.0,
+      59.0
+     ],
+     [
+      0.0,
+      60.0
+     ],
+     [
+      1.0,
+      50.0
+     ],
+     [
+      1.0,
+      51.0
+     ],
+     [
+      1.0,
+      52.0
+     ],
+     [
+      1.0,
+      53.0
+     ],
+     [
+      1.0,
+      54.0
+     ],
+     [
+      1.0,
+      55.0
+     ],
+     [
+      1.0,
+      56.0
+     ],
+     [
+      1.0,
+      57.0
+     ],
+     [
+      1.0,
+      58.0
+     ],
+     [
+      1.0,
+      59.0
+     ],
+     [
+      1.0,
+      60.0
+     ],
+     [
+      2.0,
+      50.0
+     ],
+     [
+      2.0,
+      51.0
+     ],
+     [
+      2.0,
+      52.0
+     ],
+     [
+      2.0,
+      53.0
+     ],
+     [
+      2.0,
+      54.0
+     ],
+     [
+      2.0,
+      55.0
+     ],
+     [
+      2.0,
+      56.0
+     ],
+     [
+      2.0,
+      57.0
+     ],
+     [
+      2.0,
+      58.0
+     ],
+     [
+      2.0,
+      59.0
+     ],
+     [
+      2.0,
+      60.0
+     ],
+     [
+      3.0,
+      50.0
+     ],
+     [
+      3.0,
+      51.0
+     ],
+     [
+      3.0,
+      52.0
+     ],
+     [
+      3.0,
+      53.0
+     ],
+     [
+      3.0,
+      54.0
+     ],
+     [
+      3.0,
+      55.0
+     ],
+     [
+      3.0,
+      56.0
+     ],
+     [
+      3.0,
+      57.0
+     ],
+     [
+      3.0,
+      58.0
+     ],
+     [
+      3.0,
+      59.0
+     ],
+     [
+      3.0,
+      60.0
+     ],
+     [
+      4.0,
+      50.0
+     ],
+     [
+      4.0,
+      51.0
+     ],
+     [
+      4.0,
+      52.0
+     ],
+     [
+      4.0,
+      53.0
+     ],
+     [
+      4.0,
+      54.0
+     ],
+     [
+      4.0,
+      55.0
+     ],
+     [
+      4.0,
+      56.0
+     ],
+     [
+      4.0,
+      57.0
+     ],
+     [
+      4.0,
+      58.0
+     ],
+     [
+      4.0,
+      59.0
+     ],
+     [
+      4.0,
+      60.0
+     ],
+     [
+      5.0,
+      50.0
+     ],
+     [
+      5.0,
+      51.0
+     ],
+     [
+      5.0,
+      52.0
+     ],
+     [
+      5.0,
+      53.0
+     ],
+     [
+      5.0,
+      54.0
+     ],
+     [
+      5.0,
+      55.0
+     ],
+     [
+      5.0,
+      56.0
+     ],
+     [
+      5.0,
+      57.0
+     ],
+     [
+      5.0,
+      58.0
+     ],
+     [
+      5.0,
+      59.0
+     ],
+     [
+      5.0,
+      60.0
+     ],
+     [
+      6.0,
+      50.0
+     ],
+     [
+      6.0,
+      51.0
+     ],
+     [
+      6.0,
+      52.0
+     ],
+     [
+      6.0,
+      53.0
+     ],
+     [
+      6.0,
+      54.0
+     ],
+     [
+      6.0,
+      55.0
+     ],
+     [
+      6.0,
+      56.0
+     ],
+     [
+      6.0,
+      57.0
+     ],
+     [
+      6.0,
+      58.0
+     ],
+     [
+      6.0,
+      59.0
+     ],
+     [
+      6.0,
+      60.0
+     ],
+     [
+      7.0,
+      50.0
+     ],
+     [
+      7.0,
+      51.0
+     ],
+     [
+      7.0,
+      52.0
+     ],
+     [
+      7.0,
+      53.0
+     ],
+     [
+      7.0,
+      54.0
+     ],
+     [
+      7.0,
+      55.0
+     ],
+     [
+      7.0,
+      56.0
+     ],
+     [
+      7.0,
+      57.0
+     ],
+     [
+      7.0,
+      58.0
+     ],
+     [
+      7.0,
+      59.0
+     ],
+     [
+      7.0,
+      60.0
+     ],
+     [
+      8.0,
+      50.0
+     ],
+     [
+      8.0,
+      51.0
+     ],
+     [
+      8.0,
+      52.0
+     ],
+     [
+      8.0,
+      53.0
+     ],
+     [
+      8.0,
+      54.0
+     ],
+     [
+      8.0,
+      55.0
+     ],
+     [
+      8.0,
+      56.0
+     ],
+     [
+      8.0,
+      57.0
+     ],
+     [
+      8.0,
+      58.0
+     ],
+     [
+      8.0,
+      59.0
+     ],
+     [
+      8.0,
+      60.0
+     ],
+     [
+      9.0,
+      50.0
+     ],
+     [
+      9.0,
+      51.0
+     ],
+     [
+      9.0,
+      52.0
+     ],
+     [
+      9.0,
+      53.0
+     ],
+     [
+      9.0,
+      54.0
+     ],
+     [
+      9.0,
+      55.0
+     ],
+     [
+      9.0,
+      56.0
+     ],
+     [
+      9.0,
+      57.0
+     ],
+     [
+      9.0,
+      58.0
+     ],
+     [
+      9.0,
+      59.0
+     ],
+     [
+      9.0,
+      60.0
+     ],
+     [
+      10.0,
+      50.0
+     ],
+     [
+      10.0,
+      51.0
+     ],
+     [
+      10.0,
+      52.0
+     ],
+     [
+      10.0,
+      53.0
+     ],
+     [
+      10.0,
+      54.0
+     ],
+     [
+      10.0,
+      55.0
+     ],
+     [
+      10.0,
+      56.0
+     ],
+     [
+      10.0,
+      57.0
+     ],
+     [
+      10.0,
+      58.0
+     ],
+     [
+      10.0,
+      59.0
+     ],
+     [
+      10.0,
+      60.0
+     ],
+     [
+      11.0,
+      50.0
+     ],
+     [
+      11.0,
+      51.0
+     ],
+     [
+      11.0,
+      52.0
+     ],
+     [
+      11.0,
+      53.0
+     ],
+     [
+      11.0,
+      54.0
+     ],
+     [
+      11.0,
+      55.0
+     ],
+     [
+      11.0,
+      56.0
+     ],
+     [
+      11.0,
+      57.0
+     ],
+     [
+      11.0,
+      58.0
+     ],
+     [
+      11.0,
+      59.0
+     ],
+     [
+      11.0,
+      60.0
+     ],
+     [
+      12.0,
+      50.0
+     ],
+     [
+      12.0,
+      51.0
+     ],
+     [
+      12.0,
+      52.0
+     ],
+     [
+      12.0,
+      53.0
+     ],
+     [
+      12.0,
+      54.0
+     ],
+     [
+      12.0,
+      55.0
+     ],
+     [
+      12.0,
+      56.0
+     ],
+     [
+      12.0,
+      57.0
+     ],
+     [
+      12.0,
+      58.0
+     ],
+     [
+      12.0,
+      59.0
+     ],
+     [
+      12.0,
+      60.0
+     ],
+     [
+      13.0,
+      50.0
+     ],
+     [
+      13.0,
+      51.0
+     ],
+     [
+      13.0,
+      52.0
+     ],
+     [
+      13.0,
+      53.0
+     ],
+     [
+      13.0,
+      54.0
+     ],
+     [
+      13.0,
+      55.0
+     ],
+     [
+      13.0,
+      56.0
+     ],
+     [
+      13.0,
+      57.0
+     ],
+     [
+      13.0,
+      58.0
+     ],
+     [
+      13.0,
+      59.0
+     ],
+     [
+      13.0,
+      60.0
+     ],
+     [
+      14.0,
+      50.0
+     ],
+     [
+      14.0,
+      51.0
+     ],
+     [
+      14.0,
+      52.0
+     ],
+     [
+      14.0,
+      53.0
+     ],
+     [
+      14.0,
+      54.0
+     ],
+     [
+      14.0,
+      55.0
+     ],
+     [
+      14.0,
+      56.0
+     ],
+     [
+      14.0,
+      57.0
+     ],
+     [
+      14.0,
+      58.0
+     ],
+     [
+      14.0,
+      59.0
+     ],
+     [
+      14.0,
+      60.0
+     ],
+     [
+      15.0,
+      50.0
+     ],
+     [
+      15.0,
+      51.0
+     ],
+     [
+      15.0,
+      52.0
+     ],
+     [
+      15.0,
+      53.0
+     ],
+     [
+      15.0,
+      54.0
+     ],
+     [
+      15.0,
+      55.0
+     ],
+     [
+      15.0,
+      56.0
+     ],
+     [
+      15.0,
+      57.0
+     ],
+     [
+      15.0,
+      58.0
+     ],
+     [
+      15.0,
+      59.0
+     ],
+     [
+      15.0,
+      60.0
+     ],
+     [
+      16.0,
+      50.0
+     ],
+     [
+      16.0,
+      51.0
+     ],
+     [
+      16.0,
+      52.0
+     ],
+     [
+      16.0,
+      53.0
+     ],
+     [
+      16.0,
+      54.0
+     ],
+     [
+      16.0,
+      55.0
+     ],
+     [
+      16.0,
+      56.0
+     ],
+     [
+      16.0,
+      57.0
+     ],
+     [
+      16.0,
+      58.0
+     ],
+     [
+      16.0,
+      59.0
+     ],
+     [
+      16.0,
+      60.0
+     ],
+     [
+      17.0,
+      50.0
+     ],
+     [
+      17.0,
+      51.0
+     ],
+     [
+      17.0,
+      52.0
+     ],
+     [
+      17.0,
+      53.0
+     ],
+     [
+      17.0,
+      54.0
+     ],
+     [
+      17.0,
+      55.0
+     ],
+     [
+      17.0,
+      56.0
+     ],
+     [
+      17.0,
+      57.0
+     ],
+     [
+      17.0,
+      58.0
+     ],
+     [
+      17.0,
+      59.0
+     ],
+     [
+      17.0,
+      60.0
+     ],
+     [
+      18.0,
+      50.0
+     ],
+     [
+      18.0,
+      51.0
+     ],
+     [
+      18.0,
+      52.0
+     ],
+     [
+      18.0,
+      53.0
+     ],
+     [
+      18.0,
+      54.0
+     ],
+     [
+      18.0,
+      55.0
+     ],
+     [
+      18.0,
+      56.0
+     ],
+     [
+      18.0,
+      57.0
+     ],
+     [
+      18.0,
+      58.0
+     ],
+     [
+      18.0,
+      59.0
+     ],
+     [
+      18.0,
+      60.0
+     ],
+     [
+      19.0,
+      50.0
+     ],
+     [
+      19.0,
+      51.0
+     ],
+     [
+      19.0,
+      52.0
+     ],
+     [
+      19.0,
+      53.0
+     ],
+     [
+      19.0,
+      54.0
+     ],
+     [
+      19.0,
+      55.0
+     ],
+     [
+      19.0,
+      56.0
+     ],
+     [
+      19.0,
+      57.0
+     ],
+     [
+      19.0,
+      58.0
+     ],
+     [
+      19.0,
+      59.0
+     ],
+     [
+      19.0,
+      60.0
+     ],
+     [
+      20.0,
+      50.0
+     ],
+     [
+      20.0,
+      51.0
+     ],
+     [
+      20.0,
+      52.0
+     ],
+     [
+      20.0,
+      53.0
+     ],
+     [
+      20.0,
+      54.0
+     ],
+     [
+      20.0,
+      55.0
+     ],
+     [
+      20.0,
+      56.0
+     ],
+     [
+      20.0,
+      57.0
+     ],
+     [
+      20.0,
+      58.0
+     ],
+     [
+      20.0,
+      59.0
+     ],
+     [
+      20.0,
+      60.0
+     ],
+     [
+      21.0,
+      50.0
+     ],
+     [
+      21.0,
+      51.0
+     ],
+     [
+      21.0,
+      52.0
+     ],
+     [
+      21.0,
+      53.0
+     ],
+     [
+      21.0,
+      54.0
+     ],
+     [
+      21.0,
+      55.0
+     ],
+     [
+      21.0,
+      56.0
+     ],
+     [
+      21.0,
+      57.0
+     ],
+     [
+      21.0,
+      58.0
+     ],
+     [
+      21.0,
+      59.0
+     ],
+     [
+      21.0,
+      60.0
+     ],
+     [
+      22.0,
+      50.0
+     ],
+     [
+      22.0,
+      51.0
+     ],
+     [
+      22.0,
+      52.0
+     ],
+     [
+      22.0,
+      53.0
+     ],
+     [
+      22.0,
+      54.0
+     ],
+     [
+      22.0,
+      55.0
+     ],
+     [
+      22.0,
+      56.0
+     ],
+     [
+      22.0,
+      57.0
+     ],
+     [
+      22.0,
+      58.0
+     ],
+     [
+      22.0,
+      59.0
+     ],
+     [
+      22.0,
+      60.0
+     ],
+     [
+      23.0,
+      50.0
+     ],
+     [
+      23.0,
+      51.0
+     ],
+     [
+      23.0,
+      52.0
+     ],
+     [
+      23.0,
+      53.0
+     ],
+     [
+      23.0,
+      54.0
+     ],
+     [
+      23.0,
+      55.0
+     ],
+     [
+      23.0,
+      56.0
+     ],
+     [
+      23.0,
+      57.0
+     ],
+     [
+      23.0,
+      58.0
+     ],
+     [
+      23.0,
+      59.0
+     ],
+     [
+      23.0,
+      60.0
+     ],
+     [
+      24.0,
+      50.0
+     ],
+     [
+      24.0,
+      51.0
+     ],
+     [
+      24.0,
+      52.0
+     ],
+     [
+      24.0,
+      53.0
+     ],
+     [
+      24.0,
+      54.0
+     ],
+     [
+      24.0,
+      55.0
+     ],
+     [
+      24.0,
+      56.0
+     ],
+     [
+      24.0,
+      57.0
+     ],
+     [
+      24.0,
+      58.0
+     ],
+     [
+      24.0,
+      59.0
+     ],
+     [
+      24.0,
+      60.0
+     ],
+     [
+      25.0,
+      50.0
+     ],
+     [
+      25.0,
+      51.0
+     ],
+     [
+      25.0,
+      52.0
+     ],
+     [
+      25.0,
+      53.0
+     ],
+     [
+      25.0,
+      54.0
+     ],
+     [
+      25.0,
+      55.0
+     ],
+     [
+      25.0,
+      56.0
+     ],
+     [
+      25.0,
+      57.0
+     ],
+     [
+      25.0,
+      58.0
+     ],
+     [
+      25.0,
+      59.0
+     ],
+     [
+      25.0,
+      60.0
+     ],
+     [
+      26.0,
+      52.0
+     ],
+     [
+      26.0,
+      53.0
+     ],
+     [
+      26.0,
+      54.0
+     ],
+     [
+      26.0,
+      55.0
+     ],
+     [
+      26.0,
+      56.0
+     ],
+     [
+      26.0,
+      57.0
+     ],
+     [
+      26.0,
+      58.0
+     ],
+     [
+      26.0,
+      59.0
+     ],
+     [
+      26.0,
+      60.0
+     ],
+     [
+      27.0,
+      54.0
+     ],
+     [
+      27.0,
+      55.0
+     ],
+     [
+      27.0,
+      56.0
+     ],
+     [
+      27.0,
+      57.0
+     ],
+     [
+      27.0,
+      58.0
+     ],
+     [
+      27.0,
+      59.0
+     ],
+     [
+      27.0,
+      60.0
+     ],
+     [
+      28.0,
+      56.0
+     ],
+     [
+      28.0,
+      57.0
+     ],
+     [
+      28.0,
+      58.0
+     ],
+     [
+      28.0,
+      59.0
+     ],
+     [
+      28.0,
+      60.0
+     ],
+     [
+      29.0,
+      58.0
+     ],
+     [
+      29.0,
+      59.0
+     ],
+     [
+      29.0,
+      60.0
+     ],
+     [
+      30.0,
+      60.0
+     ]
+    ],
+    "step": 1
+   },
+   "fixed": []
+  },
+  "variables": [],
+  "utilization": [],
+  "axes_options": [],
+  "axes": [
+   "x",
+   "y"
+  ]
+ },
+ "tunables": [
+  {
+   "id": "param:min_cupcakes",
+   "kind": "rhs",
+   "label": "Minimum cupcakes",
+   "unit": "cupcakes",
+   "value": 50.0,
+   "original": 50.0,
+   "min": 0.0,
+   "max": 100.0,
+   "step": 1.0,
+   "integer": true,
+   "target": {
+    "type": "param",
+    "param": "min_cupcakes",
+    "key": []
+   },
+   "constraint_ids": [
+    "min_cupcake_sales"
+   ]
+  },
+  {
+   "id": "param:profit_cake",
+   "kind": "objective",
+   "label": "Profit per cake",
+   "unit": "$/cake",
+   "value": 12.0,
+   "original": 12.0,
+   "min": 0.0,
+   "max": 24.0,
+   "step": 1.0,
+   "integer": true,
+   "target": {
+    "type": "param",
+    "param": "profit_cake",
+    "key": []
+   },
+   "constraint_ids": []
+  },
+  {
+   "id": "param:profit_cupcake",
+   "kind": "objective",
+   "label": "Profit per cupcake",
+   "unit": "$/cupcake",
+   "value": 3.0,
+   "original": 3.0,
+   "min": 0.0,
+   "max": 6.0,
+   "step": 1.0,
+   "integer": true,
+   "target": {
+    "type": "param",
+    "param": "profit_cupcake",
+    "key": []
+   },
+   "constraint_ids": []
+  }
+ ],
+ "ignored_overrides": []
+}

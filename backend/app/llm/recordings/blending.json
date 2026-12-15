@@ -1,0 +1,304 @@
+{
+  "example_id": "blending",
+  "prompt": "A feed mill mixes a 1,000 kg batch of chicken feed from corn, soybean meal, wheat bran and limestone. Corn costs $0.25/kg and contains 8% protein and 3% fiber. Soybean meal costs $0.50/kg with 48% protein and 7% fiber. Wheat bran costs $0.15/kg with 16% protein and 12% fiber. Limestone costs $0.06/kg and is 40% calcium; it has no protein or fiber, and the other ingredients contain no calcium. The feed must contain at least 18% protein, at most 5% fiber, and between 1% and 1.2% calcium. Find the cheapest blend.",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "recorded_at": "2026-12-14T19:03:17Z",
+  "attempts": 1,
+  "elapsed_ms": 18083.0,
+  "usage": {
+    "input_tokens": 238,
+    "output_tokens": 2429,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 9307
+  },
+  "output": {
+    "kind": "model",
+    "message": "",
+    "model": {
+      "name": "Chicken feed blend",
+      "summary": "Choose how many kilograms of corn, soybean meal, wheat bran and limestone to mix into a 1,000 kg batch so the feed meets its protein, fiber and calcium requirements at the lowest cost.",
+      "sets": [
+        {
+          "name": "Ingredients",
+          "label": "Feed ingredients",
+          "elements": [
+            "Corn",
+            "Soybean meal",
+            "Wheat bran",
+            "Limestone"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "batch_size",
+          "label": "Batch size",
+          "unit": "kg",
+          "index_sets": [],
+          "value": 1000,
+          "entries": [],
+          "source_text": "1,000 kg batch"
+        },
+        {
+          "name": "cost",
+          "label": "Cost per kg of ingredient",
+          "unit": "$/kg",
+          "index_sets": [
+            "Ingredients"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Corn"
+              ],
+              "value": 0.25
+            },
+            {
+              "key": [
+                "Soybean meal"
+              ],
+              "value": 0.5
+            },
+            {
+              "key": [
+                "Wheat bran"
+              ],
+              "value": 0.15
+            },
+            {
+              "key": [
+                "Limestone"
+              ],
+              "value": 0.06
+            }
+          ],
+          "source_text": "Corn costs $0.25/kg"
+        },
+        {
+          "name": "protein",
+          "label": "Protein content of ingredient",
+          "unit": "fraction",
+          "index_sets": [
+            "Ingredients"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Corn"
+              ],
+              "value": 0.08
+            },
+            {
+              "key": [
+                "Soybean meal"
+              ],
+              "value": 0.48
+            },
+            {
+              "key": [
+                "Wheat bran"
+              ],
+              "value": 0.16
+            },
+            {
+              "key": [
+                "Limestone"
+              ],
+              "value": 0
+            }
+          ],
+          "source_text": "contains 8% protein"
+        },
+        {
+          "name": "fiber",
+          "label": "Fiber content of ingredient",
+          "unit": "fraction",
+          "index_sets": [
+            "Ingredients"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Corn"
+              ],
+              "value": 0.03
+            },
+            {
+              "key": [
+                "Soybean meal"
+              ],
+              "value": 0.07
+            },
+            {
+              "key": [
+                "Wheat bran"
+              ],
+              "value": 0.12
+            },
+            {
+              "key": [
+                "Limestone"
+              ],
+              "value": 0
+            }
+          ],
+          "source_text": "3% fiber"
+        },
+        {
+          "name": "calcium",
+          "label": "Calcium content of ingredient",
+          "unit": "fraction",
+          "index_sets": [
+            "Ingredients"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Corn"
+              ],
+              "value": 0
+            },
+            {
+              "key": [
+                "Soybean meal"
+              ],
+              "value": 0
+            },
+            {
+              "key": [
+                "Wheat bran"
+              ],
+              "value": 0
+            },
+            {
+              "key": [
+                "Limestone"
+              ],
+              "value": 0.4
+            }
+          ],
+          "source_text": "is 40% calcium"
+        },
+        {
+          "name": "min_protein",
+          "label": "Minimum protein share",
+          "unit": "fraction",
+          "index_sets": [],
+          "value": 0.18,
+          "entries": [],
+          "source_text": "at least 18% protein"
+        },
+        {
+          "name": "max_fiber",
+          "label": "Maximum fiber share",
+          "unit": "fraction",
+          "index_sets": [],
+          "value": 0.05,
+          "entries": [],
+          "source_text": "at most 5% fiber"
+        },
+        {
+          "name": "min_calcium",
+          "label": "Minimum calcium share",
+          "unit": "fraction",
+          "index_sets": [],
+          "value": 0.01,
+          "entries": [],
+          "source_text": "between 1%"
+        },
+        {
+          "name": "max_calcium",
+          "label": "Maximum calcium share",
+          "unit": "fraction",
+          "index_sets": [],
+          "value": 0.012,
+          "entries": [],
+          "source_text": "1.2% calcium"
+        }
+      ],
+      "variables": [
+        {
+          "name": "blend",
+          "label": "Ingredient amount in batch",
+          "unit": "kg",
+          "index_sets": [
+            "Ingredients"
+          ],
+          "domain": "continuous",
+          "nonnegative": true
+        }
+      ],
+      "objective": {
+        "sense": "minimize",
+        "name": "Total ingredient cost",
+        "unit": "$",
+        "expression": "sum(i in Ingredients: cost[i] * blend[i])"
+      },
+      "constraints": [
+        {
+          "id": "batch",
+          "name": "Batch size",
+          "forall": "",
+          "lhs": "sum(i in Ingredients: blend[i])",
+          "sense": "==",
+          "rhs": "batch_size",
+          "explanation": "The four ingredients together must make exactly the 1,000 kg batch.",
+          "source_text": "mixes a 1,000 kg batch"
+        },
+        {
+          "id": "protein_min",
+          "name": "Minimum protein share",
+          "forall": "",
+          "lhs": "sum(i in Ingredients: protein[i] * blend[i])",
+          "sense": ">=",
+          "rhs": "min_protein * batch_size",
+          "explanation": "Corn gives 8% protein, soybean meal 48% and wheat bran 16%; the batch must contain at least 18% protein, i.e. 180 kg.",
+          "source_text": "at least 18% protein"
+        },
+        {
+          "id": "fiber_max",
+          "name": "Maximum fiber share",
+          "forall": "",
+          "lhs": "sum(i in Ingredients: fiber[i] * blend[i])",
+          "sense": "<=",
+          "rhs": "max_fiber * batch_size",
+          "explanation": "Corn has 3% fiber, soybean meal 7% and wheat bran 12%; the batch may contain at most 5% fiber, i.e. 50 kg.",
+          "source_text": "at most 5% fiber"
+        },
+        {
+          "id": "calcium_min",
+          "name": "Minimum calcium share",
+          "forall": "",
+          "lhs": "sum(i in Ingredients: calcium[i] * blend[i])",
+          "sense": ">=",
+          "rhs": "min_calcium * batch_size",
+          "explanation": "Limestone is 40% calcium and the batch needs at least 1% calcium, i.e. 10 kg.",
+          "source_text": "between 1% and 1.2% calcium"
+        },
+        {
+          "id": "calcium_max",
+          "name": "Maximum calcium share",
+          "forall": "",
+          "lhs": "sum(i in Ingredients: calcium[i] * blend[i])",
+          "sense": "<=",
+          "rhs": "max_calcium * batch_size",
+          "explanation": "The batch may contain at most 1.2% calcium, i.e. 12 kg.",
+          "source_text": "between 1% and 1.2% calcium"
+        }
+      ],
+      "assumptions": [
+        "Ingredient amounts can be any fraction of a kilogram.",
+        "Nutrient percentages are by weight and combine linearly in the blend.",
+        "Ingredient supply is unlimited."
+      ],
+      "missing_info": []
+    }
+  },
+  "repaired_issues": []
+}

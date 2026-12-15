@@ -1,0 +1,83 @@
+{
+  "example_id": "toy_workshop",
+  "facts_hash": "97534848bb3389c0",
+  "topic": "solution",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:09:26+00:00",
+  "attempts": 1,
+  "elapsed_ms": 2002.0,
+  "usage": {
+    "input_tokens": 760,
+    "output_tokens": 133,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2443
+  },
+  "text": "Make 20 soldiers and 60 trains each week for a profit of $180. Both finishing and carpentry hours are fully used, and each is worth the same: an extra finishing hour would add $1 (between 80 and 120 hours), as would an extra carpentry hour (between 60 and 100 hours). Soldier demand is not a constraint, with room for 20 more soldiers.",
+  "facts": {
+    "problem": "Toy workshop",
+    "goal": "maximize Weekly profit",
+    "objective_unit": "$",
+    "status": "optimal",
+    "objective_value": "$180",
+    "decisions": [
+      {
+        "symbol": "soldiers",
+        "name": "Soldiers",
+        "value": "20 toys",
+        "objective_coefficient": "$3 per toy",
+        "plan_stays_optimal_while_coefficient_is": "$2 per toy to $4 per toy"
+      },
+      {
+        "symbol": "trains",
+        "name": "Trains",
+        "value": "60 toys",
+        "objective_coefficient": "$2 per toy",
+        "plan_stays_optimal_while_coefficient_is": "$1.50 per toy to $3 per toy"
+      }
+    ],
+    "decisions_at_zero": 0,
+    "binding_limits": [
+      {
+        "name": "Finishing hours",
+        "rule": "2·soldiers + trains ≤ 100",
+        "limit": "100 hours",
+        "used": "100 hours",
+        "objective_change_if_limit_rises_by_one": "+$1 per hour",
+        "that_change_holds_while_limit_is": "80 hours to 120 hours"
+      },
+      {
+        "name": "Carpentry hours",
+        "rule": "soldiers + trains ≤ 80",
+        "limit": "80 hours",
+        "used": "80 hours",
+        "objective_change_if_limit_rises_by_one": "+$1 per hour",
+        "that_change_holds_while_limit_is": "60 hours to 100 hours"
+      }
+    ],
+    "limits_with_room": [
+      {
+        "name": "Soldier demand",
+        "rule": "soldiers ≤ 40",
+        "limit": "40 toys",
+        "used": "20 toys",
+        "margin": "20 toys"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Finishing hours available",
+        "value": "100 hours"
+      },
+      {
+        "name": "Carpentry hours available",
+        "value": "80 hours"
+      },
+      {
+        "name": "Soldier demand",
+        "value": "40 toys"
+      }
+    ]
+  }
+}

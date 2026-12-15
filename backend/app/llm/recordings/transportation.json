@@ -1,0 +1,211 @@
+{
+  "example_id": "transportation",
+  "prompt": "A company ships cases of canned goods from two plants to three markets. Seattle can supply up to 350 cases and San Diego up to 600 cases. New York needs at least 325 cases, Chicago 300 and Topeka 275. Distances in thousands of miles are: Seattle to New York 2.5, to Chicago 1.7, to Topeka 1.8; San Diego to New York 2.5, to Chicago 1.8, to Topeka 1.4. Freight costs $90 per case per thousand miles. How many cases should go on each route to meet demand at the lowest total shipping cost?",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "recorded_at": "2026-12-14T19:03:17Z",
+  "attempts": 1,
+  "elapsed_ms": 9545.0,
+  "usage": {
+    "input_tokens": 207,
+    "output_tokens": 1254,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 9307
+  },
+  "output": {
+    "kind": "model",
+    "message": "",
+    "model": {
+      "name": "Canned goods transportation plan",
+      "summary": "Decide how many cases to ship from each plant to each market to meet demand at the lowest total freight cost within plant supply limits.",
+      "sets": [
+        {
+          "name": "Plants",
+          "label": "Plants",
+          "elements": [
+            "Seattle",
+            "San Diego"
+          ]
+        },
+        {
+          "name": "Markets",
+          "label": "Markets",
+          "elements": [
+            "New York",
+            "Chicago",
+            "Topeka"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "supply",
+          "label": "Plant supply",
+          "unit": "cases",
+          "index_sets": [
+            "Plants"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Seattle"
+              ],
+              "value": 350
+            },
+            {
+              "key": [
+                "San Diego"
+              ],
+              "value": 600
+            }
+          ],
+          "source_text": "Seattle can supply up to 350 cases and San Diego up to 600 cases"
+        },
+        {
+          "name": "demand",
+          "label": "Market demand",
+          "unit": "cases",
+          "index_sets": [
+            "Markets"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "New York"
+              ],
+              "value": 325
+            },
+            {
+              "key": [
+                "Chicago"
+              ],
+              "value": 300
+            },
+            {
+              "key": [
+                "Topeka"
+              ],
+              "value": 275
+            }
+          ],
+          "source_text": "New York needs at least 325 cases, Chicago 300 and Topeka 275"
+        },
+        {
+          "name": "distance",
+          "label": "Distance between plant and market",
+          "unit": "thousand miles",
+          "index_sets": [
+            "Plants",
+            "Markets"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Seattle",
+                "New York"
+              ],
+              "value": 2.5
+            },
+            {
+              "key": [
+                "Seattle",
+                "Chicago"
+              ],
+              "value": 1.7
+            },
+            {
+              "key": [
+                "Seattle",
+                "Topeka"
+              ],
+              "value": 1.8
+            },
+            {
+              "key": [
+                "San Diego",
+                "New York"
+              ],
+              "value": 2.5
+            },
+            {
+              "key": [
+                "San Diego",
+                "Chicago"
+              ],
+              "value": 1.8
+            },
+            {
+              "key": [
+                "San Diego",
+                "Topeka"
+              ],
+              "value": 1.4
+            }
+          ],
+          "source_text": "Seattle to New York 2.5, to Chicago 1.7, to Topeka 1.8; San Diego to New York 2.5, to Chicago 1.8, to Topeka 1.4"
+        },
+        {
+          "name": "freight_rate",
+          "label": "Freight cost per case per thousand miles",
+          "unit": "$/(case·thousand miles)",
+          "index_sets": [],
+          "value": 90,
+          "entries": [],
+          "source_text": "$90 per case per thousand miles"
+        }
+      ],
+      "variables": [
+        {
+          "name": "ship",
+          "label": "Cases shipped",
+          "unit": "cases",
+          "index_sets": [
+            "Plants",
+            "Markets"
+          ],
+          "domain": "continuous",
+          "nonnegative": true
+        }
+      ],
+      "objective": {
+        "sense": "minimize",
+        "name": "Total shipping cost",
+        "unit": "$",
+        "expression": "sum(i in Plants, j in Markets: freight_rate * distance[i,j] * ship[i,j])"
+      },
+      "constraints": [
+        {
+          "id": "supply_limit",
+          "name": "Plant supply",
+          "forall": "i in Plants",
+          "lhs": "sum(j in Markets: ship[i,j])",
+          "sense": "<=",
+          "rhs": "supply[i]",
+          "explanation": "Seattle can ship at most 350 cases in total and San Diego at most 600 cases.",
+          "source_text": "Seattle can supply up to 350 cases and San Diego up to 600 cases"
+        },
+        {
+          "id": "demand_min",
+          "name": "Market demand",
+          "forall": "j in Markets",
+          "lhs": "sum(i in Plants: ship[i,j])",
+          "sense": ">=",
+          "rhs": "demand[j]",
+          "explanation": "New York must receive at least 325 cases, Chicago at least 300 and Topeka at least 275.",
+          "source_text": "New York needs at least 325 cases, Chicago 300 and Topeka 275"
+        }
+      ],
+      "assumptions": [
+        "Shipments may be fractional cases; the optimal plan for this classic problem is whole-numbered anyway.",
+        "Shipping cost on each route is the $90 freight rate times the route distance in thousands of miles, per case.",
+        "Every plant can ship to every market."
+      ],
+      "missing_info": []
+    }
+  },
+  "repaired_issues": []
+}

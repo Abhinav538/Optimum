@@ -1,0 +1,121 @@
+{
+  "example_id": "blending",
+  "facts_hash": "3677f34748ec3afd",
+  "topic": "solution",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:09:34+00:00",
+  "attempts": 1,
+  "elapsed_ms": 2290.0,
+  "usage": {
+    "input_tokens": 1512,
+    "output_tokens": 172,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2443
+  },
+  "text": "The cheapest 1,000 kg batch uses 610 kg corn, 230 kg soybean meal, 130 kg wheat bran and 30 kg limestone, costing $288.80. The fiber cap, protein minimum, calcium cap and batch size all bind: allowing one more unit of fiber would save about $1.83, while each extra unit of required protein would add about $0.81. Each extra kg of batch adds about $0.24. Calcium sits above its minimum with 2 units to spare.",
+  "facts": {
+    "problem": "Chicken feed blend",
+    "goal": "minimize Total ingredient cost",
+    "objective_unit": "$",
+    "status": "optimal",
+    "objective_value": "$288.80",
+    "decisions": [
+      {
+        "symbol": "blend[Corn]",
+        "name": "Ingredient amount in batch (Corn)",
+        "value": "610 kg",
+        "objective_coefficient": "$0.25 per kg",
+        "plan_stays_optimal_while_coefficient_is": "$0.1226 per kg to $0.78 per kg"
+      },
+      {
+        "symbol": "blend[Soybean meal]",
+        "name": "Ingredient amount in batch (Soybean meal)",
+        "value": "230 kg",
+        "objective_coefficient": "$0.50 per kg",
+        "plan_stays_optimal_while_coefficient_is": "$0.2056 per kg to $1.73 per kg"
+      },
+      {
+        "symbol": "blend[Wheat bran]",
+        "name": "Ingredient amount in batch (Wheat bran)",
+        "value": "130 kg",
+        "objective_coefficient": "$0.15 per kg",
+        "plan_stays_optimal_while_coefficient_is": "at most $0.30 per kg"
+      },
+      {
+        "symbol": "blend[Limestone]",
+        "name": "Ingredient amount in batch (Limestone)",
+        "value": "30 kg",
+        "objective_coefficient": "$0.06 per kg",
+        "plan_stays_optimal_while_coefficient_is": "at most $0.2402 per kg"
+      }
+    ],
+    "decisions_at_zero": 0,
+    "binding_limits": [
+      {
+        "name": "Maximum fiber share",
+        "rule": "0.03·blend[Corn] + 0.07·blend[Soybean meal] + 0.12·blend[Wheat bran] ≤ 50",
+        "limit": "50",
+        "used": "50",
+        "objective_change_if_limit_rises_by_one": "-$1.83 per unit",
+        "that_change_holds_while_limit_is": "39.34 to 112.525"
+      },
+      {
+        "name": "Minimum protein share",
+        "rule": "0.08·blend[Corn] + 0.48·blend[Soybean meal] + 0.16·blend[Wheat bran] ≥ 180",
+        "limit": "180",
+        "used": "180",
+        "objective_change_if_limit_rises_by_one": "+$0.8079 per unit",
+        "that_change_holds_while_limit_is": "96.1778 to 286.6"
+      },
+      {
+        "name": "Maximum calcium share",
+        "rule": "0.4·blend[Limestone] ≤ 12",
+        "limit": "12",
+        "used": "12",
+        "objective_change_if_limit_rises_by_one": "-$0.4506 per unit",
+        "that_change_holds_while_limit_is": "10 to 184.483"
+      },
+      {
+        "name": "Batch size",
+        "rule": "blend[Corn] + blend[Soybean meal] + blend[Wheat bran] + blend[Limestone] = 1,000",
+        "limit": "1,000 kg",
+        "used": "1,000 kg",
+        "objective_change_if_limit_rises_by_one": "+$0.2402 per kg",
+        "that_change_holds_while_limit_is": "568.793 kg to 1,484.55 kg"
+      }
+    ],
+    "limits_with_room": [
+      {
+        "name": "Minimum calcium share",
+        "rule": "0.4·blend[Limestone] ≥ 10",
+        "limit": "10",
+        "used": "12",
+        "margin": "2"
+      }
+    ],
+    "parameters": [
+      {
+        "name": "Batch size",
+        "value": "1,000 kg"
+      },
+      {
+        "name": "Cost per kg of ingredient (Corn)",
+        "value": "$0.25 per kg"
+      },
+      {
+        "name": "Cost per kg of ingredient (Soybean meal)",
+        "value": "$0.50 per kg"
+      },
+      {
+        "name": "Cost per kg of ingredient (Wheat bran)",
+        "value": "$0.15 per kg"
+      },
+      {
+        "name": "Cost per kg of ingredient (Limestone)",
+        "value": "$0.06 per kg"
+      }
+    ]
+  }
+}

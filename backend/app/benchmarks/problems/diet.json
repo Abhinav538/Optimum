@@ -1,0 +1,69 @@
+{
+  "id": "diet",
+  "title": "Diet",
+  "category": "Nutrition",
+  "tags": ["LP", "indexed", "6 variables", "classic"],
+  "prompt": "Plan the cheapest daily menu from six foods. Per serving, oatmeal provides 110 kcal, 4 g of protein and 2 mg of calcium for 3 cents; chicken 205 kcal, 32 g of protein and 12 mg of calcium for 24 cents; eggs 160 kcal, 13 g of protein and 54 mg of calcium for 13 cents; whole milk 160 kcal, 8 g of protein and 285 mg of calcium for 9 cents; cherry pie 420 kcal, 4 g of protein and 22 mg of calcium for 20 cents; and pork with beans 260 kcal, 14 g of protein and 80 mg of calcium for 19 cents. Each day the menu must provide at least 2,000 kcal, 55 g of protein and 800 mg of calcium. For variety, allow at most 4 servings of oatmeal, 3 of chicken, 2 of eggs, 8 of whole milk, 2 of cherry pie and 2 of pork with beans per day. Fractional servings are fine.",
+  "expected": {
+    "status": "optimal",
+    "objective": 92.5,
+    "values": {
+      "servings[Oatmeal]": 4,
+      "servings[Chicken]": 0,
+      "servings[Eggs]": 0,
+      "servings[Whole milk]": 4.5,
+      "servings[Cherry pie]": 2,
+      "servings[Pork with beans]": 0
+    },
+    "reference": "Data adapted from Polly's diet problem in Chvátal, Linear Programming (1983), ch. 1; HiGHS and GLOP agree on 92.5 cents a day."
+  },
+  "ir": {
+    "ir_version": "1.0",
+    "name": "Cheapest daily menu",
+    "summary": "Choose how many servings of each food to eat per day so the menu meets the energy, protein and calcium minimums at the lowest cost, within the serving limits.",
+    "sets": [
+      {"name": "Foods", "label": "Foods", "elements": ["Oatmeal", "Chicken", "Eggs", "Whole milk", "Cherry pie", "Pork with beans"]},
+      {"name": "Nutrients", "label": "Nutrients", "elements": ["Energy", "Protein", "Calcium"]}
+    ],
+    "parameters": [
+      {"name": "price", "label": "Price per serving", "unit": "cents/serving", "index_sets": ["Foods"], "value": null,
+       "entries": [
+         {"key": ["Oatmeal"], "value": 3}, {"key": ["Chicken"], "value": 24}, {"key": ["Eggs"], "value": 13},
+         {"key": ["Whole milk"], "value": 9}, {"key": ["Cherry pie"], "value": 20}, {"key": ["Pork with beans"], "value": 19}
+       ],
+       "default": null, "source_text": "2 mg of calcium for 3 cents"},
+      {"name": "content", "label": "Nutrients per serving", "unit": "kcal, g or mg per serving", "index_sets": ["Foods", "Nutrients"], "value": null,
+       "entries": [
+         {"key": ["Oatmeal", "Energy"], "value": 110}, {"key": ["Oatmeal", "Protein"], "value": 4}, {"key": ["Oatmeal", "Calcium"], "value": 2},
+         {"key": ["Chicken", "Energy"], "value": 205}, {"key": ["Chicken", "Protein"], "value": 32}, {"key": ["Chicken", "Calcium"], "value": 12},
+         {"key": ["Eggs", "Energy"], "value": 160}, {"key": ["Eggs", "Protein"], "value": 13}, {"key": ["Eggs", "Calcium"], "value": 54},
+         {"key": ["Whole milk", "Energy"], "value": 160}, {"key": ["Whole milk", "Protein"], "value": 8}, {"key": ["Whole milk", "Calcium"], "value": 285},
+         {"key": ["Cherry pie", "Energy"], "value": 420}, {"key": ["Cherry pie", "Protein"], "value": 4}, {"key": ["Cherry pie", "Calcium"], "value": 22},
+         {"key": ["Pork with beans", "Energy"], "value": 260}, {"key": ["Pork with beans", "Protein"], "value": 14}, {"key": ["Pork with beans", "Calcium"], "value": 80}
+       ],
+       "default": null, "source_text": "Per serving, oatmeal provides 110 kcal, 4 g of protein and 2 mg of calcium"},
+      {"name": "requirement", "label": "Daily minimum", "unit": "kcal, g or mg", "index_sets": ["Nutrients"], "value": null,
+       "entries": [{"key": ["Energy"], "value": 2000}, {"key": ["Protein"], "value": 55}, {"key": ["Calcium"], "value": 800}],
+       "default": null, "source_text": "at least 2,000 kcal, 55 g of protein and 800 mg of calcium"},
+      {"name": "max_servings", "label": "Serving limit", "unit": "servings", "index_sets": ["Foods"], "value": null,
+       "entries": [
+         {"key": ["Oatmeal"], "value": 4}, {"key": ["Chicken"], "value": 3}, {"key": ["Eggs"], "value": 2},
+         {"key": ["Whole milk"], "value": 8}, {"key": ["Cherry pie"], "value": 2}, {"key": ["Pork with beans"], "value": 2}
+       ],
+       "default": null, "source_text": "at most 4 servings of oatmeal, 3 of chicken, 2 of eggs, 8 of whole milk, 2 of cherry pie and 2 of pork with beans"}
+    ],
+    "variables": [
+      {"name": "servings", "label": "Servings per day", "unit": "servings", "index_sets": ["Foods"], "domain": "continuous", "lower_bound": 0, "upper_bound": null}
+    ],
+    "objective": {"sense": "minimize", "name": "Daily cost", "unit": "cents",
+                  "expression": "sum(f in Foods: price[f] * servings[f])"},
+    "constraints": [
+      {"id": "nutrition", "name": "Daily nutrition", "forall": "n in Nutrients", "lhs": "sum(f in Foods: content[f,n] * servings[f])", "sense": ">=", "rhs": "requirement[n]",
+       "explanation": "The menu must provide at least the daily minimum of each nutrient: energy, protein and calcium.", "source_text": "Each day the menu must provide at least 2,000 kcal, 55 g of protein and 800 mg of calcium"},
+      {"id": "variety", "name": "Serving limit", "forall": "f in Foods", "lhs": "servings[f]", "sense": "<=", "rhs": "max_servings[f]",
+       "explanation": "For variety, no food can be eaten more often than its daily serving limit.", "source_text": "For variety, allow at most 4 servings of oatmeal"}
+    ],
+    "assumptions": ["Servings can be fractional.", "Nutrients add up across foods."],
+    "missing_info": []
+  }
+}

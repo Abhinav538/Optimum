@@ -1,0 +1,65 @@
+{
+  "id": "capital_budgeting",
+  "title": "Capital budgeting",
+  "category": "Finance",
+  "tags": ["binary", "logical constraints", "6 variables", "multi-year budget"],
+  "prompt": "We have six candidate projects for the next two years. Automation has a net present value of $90k and needs $50k in year 1 and $20k in year 2; the new plant $140k NPV, $80k and $60k; the ERP upgrade $50k NPV, $30k and $20k; the solar roof $40k NPV, $35k and nothing in year 2; fleet electrification $70k NPV, $40k and $40k; and the R&D lab $60k NPV, $20k and $50k. The capital budget is $150k in year 1 and $120k in year 2. The ERP upgrade only makes sense if automation is also funded, and the new plant and the R&D lab compete for the same site, so at most one of them can go ahead. Projects cannot be partially funded. Which projects maximize total NPV?",
+  "expected": {
+    "status": "optimal",
+    "objective": 260,
+    "values": {
+      "fund[Automation]": 1,
+      "fund[New plant]": 0,
+      "fund[ERP upgrade]": 0,
+      "fund[Solar roof]": 1,
+      "fund[Fleet electrification]": 1,
+      "fund[R&D lab]": 1
+    },
+    "reference": "Exhaustive check of all 64 project sets: $260k is the unique best, and it leaves out the project with the highest NPV."
+  },
+  "ir": {
+    "ir_version": "1.0",
+    "name": "Two-year capital budget",
+    "summary": "Choose which projects to fund to maximize total net present value within each year's capital budget, respecting the dependency and the shared site.",
+    "sets": [
+      {"name": "Projects", "label": "Projects", "elements": ["Automation", "New plant", "ERP upgrade", "Solar roof", "Fleet electrification", "R&D lab"]},
+      {"name": "Years", "label": "Years", "elements": ["Year 1", "Year 2"]}
+    ],
+    "parameters": [
+      {"name": "npv", "label": "Net present value", "unit": "$ thousand", "index_sets": ["Projects"], "value": null,
+       "entries": [
+         {"key": ["Automation"], "value": 90}, {"key": ["New plant"], "value": 140}, {"key": ["ERP upgrade"], "value": 50},
+         {"key": ["Solar roof"], "value": 40}, {"key": ["Fleet electrification"], "value": 70}, {"key": ["R&D lab"], "value": 60}
+       ],
+       "default": null, "source_text": "Automation has a net present value of $90k"},
+      {"name": "outlay", "label": "Capital needed", "unit": "$ thousand", "index_sets": ["Projects", "Years"], "value": null,
+       "entries": [
+         {"key": ["Automation", "Year 1"], "value": 50}, {"key": ["Automation", "Year 2"], "value": 20},
+         {"key": ["New plant", "Year 1"], "value": 80}, {"key": ["New plant", "Year 2"], "value": 60},
+         {"key": ["ERP upgrade", "Year 1"], "value": 30}, {"key": ["ERP upgrade", "Year 2"], "value": 20},
+         {"key": ["Solar roof", "Year 1"], "value": 35}, {"key": ["Solar roof", "Year 2"], "value": 0},
+         {"key": ["Fleet electrification", "Year 1"], "value": 40}, {"key": ["Fleet electrification", "Year 2"], "value": 40},
+         {"key": ["R&D lab", "Year 1"], "value": 20}, {"key": ["R&D lab", "Year 2"], "value": 50}
+       ],
+       "default": null, "source_text": "needs $50k in year 1 and $20k in year 2"},
+      {"name": "budget", "label": "Capital budget", "unit": "$ thousand", "index_sets": ["Years"], "value": null,
+       "entries": [{"key": ["Year 1"], "value": 150}, {"key": ["Year 2"], "value": 120}],
+       "default": null, "source_text": "The capital budget is $150k in year 1 and $120k in year 2"}
+    ],
+    "variables": [
+      {"name": "fund", "label": "Project funded", "unit": null, "index_sets": ["Projects"], "domain": "binary", "lower_bound": 0, "upper_bound": 1}
+    ],
+    "objective": {"sense": "maximize", "name": "Total NPV", "unit": "$ thousand",
+                  "expression": "sum(p in Projects: npv[p] * fund[p])"},
+    "constraints": [
+      {"id": "yearly_budget", "name": "Yearly budget", "forall": "y in Years", "lhs": "sum(p in Projects: outlay[p,y] * fund[p])", "sense": "<=", "rhs": "budget[y]",
+       "explanation": "The funded projects cannot need more capital in a year than that year's budget.", "source_text": "The capital budget is $150k in year 1 and $120k in year 2"},
+      {"id": "erp_needs_automation", "name": "ERP needs automation", "forall": null, "lhs": "fund['ERP upgrade']", "sense": "<=", "rhs": "fund['Automation']",
+       "explanation": "The ERP upgrade can only be funded if automation is funded too.", "source_text": "The ERP upgrade only makes sense if automation is also funded"},
+      {"id": "one_site", "name": "Shared site", "forall": null, "lhs": "fund['New plant'] + fund['R&D lab']", "sense": "<=", "rhs": "1",
+       "explanation": "The new plant and the R&D lab need the same site, so at most one of them goes ahead.", "source_text": "at most one of them can go ahead"}
+    ],
+    "assumptions": ["A project is either fully funded or not at all.", "Unspent budget does not carry over to the next year."],
+    "missing_info": []
+  }
+}

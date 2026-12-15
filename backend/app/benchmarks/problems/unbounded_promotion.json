@@ -1,0 +1,36 @@
+{
+  "id": "unbounded_promotion",
+  "title": "Unbounded bakery",
+  "category": "Diagnosis",
+  "tags": ["unbounded", "integer", "2 variables"],
+  "prompt": "A bakery earns $12 profit on each cake and $3 on each cupcake. For every cake it sells it must also sell at least 2 cupcakes, and it must sell at least 50 cupcakes a day. Maximize daily profit.",
+  "expected": {
+    "status": "unbounded",
+    "reference": "Nothing limits how many cupcakes (or cakes) can be made, so profit grows without bound."
+  },
+  "ir": {
+    "ir_version": "1.0",
+    "name": "Bakery promotion",
+    "summary": "Choose daily cake and cupcake sales to maximize profit, with at least two cupcakes per cake and at least 50 cupcakes.",
+    "sets": [],
+    "parameters": [
+      {"name": "profit_cake", "label": "Profit per cake", "unit": "$/cake", "index_sets": [], "value": 12, "entries": [], "default": null, "source_text": "$12 profit on each cake"},
+      {"name": "profit_cupcake", "label": "Profit per cupcake", "unit": "$/cupcake", "index_sets": [], "value": 3, "entries": [], "default": null, "source_text": "$3 on each cupcake"},
+      {"name": "cupcakes_per_cake", "label": "Cupcakes per cake", "unit": "cupcakes/cake", "index_sets": [], "value": 2, "entries": [], "default": null, "source_text": "at least 2 cupcakes"},
+      {"name": "min_cupcakes", "label": "Minimum cupcakes", "unit": "cupcakes", "index_sets": [], "value": 50, "entries": [], "default": null, "source_text": "at least 50 cupcakes a day"}
+    ],
+    "variables": [
+      {"name": "x", "label": "Cakes", "unit": "cakes", "index_sets": [], "domain": "integer", "lower_bound": 0, "upper_bound": null},
+      {"name": "y", "label": "Cupcakes", "unit": "cupcakes", "index_sets": [], "domain": "integer", "lower_bound": 0, "upper_bound": null}
+    ],
+    "objective": {"sense": "maximize", "name": "Daily profit", "unit": "$", "expression": "profit_cake*x + profit_cupcake*y"},
+    "constraints": [
+      {"id": "pairing", "name": "Cupcakes per cake", "forall": null, "lhs": "y", "sense": ">=", "rhs": "cupcakes_per_cake*x",
+       "explanation": "Each cake sold must be matched by at least 2 cupcakes sold.", "source_text": "For every cake it sells it must also sell at least 2 cupcakes"},
+      {"id": "min_cupcake_sales", "name": "Minimum cupcakes", "forall": null, "lhs": "y", "sense": ">=", "rhs": "min_cupcakes",
+       "explanation": "At least 50 cupcakes must be sold each day.", "source_text": "at least 50 cupcakes a day"}
+    ],
+    "assumptions": ["Cakes and cupcakes are sold in whole units.", "Every item made can be sold."],
+    "missing_info": []
+  }
+}

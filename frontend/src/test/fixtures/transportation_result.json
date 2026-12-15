@@ -1,0 +1,1108 @@
+{
+ "ir": {
+  "ir_version": "1.0",
+  "name": "Canned goods transportation",
+  "summary": "Decide how many cases to ship on each plant-to-market route so every market's demand is met without exceeding plant supply, at minimum freight cost.",
+  "sets": [
+   {
+    "name": "Plants",
+    "label": "Plants",
+    "elements": [
+     "Seattle",
+     "San Diego"
+    ]
+   },
+   {
+    "name": "Markets",
+    "label": "Markets",
+    "elements": [
+     "New York",
+     "Chicago",
+     "Topeka"
+    ]
+   }
+  ],
+  "parameters": [
+   {
+    "name": "supply",
+    "label": "Plant supply",
+    "unit": "cases",
+    "index_sets": [
+     "Plants"
+    ],
+    "value": null,
+    "entries": [
+     {
+      "key": [
+       "Seattle"
+      ],
+      "value": 350.0
+     },
+     {
+      "key": [
+       "San Diego"
+      ],
+      "value": 600.0
+     }
+    ],
+    "default": null,
+    "source_text": "Seattle can supply up to 350 cases and San Diego up to 600 cases"
+   },
+   {
+    "name": "demand",
+    "label": "Market demand",
+    "unit": "cases",
+    "index_sets": [
+     "Markets"
+    ],
+    "value": null,
+    "entries": [
+     {
+      "key": [
+       "New York"
+      ],
+      "value": 325.0
+     },
+     {
+      "key": [
+       "Chicago"
+      ],
+      "value": 300.0
+     },
+     {
+      "key": [
+       "Topeka"
+      ],
+      "value": 275.0
+     }
+    ],
+    "default": null,
+    "source_text": "New York needs at least 325 cases, Chicago 300 and Topeka 275"
+   },
+   {
+    "name": "distance",
+    "label": "Distance",
+    "unit": "thousand miles",
+    "index_sets": [
+     "Plants",
+     "Markets"
+    ],
+    "value": null,
+    "entries": [
+     {
+      "key": [
+       "Seattle",
+       "New York"
+      ],
+      "value": 2.5
+     },
+     {
+      "key": [
+       "Seattle",
+       "Chicago"
+      ],
+      "value": 1.7
+     },
+     {
+      "key": [
+       "Seattle",
+       "Topeka"
+      ],
+      "value": 1.8
+     },
+     {
+      "key": [
+       "San Diego",
+       "New York"
+      ],
+      "value": 2.5
+     },
+     {
+      "key": [
+       "San Diego",
+       "Chicago"
+      ],
+      "value": 1.8
+     },
+     {
+      "key": [
+       "San Diego",
+       "Topeka"
+      ],
+      "value": 1.4
+     }
+    ],
+    "default": null,
+    "source_text": "Distances in thousands of miles"
+   },
+   {
+    "name": "freight",
+    "label": "Freight rate",
+    "unit": "$ per case per thousand miles",
+    "index_sets": [],
+    "value": 90.0,
+    "entries": [],
+    "default": null,
+    "source_text": "Freight costs $90 per case per thousand miles"
+   }
+  ],
+  "variables": [
+   {
+    "name": "ship",
+    "label": "Cases shipped",
+    "unit": "cases",
+    "index_sets": [
+     "Plants",
+     "Markets"
+    ],
+    "domain": "continuous",
+    "lower_bound": 0.0,
+    "upper_bound": null
+   }
+  ],
+  "objective": {
+   "sense": "minimize",
+   "name": "Total shipping cost",
+   "unit": "$",
+   "expression": "sum(i in Plants, j in Markets: freight * distance[i,j] * ship[i,j])"
+  },
+  "constraints": [
+   {
+    "id": "supply_limit",
+    "name": "Plant supply",
+    "forall": "i in Plants",
+    "lhs": "sum(j in Markets: ship[i,j])",
+    "sense": "<=",
+    "rhs": "supply[i]",
+    "explanation": "Each plant cannot ship more cases than it has available.",
+    "source_text": "Seattle can supply up to 350 cases and San Diego up to 600 cases"
+   },
+   {
+    "id": "demand_met",
+    "name": "Market demand",
+    "forall": "j in Markets",
+    "lhs": "sum(i in Plants: ship[i,j])",
+    "sense": ">=",
+    "rhs": "demand[j]",
+    "explanation": "Each market must receive at least the number of cases it needs.",
+    "source_text": "New York needs at least 325 cases, Chicago 300 and Topeka 275"
+   }
+  ],
+  "assumptions": [
+   "Cases can be shipped in any quantity (fractional shipments are allowed).",
+   "Freight cost is proportional to distance and to the number of cases."
+  ],
+  "missing_info": []
+ },
+ "validation": {
+  "ok": true,
+  "issues": [],
+  "stats": {
+   "variables": 6,
+   "constraints": 5,
+   "integer_variables": 0,
+   "binary_variables": 0,
+   "nonzeros": 12,
+   "problem_class": "LP"
+  },
+  "needs_input": []
+ },
+ "latex": {
+  "document": "\\begin{aligned}\n\\min \\quad & Z = \\sum_{i \\in \\text{Plants}} \\sum_{j \\in \\text{Markets}} 90\\,\\mathit{distance}_{i,j}\\,\\mathit{ship}_{i,j} \\\\\n\\text{s.t.} \\quad & \\sum_{j \\in \\text{Markets}} \\mathit{ship}_{i,j} \\le \\mathit{supply}_{i} \\quad \\forall\\, i \\in \\text{Plants} && \\text{Plant supply} \\\\\n& \\sum_{i \\in \\text{Plants}} \\mathit{ship}_{i,j} \\ge \\mathit{demand}_{j} \\quad \\forall\\, j \\in \\text{Markets} && \\text{Market demand} \\\\\n& \\mathit{ship}_{i,j} \\ge 0 \\quad \\forall\\, i \\in \\text{Plants},\\ j \\in \\text{Markets} \\\\\n\\text{where} \\quad & \\text{Plants} = \\{\\text{Seattle}, \\text{San Diego}\\} \\\\\n& \\text{Markets} = \\{\\text{New York}, \\text{Chicago}, \\text{Topeka}\\} \\\\\n& \\mathit{supply}_{i}: \\text{Plant supply (cases)} \\\\\n& \\mathit{demand}_{j}: \\text{Market demand (cases)} \\\\\n& \\mathit{distance}_{i,j}: \\text{Distance (thousand miles)}\n\\end{aligned}",
+  "rows": [
+   {
+    "kind": "objective",
+    "id": null,
+    "label": "Total shipping cost",
+    "math": "\\min\\ Z = \\sum_{i \\in \\text{Plants}} \\sum_{j \\in \\text{Markets}} 90\\,\\mathit{distance}_{i,j}\\,\\mathit{ship}_{i,j}"
+   },
+   {
+    "kind": "constraint",
+    "id": "supply_limit",
+    "label": "Plant supply",
+    "math": "\\sum_{j \\in \\text{Markets}} \\mathit{ship}_{i,j} \\le \\mathit{supply}_{i} \\quad \\forall\\, i \\in \\text{Plants}"
+   },
+   {
+    "kind": "constraint",
+    "id": "demand_met",
+    "label": "Market demand",
+    "math": "\\sum_{i \\in \\text{Plants}} \\mathit{ship}_{i,j} \\ge \\mathit{demand}_{j} \\quad \\forall\\, j \\in \\text{Markets}"
+   },
+   {
+    "kind": "domain",
+    "id": "ship",
+    "label": "Cases shipped",
+    "math": "\\mathit{ship}_{i,j} \\ge 0 \\quad \\forall\\, i \\in \\text{Plants},\\ j \\in \\text{Markets}"
+   },
+   {
+    "kind": "legend",
+    "id": "Plants",
+    "label": "Plants",
+    "math": "\\text{Plants} = \\{\\text{Seattle}, \\text{San Diego}\\}"
+   },
+   {
+    "kind": "legend",
+    "id": "Markets",
+    "label": "Markets",
+    "math": "\\text{Markets} = \\{\\text{New York}, \\text{Chicago}, \\text{Topeka}\\}"
+   },
+   {
+    "kind": "legend",
+    "id": "supply",
+    "label": "Plant supply",
+    "math": "\\mathit{supply}_{i}: \\text{Plant supply (cases)}"
+   },
+   {
+    "kind": "legend",
+    "id": "demand",
+    "label": "Market demand",
+    "math": "\\mathit{demand}_{j}: \\text{Market demand (cases)}"
+   },
+   {
+    "kind": "legend",
+    "id": "distance",
+    "label": "Distance",
+    "math": "\\mathit{distance}_{i,j}: \\text{Distance (thousand miles)}"
+   }
+  ]
+ },
+ "solution": {
+  "status": "optimal",
+  "status_message": "Optimal solution found",
+  "objective": 153675.0,
+  "objective_name": "Total shipping cost",
+  "objective_unit": "$",
+  "sense": "minimize",
+  "solver_id": "highs",
+  "solver_name": "HiGHS 1.16.1 (via Pyomo)",
+  "selection_reason": "Auto: continuous linear program, solved with HiGHS simplex (GLOP also fits).",
+  "solve_time_ms": 12.0,
+  "mip_gap": null,
+  "best_bound": 153675.0,
+  "problem_class": "LP",
+  "variables": [
+   {
+    "index": 0,
+    "name": "ship",
+    "key": [
+     "Seattle",
+     "New York"
+    ],
+    "label": "ship[Seattle, New York]",
+    "title": "Cases shipped (Seattle, New York)",
+    "unit": "cases",
+    "domain": "continuous",
+    "value": 50.0
+   },
+   {
+    "index": 1,
+    "name": "ship",
+    "key": [
+     "Seattle",
+     "Chicago"
+    ],
+    "label": "ship[Seattle, Chicago]",
+    "title": "Cases shipped (Seattle, Chicago)",
+    "unit": "cases",
+    "domain": "continuous",
+    "value": 300.0
+   },
+   {
+    "index": 2,
+    "name": "ship",
+    "key": [
+     "Seattle",
+     "Topeka"
+    ],
+    "label": "ship[Seattle, Topeka]",
+    "title": "Cases shipped (Seattle, Topeka)",
+    "unit": "cases",
+    "domain": "continuous",
+    "value": 0.0
+   },
+   {
+    "index": 3,
+    "name": "ship",
+    "key": [
+     "San Diego",
+     "New York"
+    ],
+    "label": "ship[San Diego, New York]",
+    "title": "Cases shipped (San Diego, New York)",
+    "unit": "cases",
+    "domain": "continuous",
+    "value": 275.0
+   },
+   {
+    "index": 4,
+    "name": "ship",
+    "key": [
+     "San Diego",
+     "Chicago"
+    ],
+    "label": "ship[San Diego, Chicago]",
+    "title": "Cases shipped (San Diego, Chicago)",
+    "unit": "cases",
+    "domain": "continuous",
+    "value": 0.0
+   },
+   {
+    "index": 5,
+    "name": "ship",
+    "key": [
+     "San Diego",
+     "Topeka"
+    ],
+    "label": "ship[San Diego, Topeka]",
+    "title": "Cases shipped (San Diego, Topeka)",
+    "unit": "cases",
+    "domain": "continuous",
+    "value": 275.0
+   }
+  ],
+  "constraints": [
+   {
+    "index": 0,
+    "id": "supply_limit",
+    "key": [
+     "Seattle"
+    ],
+    "label": "supply_limit[Seattle]",
+    "title": "Plant supply (Seattle)",
+    "sense": "<=",
+    "rhs": 350.0,
+    "activity": 350.0,
+    "slack": 0.0,
+    "binding": true
+   },
+   {
+    "index": 1,
+    "id": "supply_limit",
+    "key": [
+     "San Diego"
+    ],
+    "label": "supply_limit[San Diego]",
+    "title": "Plant supply (San Diego)",
+    "sense": "<=",
+    "rhs": 600.0,
+    "activity": 550.0,
+    "slack": 50.0,
+    "binding": false
+   },
+   {
+    "index": 2,
+    "id": "demand_met",
+    "key": [
+     "New York"
+    ],
+    "label": "demand_met[New York]",
+    "title": "Market demand (New York)",
+    "sense": ">=",
+    "rhs": 325.0,
+    "activity": 325.0,
+    "slack": 0.0,
+    "binding": true
+   },
+   {
+    "index": 3,
+    "id": "demand_met",
+    "key": [
+     "Chicago"
+    ],
+    "label": "demand_met[Chicago]",
+    "title": "Market demand (Chicago)",
+    "sense": ">=",
+    "rhs": 300.0,
+    "activity": 300.0,
+    "slack": 0.0,
+    "binding": true
+   },
+   {
+    "index": 4,
+    "id": "demand_met",
+    "key": [
+     "Topeka"
+    ],
+    "label": "demand_met[Topeka]",
+    "title": "Market demand (Topeka)",
+    "sense": ">=",
+    "rhs": 275.0,
+    "activity": 275.0,
+    "slack": 0.0,
+    "binding": true
+   }
+  ],
+  "notes": []
+ },
+ "sensitivity": {
+  "method": "lp",
+  "note": "Exact linear-programming sensitivity from the optimal basis.",
+  "objective": 153675.0,
+  "objective_unit": "$",
+  "degenerate": false,
+  "rows": [
+   {
+    "index": 0,
+    "id": "supply_limit",
+    "key": [
+     "Seattle"
+    ],
+    "label": "supply_limit[Seattle]",
+    "title": "Plant supply (Seattle)",
+    "expression": "ship[Seattle, New York] + ship[Seattle, Chicago] + ship[Seattle, Topeka] \u2264 350",
+    "sense": "<=",
+    "rhs": 350.0,
+    "activity": 350.0,
+    "slack": 0.0,
+    "binding": true,
+    "shadow_price": 0.0,
+    "rhs_lower": 300.0,
+    "rhs_upper": 625.0,
+    "unit": "cases",
+    "tunable_id": "param:supply[Seattle]"
+   },
+   {
+    "index": 1,
+    "id": "supply_limit",
+    "key": [
+     "San Diego"
+    ],
+    "label": "supply_limit[San Diego]",
+    "title": "Plant supply (San Diego)",
+    "expression": "ship[San Diego, New York] + ship[San Diego, Chicago] + ship[San Diego, Topeka] \u2264 600",
+    "sense": "<=",
+    "rhs": 600.0,
+    "activity": 550.0,
+    "slack": 50.0,
+    "binding": false,
+    "shadow_price": 0.0,
+    "rhs_lower": 550.0,
+    "rhs_upper": null,
+    "unit": "cases",
+    "tunable_id": "param:supply[San Diego]"
+   },
+   {
+    "index": 2,
+    "id": "demand_met",
+    "key": [
+     "New York"
+    ],
+    "label": "demand_met[New York]",
+    "title": "Market demand (New York)",
+    "expression": "ship[Seattle, New York] + ship[San Diego, New York] \u2265 325",
+    "sense": ">=",
+    "rhs": 325.0,
+    "activity": 325.0,
+    "slack": 0.0,
+    "binding": true,
+    "shadow_price": 225.0,
+    "rhs_lower": 50.0,
+    "rhs_upper": 375.0,
+    "unit": "cases",
+    "tunable_id": "param:demand[New York]"
+   },
+   {
+    "index": 3,
+    "id": "demand_met",
+    "key": [
+     "Chicago"
+    ],
+    "label": "demand_met[Chicago]",
+    "title": "Market demand (Chicago)",
+    "expression": "ship[Seattle, Chicago] + ship[San Diego, Chicago] \u2265 300",
+    "sense": ">=",
+    "rhs": 300.0,
+    "activity": 300.0,
+    "slack": 0.0,
+    "binding": true,
+    "shadow_price": 153.0,
+    "rhs_lower": 25.0,
+    "rhs_upper": 350.0,
+    "unit": "cases",
+    "tunable_id": "param:demand[Chicago]"
+   },
+   {
+    "index": 4,
+    "id": "demand_met",
+    "key": [
+     "Topeka"
+    ],
+    "label": "demand_met[Topeka]",
+    "title": "Market demand (Topeka)",
+    "expression": "ship[Seattle, Topeka] + ship[San Diego, Topeka] \u2265 275",
+    "sense": ">=",
+    "rhs": 275.0,
+    "activity": 275.0,
+    "slack": 0.0,
+    "binding": true,
+    "shadow_price": 126.0,
+    "rhs_lower": 0.0,
+    "rhs_upper": 325.0,
+    "unit": "cases",
+    "tunable_id": "param:demand[Topeka]"
+   }
+  ],
+  "variables": [
+   {
+    "index": 0,
+    "name": "ship",
+    "key": [
+     "Seattle",
+     "New York"
+    ],
+    "label": "ship[Seattle, New York]",
+    "title": "Cases shipped (Seattle, New York)",
+    "unit": "cases",
+    "value": 50.0,
+    "cost": 225.0,
+    "reduced_cost": 0.0,
+    "cost_lower": 216.0,
+    "cost_upper": 225.0,
+    "basic": true,
+    "fixed": false
+   },
+   {
+    "index": 1,
+    "name": "ship",
+    "key": [
+     "Seattle",
+     "Chicago"
+    ],
+    "label": "ship[Seattle, Chicago]",
+    "title": "Cases shipped (Seattle, Chicago)",
+    "unit": "cases",
+    "value": 300.0,
+    "cost": 153.0,
+    "reduced_cost": 0.0,
+    "cost_lower": 0.0,
+    "cost_upper": 162.0,
+    "basic": true,
+    "fixed": false
+   },
+   {
+    "index": 2,
+    "name": "ship",
+    "key": [
+     "Seattle",
+     "Topeka"
+    ],
+    "label": "ship[Seattle, Topeka]",
+    "title": "Cases shipped (Seattle, Topeka)",
+    "unit": "cases",
+    "value": 0.0,
+    "cost": 162.0,
+    "reduced_cost": 36.0,
+    "cost_lower": 126.0,
+    "cost_upper": null,
+    "basic": false,
+    "fixed": false
+   },
+   {
+    "index": 3,
+    "name": "ship",
+    "key": [
+     "San Diego",
+     "New York"
+    ],
+    "label": "ship[San Diego, New York]",
+    "title": "Cases shipped (San Diego, New York)",
+    "unit": "cases",
+    "value": 275.0,
+    "cost": 225.0,
+    "reduced_cost": 0.0,
+    "cost_lower": 225.0,
+    "cost_upper": 234.0,
+    "basic": true,
+    "fixed": false
+   },
+   {
+    "index": 4,
+    "name": "ship",
+    "key": [
+     "San Diego",
+     "Chicago"
+    ],
+    "label": "ship[San Diego, Chicago]",
+    "title": "Cases shipped (San Diego, Chicago)",
+    "unit": "cases",
+    "value": 0.0,
+    "cost": 162.0,
+    "reduced_cost": 9.0,
+    "cost_lower": 153.0,
+    "cost_upper": null,
+    "basic": false,
+    "fixed": false
+   },
+   {
+    "index": 5,
+    "name": "ship",
+    "key": [
+     "San Diego",
+     "Topeka"
+    ],
+    "label": "ship[San Diego, Topeka]",
+    "title": "Cases shipped (San Diego, Topeka)",
+    "unit": "cases",
+    "value": 275.0,
+    "cost": 126.0,
+    "reduced_cost": 0.0,
+    "cost_lower": 0.0,
+    "cost_upper": 162.0,
+    "basic": true,
+    "fixed": false
+   }
+  ],
+  "truncated": false
+ },
+ "diagnosis": null,
+ "plot": {
+  "kind": "bars",
+  "region": null,
+  "variables": [
+   {
+    "label": "ship[Seattle, New York]",
+    "title": "Cases shipped (Seattle, New York)",
+    "value": 50.0,
+    "name": "ship",
+    "key": [
+     "Seattle",
+     "New York"
+    ]
+   },
+   {
+    "label": "ship[Seattle, Chicago]",
+    "title": "Cases shipped (Seattle, Chicago)",
+    "value": 300.0,
+    "name": "ship",
+    "key": [
+     "Seattle",
+     "Chicago"
+    ]
+   },
+   {
+    "label": "ship[Seattle, Topeka]",
+    "title": "Cases shipped (Seattle, Topeka)",
+    "value": 0.0,
+    "name": "ship",
+    "key": [
+     "Seattle",
+     "Topeka"
+    ]
+   },
+   {
+    "label": "ship[San Diego, New York]",
+    "title": "Cases shipped (San Diego, New York)",
+    "value": 275.0,
+    "name": "ship",
+    "key": [
+     "San Diego",
+     "New York"
+    ]
+   },
+   {
+    "label": "ship[San Diego, Chicago]",
+    "title": "Cases shipped (San Diego, Chicago)",
+    "value": 0.0,
+    "name": "ship",
+    "key": [
+     "San Diego",
+     "Chicago"
+    ]
+   },
+   {
+    "label": "ship[San Diego, Topeka]",
+    "title": "Cases shipped (San Diego, Topeka)",
+    "value": 275.0,
+    "name": "ship",
+    "key": [
+     "San Diego",
+     "Topeka"
+    ]
+   }
+  ],
+  "utilization": [
+   {
+    "row_index": 0,
+    "constraint_id": "supply_limit",
+    "key": [
+     "Seattle"
+    ],
+    "label": "supply_limit[Seattle]",
+    "title": "Plant supply (Seattle)",
+    "activity": 350.0,
+    "rhs": 350.0,
+    "left": 350.0,
+    "right": 350.0,
+    "sense": "<=",
+    "ratio": 1.0,
+    "binding": true
+   },
+   {
+    "row_index": 1,
+    "constraint_id": "supply_limit",
+    "key": [
+     "San Diego"
+    ],
+    "label": "supply_limit[San Diego]",
+    "title": "Plant supply (San Diego)",
+    "activity": 550.0,
+    "rhs": 600.0,
+    "left": 550.0,
+    "right": 600.0,
+    "sense": "<=",
+    "ratio": 0.9166666666666666,
+    "binding": false
+   },
+   {
+    "row_index": 2,
+    "constraint_id": "demand_met",
+    "key": [
+     "New York"
+    ],
+    "label": "demand_met[New York]",
+    "title": "Market demand (New York)",
+    "activity": 325.0,
+    "rhs": 325.0,
+    "left": 325.0,
+    "right": 325.0,
+    "sense": ">=",
+    "ratio": 1.0,
+    "binding": true
+   },
+   {
+    "row_index": 3,
+    "constraint_id": "demand_met",
+    "key": [
+     "Chicago"
+    ],
+    "label": "demand_met[Chicago]",
+    "title": "Market demand (Chicago)",
+    "activity": 300.0,
+    "rhs": 300.0,
+    "left": 300.0,
+    "right": 300.0,
+    "sense": ">=",
+    "ratio": 1.0,
+    "binding": true
+   },
+   {
+    "row_index": 4,
+    "constraint_id": "demand_met",
+    "key": [
+     "Topeka"
+    ],
+    "label": "demand_met[Topeka]",
+    "title": "Market demand (Topeka)",
+    "activity": 275.0,
+    "rhs": 275.0,
+    "left": 275.0,
+    "right": 275.0,
+    "sense": ">=",
+    "ratio": 1.0,
+    "binding": true
+   }
+  ],
+  "axes_options": [
+   {
+    "label": "ship[Seattle, New York]",
+    "title": "Cases shipped (Seattle, New York)",
+    "value": 50.0,
+    "name": "",
+    "key": []
+   },
+   {
+    "label": "ship[Seattle, Chicago]",
+    "title": "Cases shipped (Seattle, Chicago)",
+    "value": 300.0,
+    "name": "",
+    "key": []
+   },
+   {
+    "label": "ship[Seattle, Topeka]",
+    "title": "Cases shipped (Seattle, Topeka)",
+    "value": 0.0,
+    "name": "",
+    "key": []
+   },
+   {
+    "label": "ship[San Diego, New York]",
+    "title": "Cases shipped (San Diego, New York)",
+    "value": 275.0,
+    "name": "",
+    "key": []
+   },
+   {
+    "label": "ship[San Diego, Chicago]",
+    "title": "Cases shipped (San Diego, Chicago)",
+    "value": 0.0,
+    "name": "",
+    "key": []
+   },
+   {
+    "label": "ship[San Diego, Topeka]",
+    "title": "Cases shipped (San Diego, Topeka)",
+    "value": 275.0,
+    "name": "",
+    "key": []
+   }
+  ],
+  "axes": null
+ },
+ "tunables": [
+  {
+   "id": "param:supply[Seattle]",
+   "kind": "rhs",
+   "label": "Plant supply (Seattle)",
+   "unit": "cases",
+   "value": 350.0,
+   "original": 350.0,
+   "min": 0.0,
+   "max": 700.0,
+   "step": 1.0,
+   "integer": true,
+   "target": {
+    "type": "param",
+    "param": "supply",
+    "key": [
+     "Seattle"
+    ]
+   },
+   "constraint_ids": [
+    "supply_limit"
+   ]
+  },
+  {
+   "id": "param:supply[San Diego]",
+   "kind": "rhs",
+   "label": "Plant supply (San Diego)",
+   "unit": "cases",
+   "value": 600.0,
+   "original": 600.0,
+   "min": 0.0,
+   "max": 1200.0,
+   "step": 10.0,
+   "integer": true,
+   "target": {
+    "type": "param",
+    "param": "supply",
+    "key": [
+     "San Diego"
+    ]
+   },
+   "constraint_ids": [
+    "supply_limit"
+   ]
+  },
+  {
+   "id": "param:demand[New York]",
+   "kind": "rhs",
+   "label": "Market demand (New York)",
+   "unit": "cases",
+   "value": 325.0,
+   "original": 325.0,
+   "min": 0.0,
+   "max": 650.0,
+   "step": 1.0,
+   "integer": true,
+   "target": {
+    "type": "param",
+    "param": "demand",
+    "key": [
+     "New York"
+    ]
+   },
+   "constraint_ids": [
+    "demand_met"
+   ]
+  },
+  {
+   "id": "param:demand[Chicago]",
+   "kind": "rhs",
+   "label": "Market demand (Chicago)",
+   "unit": "cases",
+   "value": 300.0,
+   "original": 300.0,
+   "min": 0.0,
+   "max": 600.0,
+   "step": 1.0,
+   "integer": true,
+   "target": {
+    "type": "param",
+    "param": "demand",
+    "key": [
+     "Chicago"
+    ]
+   },
+   "constraint_ids": [
+    "demand_met"
+   ]
+  },
+  {
+   "id": "param:demand[Topeka]",
+   "kind": "rhs",
+   "label": "Market demand (Topeka)",
+   "unit": "cases",
+   "value": 275.0,
+   "original": 275.0,
+   "min": 0.0,
+   "max": 550.0,
+   "step": 1.0,
+   "integer": true,
+   "target": {
+    "type": "param",
+    "param": "demand",
+    "key": [
+     "Topeka"
+    ]
+   },
+   "constraint_ids": [
+    "demand_met"
+   ]
+  },
+  {
+   "id": "param:freight",
+   "kind": "objective",
+   "label": "Freight rate",
+   "unit": "$ per case per thousand miles",
+   "value": 90.0,
+   "original": 90.0,
+   "min": 0.0,
+   "max": 180.0,
+   "step": 1.0,
+   "integer": true,
+   "target": {
+    "type": "param",
+    "param": "freight",
+    "key": []
+   },
+   "constraint_ids": []
+  },
+  {
+   "id": "param:distance[Seattle,New York]",
+   "kind": "objective",
+   "label": "Distance (Seattle, New York)",
+   "unit": "thousand miles",
+   "value": 2.5,
+   "original": 2.5,
+   "min": 0.0,
+   "max": 5.0,
+   "step": 0.05,
+   "integer": false,
+   "target": {
+    "type": "param",
+    "param": "distance",
+    "key": [
+     "Seattle",
+     "New York"
+    ]
+   },
+   "constraint_ids": []
+  },
+  {
+   "id": "param:distance[Seattle,Chicago]",
+   "kind": "objective",
+   "label": "Distance (Seattle, Chicago)",
+   "unit": "thousand miles",
+   "value": 1.7,
+   "original": 1.7,
+   "min": 0.0,
+   "max": 3.4,
+   "step": 0.02,
+   "integer": false,
+   "target": {
+    "type": "param",
+    "param": "distance",
+    "key": [
+     "Seattle",
+     "Chicago"
+    ]
+   },
+   "constraint_ids": []
+  },
+  {
+   "id": "param:distance[Seattle,Topeka]",
+   "kind": "objective",
+   "label": "Distance (Seattle, Topeka)",
+   "unit": "thousand miles",
+   "value": 1.8,
+   "original": 1.8,
+   "min": 0.0,
+   "max": 3.6,
+   "step": 0.02,
+   "integer": false,
+   "target": {
+    "type": "param",
+    "param": "distance",
+    "key": [
+     "Seattle",
+     "Topeka"
+    ]
+   },
+   "constraint_ids": []
+  },
+  {
+   "id": "param:distance[San Diego,New York]",
+   "kind": "objective",
+   "label": "Distance (San Diego, New York)",
+   "unit": "thousand miles",
+   "value": 2.5,
+   "original": 2.5,
+   "min": 0.0,
+   "max": 5.0,
+   "step": 0.05,
+   "integer": false,
+   "target": {
+    "type": "param",
+    "param": "distance",
+    "key": [
+     "San Diego",
+     "New York"
+    ]
+   },
+   "constraint_ids": []
+  },
+  {
+   "id": "param:distance[San Diego,Chicago]",
+   "kind": "objective",
+   "label": "Distance (San Diego, Chicago)",
+   "unit": "thousand miles",
+   "value": 1.8,
+   "original": 1.8,
+   "min": 0.0,
+   "max": 3.6,
+   "step": 0.02,
+   "integer": false,
+   "target": {
+    "type": "param",
+    "param": "distance",
+    "key": [
+     "San Diego",
+     "Chicago"
+    ]
+   },
+   "constraint_ids": []
+  },
+  {
+   "id": "param:distance[San Diego,Topeka]",
+   "kind": "objective",
+   "label": "Distance (San Diego, Topeka)",
+   "unit": "thousand miles",
+   "value": 1.4,
+   "original": 1.4,
+   "min": 0.0,
+   "max": 2.8,
+   "step": 0.02,
+   "integer": false,
+   "target": {
+    "type": "param",
+    "param": "distance",
+    "key": [
+     "San Diego",
+     "Topeka"
+    ]
+   },
+   "constraint_ids": []
+  }
+ ],
+ "ignored_overrides": []
+}

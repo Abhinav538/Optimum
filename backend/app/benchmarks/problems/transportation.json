@@ -1,0 +1,58 @@
+{
+  "id": "transportation",
+  "title": "Transportation",
+  "category": "Logistics",
+  "tags": ["LP", "indexed", "6 variables", "classic"],
+  "prompt": "A company ships cases of canned goods from two plants to three markets. Seattle can supply up to 350 cases and San Diego up to 600 cases. New York needs at least 325 cases, Chicago 300 and Topeka 275. Distances in thousands of miles are: Seattle to New York 2.5, to Chicago 1.7, to Topeka 1.8; San Diego to New York 2.5, to Chicago 1.8, to Topeka 1.4. Freight costs $90 per case per thousand miles. How many cases should go on each route to meet demand at the lowest total shipping cost?",
+  "expected": {
+    "status": "optimal",
+    "objective": 153675,
+    "values": {
+      "ship[Seattle, New York]": 50,
+      "ship[Seattle, Chicago]": 300,
+      "ship[Seattle, Topeka]": 0,
+      "ship[San Diego, New York]": 275,
+      "ship[San Diego, Chicago]": 0,
+      "ship[San Diego, Topeka]": 275
+    },
+    "reference": "GAMS Model Library 'trnsport' (Dantzig, 1963): z = 153.675 thousand dollars."
+  },
+  "ir": {
+    "ir_version": "1.0",
+    "name": "Canned goods transportation",
+    "summary": "Decide how many cases to ship on each plant-to-market route so every market's demand is met without exceeding plant supply, at minimum freight cost.",
+    "sets": [
+      {"name": "Plants", "label": "Plants", "elements": ["Seattle", "San Diego"]},
+      {"name": "Markets", "label": "Markets", "elements": ["New York", "Chicago", "Topeka"]}
+    ],
+    "parameters": [
+      {"name": "supply", "label": "Plant supply", "unit": "cases", "index_sets": ["Plants"], "value": null,
+       "entries": [{"key": ["Seattle"], "value": 350}, {"key": ["San Diego"], "value": 600}],
+       "default": null, "source_text": "Seattle can supply up to 350 cases and San Diego up to 600 cases"},
+      {"name": "demand", "label": "Market demand", "unit": "cases", "index_sets": ["Markets"], "value": null,
+       "entries": [{"key": ["New York"], "value": 325}, {"key": ["Chicago"], "value": 300}, {"key": ["Topeka"], "value": 275}],
+       "default": null, "source_text": "New York needs at least 325 cases, Chicago 300 and Topeka 275"},
+      {"name": "distance", "label": "Distance", "unit": "thousand miles", "index_sets": ["Plants", "Markets"], "value": null,
+       "entries": [
+         {"key": ["Seattle", "New York"], "value": 2.5}, {"key": ["Seattle", "Chicago"], "value": 1.7}, {"key": ["Seattle", "Topeka"], "value": 1.8},
+         {"key": ["San Diego", "New York"], "value": 2.5}, {"key": ["San Diego", "Chicago"], "value": 1.8}, {"key": ["San Diego", "Topeka"], "value": 1.4}
+       ],
+       "default": null, "source_text": "Distances in thousands of miles"},
+      {"name": "freight", "label": "Freight rate", "unit": "$ per case per thousand miles", "index_sets": [], "value": 90, "entries": [],
+       "default": null, "source_text": "Freight costs $90 per case per thousand miles"}
+    ],
+    "variables": [
+      {"name": "ship", "label": "Cases shipped", "unit": "cases", "index_sets": ["Plants", "Markets"], "domain": "continuous", "lower_bound": 0, "upper_bound": null}
+    ],
+    "objective": {"sense": "minimize", "name": "Total shipping cost", "unit": "$",
+                  "expression": "sum(i in Plants, j in Markets: freight * distance[i,j] * ship[i,j])"},
+    "constraints": [
+      {"id": "supply_limit", "name": "Plant supply", "forall": "i in Plants", "lhs": "sum(j in Markets: ship[i,j])", "sense": "<=", "rhs": "supply[i]",
+       "explanation": "Each plant cannot ship more cases than it has available.", "source_text": "Seattle can supply up to 350 cases and San Diego up to 600 cases"},
+      {"id": "demand_met", "name": "Market demand", "forall": "j in Markets", "lhs": "sum(i in Plants: ship[i,j])", "sense": ">=", "rhs": "demand[j]",
+       "explanation": "Each market must receive at least the number of cases it needs.", "source_text": "New York needs at least 325 cases, Chicago 300 and Topeka 275"}
+    ],
+    "assumptions": ["Cases can be shipped in any quantity (fractional shipments are allowed).", "Freight cost is proportional to distance and to the number of cases."],
+    "missing_info": []
+  }
+}

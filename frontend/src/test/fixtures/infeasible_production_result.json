@@ -1,0 +1,578 @@
+{
+ "ir": {
+  "ir_version": "1.0",
+  "name": "Workshop contracts",
+  "summary": "Choose how many chairs and tables to build to maximize profit while meeting both contracts within the carpentry hours available.",
+  "sets": [],
+  "parameters": [
+   {
+    "name": "profit_chair",
+    "label": "Profit per chair",
+    "unit": "$/chair",
+    "index_sets": [],
+    "value": 45.0,
+    "entries": [],
+    "default": null,
+    "source_text": "Each chair earns $45 profit"
+   },
+   {
+    "name": "profit_table",
+    "label": "Profit per table",
+    "unit": "$/table",
+    "index_sets": [],
+    "value": 80.0,
+    "entries": [],
+    "default": null,
+    "source_text": "each table earns $80"
+   },
+   {
+    "name": "hours_chair",
+    "label": "Carpentry hours per chair",
+    "unit": "hours/chair",
+    "index_sets": [],
+    "value": 2.0,
+    "entries": [],
+    "default": null,
+    "source_text": "takes 2 hours of carpentry"
+   },
+   {
+    "name": "hours_table",
+    "label": "Carpentry hours per table",
+    "unit": "hours/table",
+    "index_sets": [],
+    "value": 5.0,
+    "entries": [],
+    "default": null,
+    "source_text": "takes 5 hours"
+   },
+   {
+    "name": "carpentry_hours",
+    "label": "Carpentry hours",
+    "unit": "hours",
+    "index_sets": [],
+    "value": 160.0,
+    "entries": [],
+    "default": null,
+    "source_text": "160 carpentry hours this week"
+   },
+   {
+    "name": "min_chairs",
+    "label": "Chair contract",
+    "unit": "chairs",
+    "index_sets": [],
+    "value": 30.0,
+    "entries": [],
+    "default": null,
+    "source_text": "at least 30 chairs"
+   },
+   {
+    "name": "min_tables",
+    "label": "Table contract",
+    "unit": "tables",
+    "index_sets": [],
+    "value": 25.0,
+    "entries": [],
+    "default": null,
+    "source_text": "25 tables"
+   }
+  ],
+  "variables": [
+   {
+    "name": "x",
+    "label": "Chairs",
+    "unit": "chairs",
+    "index_sets": [],
+    "domain": "integer",
+    "lower_bound": 0.0,
+    "upper_bound": null
+   },
+   {
+    "name": "y",
+    "label": "Tables",
+    "unit": "tables",
+    "index_sets": [],
+    "domain": "integer",
+    "lower_bound": 0.0,
+    "upper_bound": null
+   }
+  ],
+  "objective": {
+   "sense": "maximize",
+   "name": "Profit",
+   "unit": "$",
+   "expression": "profit_chair*x + profit_table*y"
+  },
+  "constraints": [
+   {
+    "id": "carpentry",
+    "name": "Carpentry hours",
+    "forall": null,
+    "lhs": "hours_chair*x + hours_table*y",
+    "sense": "<=",
+    "rhs": "carpentry_hours",
+    "explanation": "Chairs take 2 hours and tables 5 hours of carpentry; together they cannot use more than the 160 hours available.",
+    "source_text": "The workshop has 160 carpentry hours this week"
+   },
+   {
+    "id": "chair_contract",
+    "name": "Chair contract",
+    "forall": null,
+    "lhs": "x",
+    "sense": ">=",
+    "rhs": "min_chairs",
+    "explanation": "At least 30 chairs must be built to meet the chair contract.",
+    "source_text": "at least 30 chairs"
+   },
+   {
+    "id": "table_contract",
+    "name": "Table contract",
+    "forall": null,
+    "lhs": "y",
+    "sense": ">=",
+    "rhs": "min_tables",
+    "explanation": "At least 25 tables must be built to meet the table contract.",
+    "source_text": "25 tables"
+   }
+  ],
+  "assumptions": [
+   "Chairs and tables are built in whole units.",
+   "Carpentry is the only limited resource."
+  ],
+  "missing_info": []
+ },
+ "validation": {
+  "ok": true,
+  "issues": [],
+  "stats": {
+   "variables": 2,
+   "constraints": 3,
+   "integer_variables": 2,
+   "binary_variables": 0,
+   "nonzeros": 4,
+   "problem_class": "IP"
+  },
+  "needs_input": []
+ },
+ "latex": {
+  "document": "\\begin{aligned}\n\\max \\quad & Z = 45x + 80y \\\\\n\\text{s.t.} \\quad & 2x + 5y \\le 160 && \\text{Carpentry hours} \\\\\n& x \\ge 30 && \\text{Chair contract} \\\\\n& y \\ge 25 && \\text{Table contract} \\\\\n& x,\\ y \\in \\mathbb{Z}_{\\ge 0}\n\\end{aligned}",
+  "rows": [
+   {
+    "kind": "objective",
+    "id": null,
+    "label": "Profit",
+    "math": "\\max\\ Z = 45x + 80y"
+   },
+   {
+    "kind": "constraint",
+    "id": "carpentry",
+    "label": "Carpentry hours",
+    "math": "2x + 5y \\le 160"
+   },
+   {
+    "kind": "constraint",
+    "id": "chair_contract",
+    "label": "Chair contract",
+    "math": "x \\ge 30"
+   },
+   {
+    "kind": "constraint",
+    "id": "table_contract",
+    "label": "Table contract",
+    "math": "y \\ge 25"
+   },
+   {
+    "kind": "domain",
+    "id": null,
+    "label": "",
+    "math": "x,\\ y \\in \\mathbb{Z}_{\\ge 0}"
+   }
+  ]
+ },
+ "solution": {
+  "status": "infeasible",
+  "status_message": "No solution satisfies every constraint",
+  "objective": null,
+  "objective_name": "Profit",
+  "objective_unit": "$",
+  "sense": "maximize",
+  "solver_id": "highs",
+  "solver_name": "HiGHS 1.16.1 (via Pyomo)",
+  "selection_reason": "Auto: every variable is integer, solved with HiGHS branch-and-cut (CP-SAT also fits).",
+  "solve_time_ms": 12.0,
+  "mip_gap": null,
+  "best_bound": null,
+  "problem_class": "IP",
+  "variables": [
+   {
+    "index": 0,
+    "name": "x",
+    "key": [],
+    "label": "x",
+    "title": "Chairs",
+    "unit": "chairs",
+    "domain": "integer",
+    "value": null
+   },
+   {
+    "index": 1,
+    "name": "y",
+    "key": [],
+    "label": "y",
+    "title": "Tables",
+    "unit": "tables",
+    "domain": "integer",
+    "value": null
+   }
+  ],
+  "constraints": [
+   {
+    "index": 0,
+    "id": "carpentry",
+    "key": [],
+    "label": "carpentry",
+    "title": "Carpentry hours",
+    "sense": "<=",
+    "rhs": 160.0,
+    "activity": null,
+    "slack": null,
+    "binding": null
+   },
+   {
+    "index": 1,
+    "id": "chair_contract",
+    "key": [],
+    "label": "chair_contract",
+    "title": "Chair contract",
+    "sense": ">=",
+    "rhs": 30.0,
+    "activity": null,
+    "slack": null,
+    "binding": null
+   },
+   {
+    "index": 2,
+    "id": "table_contract",
+    "key": [],
+    "label": "table_contract",
+    "title": "Table contract",
+    "sense": ">=",
+    "rhs": 25.0,
+    "activity": null,
+    "slack": null,
+    "binding": null
+   }
+  ],
+  "notes": []
+ },
+ "sensitivity": null,
+ "diagnosis": {
+  "kind": "infeasible",
+  "summary": "No plan satisfies every constraint. These 3 constraints cannot all hold at once: Carpentry hours, Chair contract and Table contract. The smallest single change that fixes it: raise Carpentry hours from 160 to 185 hours (+25).",
+  "conflict": [
+   {
+    "index": 0,
+    "id": "carpentry",
+    "key": [],
+    "label": "carpentry",
+    "title": "Carpentry hours",
+    "expression": "2x + 5y \u2264 160",
+    "sense": "<=",
+    "rhs": 160.0,
+    "unit": "hours",
+    "tunable_id": "param:carpentry_hours",
+    "source_text": "The workshop has 160 carpentry hours this week"
+   },
+   {
+    "index": 1,
+    "id": "chair_contract",
+    "key": [],
+    "label": "chair_contract",
+    "title": "Chair contract",
+    "expression": "x \u2265 30",
+    "sense": ">=",
+    "rhs": 30.0,
+    "unit": "chairs",
+    "tunable_id": "param:min_chairs",
+    "source_text": "at least 30 chairs"
+   },
+   {
+    "index": 2,
+    "id": "table_contract",
+    "key": [],
+    "label": "table_contract",
+    "title": "Table contract",
+    "expression": "y \u2265 25",
+    "sense": ">=",
+    "rhs": 25.0,
+    "unit": "tables",
+    "tunable_id": "param:min_tables",
+    "source_text": "25 tables"
+   }
+  ],
+  "conflict_complete": true,
+  "fixes": [
+   {
+    "index": 0,
+    "id": "carpentry",
+    "label": "carpentry",
+    "title": "Carpentry hours",
+    "sense": "<=",
+    "current": 160.0,
+    "required": 185.0,
+    "change": 25.0,
+    "relative": 0.15625,
+    "unit": "hours",
+    "tunable_id": "param:carpentry_hours",
+    "text": "Raise Carpentry hours from 160 to 185 hours (+25)"
+   },
+   {
+    "index": 2,
+    "id": "table_contract",
+    "label": "table_contract",
+    "title": "Table contract",
+    "sense": ">=",
+    "current": 25.0,
+    "required": 20.0,
+    "change": -5.0,
+    "relative": 0.2,
+    "unit": "tables",
+    "tunable_id": "param:min_tables",
+    "text": "Lower Table contract from 25 to 20 tables (\u22125)"
+   },
+   {
+    "index": 1,
+    "id": "chair_contract",
+    "label": "chair_contract",
+    "title": "Chair contract",
+    "sense": ">=",
+    "current": 30.0,
+    "required": 17.0,
+    "change": -13.0,
+    "relative": 0.43333333333333335,
+    "unit": "chairs",
+    "tunable_id": "param:min_chairs",
+    "text": "Lower Chair contract from 30 to 17 chairs (\u221213)"
+   }
+  ],
+  "combined_fix": [],
+  "ray": [],
+  "objective_rate": null,
+  "notes": []
+ },
+ "plot": {
+  "kind": "region",
+  "region": {
+   "x": {
+    "var_index": 0,
+    "label": "x",
+    "title": "Chairs",
+    "unit": "chairs",
+    "integer": true
+   },
+   "y": {
+    "var_index": 1,
+    "label": "y",
+    "title": "Tables",
+    "unit": "tables",
+    "integer": true
+   },
+   "viewport": {
+    "xmin": 0.0,
+    "xmax": 100.0,
+    "ymin": 0.0,
+    "ymax": 40.0
+   },
+   "lines": [
+    {
+     "kind": "constraint",
+     "row_index": 0,
+     "constraint_id": "carpentry",
+     "label": "Carpentry hours",
+     "a": [
+      2.0,
+      5.0
+     ],
+     "b": 160.0,
+     "sense": "<=",
+     "segment": [
+      [
+       0.0,
+       32.0
+      ],
+      [
+       80.0,
+       0.0
+      ]
+     ],
+     "binding": false
+    },
+    {
+     "kind": "constraint",
+     "row_index": 1,
+     "constraint_id": "chair_contract",
+     "label": "Chair contract",
+     "a": [
+      1.0,
+      0.0
+     ],
+     "b": 30.0,
+     "sense": ">=",
+     "segment": [
+      [
+       30.0,
+       0.0
+      ],
+      [
+       30.0,
+       40.0
+      ]
+     ],
+     "binding": false
+    },
+    {
+     "kind": "constraint",
+     "row_index": 2,
+     "constraint_id": "table_contract",
+     "label": "Table contract",
+     "a": [
+      0.0,
+      1.0
+     ],
+     "b": 25.0,
+     "sense": ">=",
+     "segment": [
+      [
+       0.0,
+       25.0
+      ],
+      [
+       100.0,
+       25.0
+      ]
+     ],
+     "binding": false
+    }
+   ],
+   "polygon": [],
+   "region": "empty",
+   "vertices": [],
+   "optimum": null,
+   "objective": {
+    "coefficients": [
+     45.0,
+     80.0
+    ],
+    "value": null,
+    "segment": null
+   },
+   "lattice": null,
+   "fixed": []
+  },
+  "variables": [],
+  "utilization": [],
+  "axes_options": [],
+  "axes": [
+   "x",
+   "y"
+  ]
+ },
+ "tunables": [
+  {
+   "id": "param:carpentry_hours",
+   "kind": "rhs",
+   "label": "Carpentry hours",
+   "unit": "hours",
+   "value": 160.0,
+   "original": 160.0,
+   "min": 0.0,
+   "max": 320.0,
+   "step": 1.0,
+   "integer": true,
+   "target": {
+    "type": "param",
+    "param": "carpentry_hours",
+    "key": []
+   },
+   "constraint_ids": [
+    "carpentry"
+   ]
+  },
+  {
+   "id": "param:min_chairs",
+   "kind": "rhs",
+   "label": "Chair contract",
+   "unit": "chairs",
+   "value": 30.0,
+   "original": 30.0,
+   "min": 0.0,
+   "max": 60.0,
+   "step": 1.0,
+   "integer": true,
+   "target": {
+    "type": "param",
+    "param": "min_chairs",
+    "key": []
+   },
+   "constraint_ids": [
+    "chair_contract"
+   ]
+  },
+  {
+   "id": "param:min_tables",
+   "kind": "rhs",
+   "label": "Table contract",
+   "unit": "tables",
+   "value": 25.0,
+   "original": 25.0,
+   "min": 0.0,
+   "max": 50.0,
+   "step": 1.0,
+   "integer": true,
+   "target": {
+    "type": "param",
+    "param": "min_tables",
+    "key": []
+   },
+   "constraint_ids": [
+    "table_contract"
+   ]
+  },
+  {
+   "id": "param:profit_chair",
+   "kind": "objective",
+   "label": "Profit per chair",
+   "unit": "$/chair",
+   "value": 45.0,
+   "original": 45.0,
+   "min": 0.0,
+   "max": 90.0,
+   "step": 1.0,
+   "integer": true,
+   "target": {
+    "type": "param",
+    "param": "profit_chair",
+    "key": []
+   },
+   "constraint_ids": []
+  },
+  {
+   "id": "param:profit_table",
+   "kind": "objective",
+   "label": "Profit per table",
+   "unit": "$/table",
+   "value": 80.0,
+   "original": 80.0,
+   "min": 0.0,
+   "max": 160.0,
+   "step": 1.0,
+   "integer": true,
+   "target": {
+    "type": "param",
+    "param": "profit_table",
+    "key": []
+   },
+   "constraint_ids": []
+  }
+ ],
+ "ignored_overrides": []
+}

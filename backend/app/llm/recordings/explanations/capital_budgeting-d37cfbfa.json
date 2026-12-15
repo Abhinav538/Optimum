@@ -1,0 +1,130 @@
+{
+  "example_id": "capital_budgeting",
+  "facts_hash": "d37cfbfae926537a",
+  "topic": "solution",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:09:41+00:00",
+  "attempts": 1,
+  "elapsed_ms": 2432.0,
+  "usage": {
+    "input_tokens": 1670,
+    "output_tokens": 178,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2443
+  },
+  "text": "Fund Automation, Solar roof, Fleet electrification and the R&D lab for a total NPV of $260 thousand. New plant and ERP upgrade are left out: both years' budgets are fully spent, and the R&D lab takes the shared site the New plant would need. As rough estimates only, each extra $1 thousand of Year 1 budget would be worth about $1.25 thousand of NPV (up to about $180 thousand), and Year 2 money about $0.50 thousand, but whole projects must still fit.",
+  "facts": {
+    "problem": "Two-year capital budget",
+    "goal": "maximize Total NPV",
+    "objective_unit": "$ thousand",
+    "status": "optimal",
+    "objective_value": "$260 thousand",
+    "decisions": [
+      {
+        "symbol": "fund[Automation]",
+        "name": "Project funded (Automation)",
+        "value": "1",
+        "objective_coefficient": "$90 thousand",
+        "plan_stays_optimal_while_coefficient_is": "at least $72.50 thousand"
+      },
+      {
+        "symbol": "fund[Solar roof]",
+        "name": "Project funded (Solar roof)",
+        "value": "1",
+        "objective_coefficient": "$40 thousand",
+        "plan_stays_optimal_while_coefficient_is": "at most $43.75 thousand"
+      },
+      {
+        "symbol": "fund[Fleet electrification]",
+        "name": "Project funded (Fleet electrification)",
+        "value": "1",
+        "objective_coefficient": "$70 thousand",
+        "plan_stays_optimal_while_coefficient_is": "$53.33 thousand to $75.56 thousand"
+      },
+      {
+        "symbol": "fund[R&D lab]",
+        "name": "Project funded (R&D lab)",
+        "value": "1",
+        "objective_coefficient": "$60 thousand",
+        "plan_stays_optimal_while_coefficient_is": "$47.50 thousand to $65.36 thousand"
+      }
+    ],
+    "decisions_at_zero": 2,
+    "binding_limits": [
+      {
+        "name": "Shared site",
+        "rule": "fund[New plant] + fund[R&D lab] ≤ 1",
+        "limit": "1",
+        "used": "1",
+        "objective_change_if_limit_rises_by_one": "+$10 thousand per unit",
+        "that_change_holds_while_limit_is": "0.75 to 1.46429"
+      },
+      {
+        "name": "Yearly budget (Year 1)",
+        "rule": "50·fund[Automation] + 80·fund[New plant] + 30·fund[ERP upgrade] + 35·fund[Solar roof] + 40·fund[Fleet electrification] + 20·fund[R&D lab] ≤ 150",
+        "limit": "$150 thousand",
+        "used": "$150 thousand",
+        "objective_change_if_limit_rises_by_one": "+$1.25 thousand per $ thousand",
+        "that_change_holds_while_limit_is": "$130 thousand to $180 thousand"
+      },
+      {
+        "name": "Yearly budget (Year 2)",
+        "rule": "20·fund[Automation] + 60·fund[New plant] + 20·fund[ERP upgrade] + 40·fund[Fleet electrification] + 50·fund[R&D lab] ≤ 120",
+        "limit": "$120 thousand",
+        "used": "$120 thousand",
+        "objective_change_if_limit_rises_by_one": "+$0.50 thousand per $ thousand",
+        "that_change_holds_while_limit_is": "$98.33 thousand to $131.67 thousand"
+      },
+      {
+        "name": "ERP needs automation",
+        "rule": "fund[ERP upgrade] − fund[Automation] ≤ 0",
+        "limit": "0",
+        "used": "0",
+        "objective_change_if_limit_rises_by_one": "$0 thousand per unit",
+        "that_change_holds_while_limit_is": "at least 0"
+      }
+    ],
+    "limits_with_room": [],
+    "about_these_values": "Every variable is integer, so these numbers come from the LP relaxation (integrality dropped). Its optimum (277.5) differs from the integer optimum (260), so treat them as indicative only. The optimum is degenerate: some shadow prices are one valid choice among several.",
+    "parameters": [
+      {
+        "name": "Capital budget (Year 1)",
+        "value": "$150 thousand"
+      },
+      {
+        "name": "Capital budget (Year 2)",
+        "value": "$120 thousand"
+      },
+      {
+        "name": "Shared site",
+        "value": "1"
+      },
+      {
+        "name": "Net present value (Automation)",
+        "value": "$90 thousand"
+      },
+      {
+        "name": "Net present value (New plant)",
+        "value": "$140 thousand"
+      },
+      {
+        "name": "Net present value (ERP upgrade)",
+        "value": "$50 thousand"
+      },
+      {
+        "name": "Net present value (Solar roof)",
+        "value": "$40 thousand"
+      },
+      {
+        "name": "Net present value (Fleet electrification)",
+        "value": "$70 thousand"
+      },
+      {
+        "name": "Net present value (R&D lab)",
+        "value": "$60 thousand"
+      }
+    ]
+  }
+}

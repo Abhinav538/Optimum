@@ -1,0 +1,227 @@
+{
+  "example_id": "portfolio",
+  "prompt": "Invest $500,000 across five funds to maximize expected annual return. Expected returns are 4% for Treasury bonds, 5.5% for corporate bonds, 7% for dividend stocks, 9% for growth stocks and 8% for a real estate fund, and their risk scores are 1, 2, 3, 5 and 4. The whole amount must be invested, with no more than 35% of it in any single fund, at least 30% in bonds (Treasury plus corporate), and a weighted average risk score of at most 3.",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "high",
+  "recorded_at": "2026-12-14T19:03:17Z",
+  "attempts": 1,
+  "elapsed_ms": 11723.0,
+  "usage": {
+    "input_tokens": 182,
+    "output_tokens": 1529,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 9307
+  },
+  "output": {
+    "kind": "model",
+    "message": "",
+    "model": {
+      "name": "Fund allocation",
+      "summary": "Decide how much of the $500,000 to put in each of five funds to maximize expected annual return within diversification, bond and risk limits.",
+      "sets": [
+        {
+          "name": "Funds",
+          "label": "Funds",
+          "elements": [
+            "Treasury bonds",
+            "Corporate bonds",
+            "Dividend stocks",
+            "Growth stocks",
+            "Real estate fund"
+          ]
+        }
+      ],
+      "parameters": [
+        {
+          "name": "budget",
+          "label": "Amount to invest",
+          "unit": "$",
+          "index_sets": [],
+          "value": 500000,
+          "entries": [],
+          "source_text": "$500,000"
+        },
+        {
+          "name": "exp_return",
+          "label": "Expected annual return",
+          "unit": "fraction",
+          "index_sets": [
+            "Funds"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Treasury bonds"
+              ],
+              "value": 0.04
+            },
+            {
+              "key": [
+                "Corporate bonds"
+              ],
+              "value": 0.055
+            },
+            {
+              "key": [
+                "Dividend stocks"
+              ],
+              "value": 0.07
+            },
+            {
+              "key": [
+                "Growth stocks"
+              ],
+              "value": 0.09
+            },
+            {
+              "key": [
+                "Real estate fund"
+              ],
+              "value": 0.08
+            }
+          ],
+          "source_text": "Expected returns are 4% for Treasury bonds, 5.5% for corporate bonds, 7% for dividend stocks, 9% for growth stocks and 8% for a real estate fund"
+        },
+        {
+          "name": "risk_score",
+          "label": "Risk score",
+          "unit": "",
+          "index_sets": [
+            "Funds"
+          ],
+          "value": null,
+          "entries": [
+            {
+              "key": [
+                "Treasury bonds"
+              ],
+              "value": 1
+            },
+            {
+              "key": [
+                "Corporate bonds"
+              ],
+              "value": 2
+            },
+            {
+              "key": [
+                "Dividend stocks"
+              ],
+              "value": 3
+            },
+            {
+              "key": [
+                "Growth stocks"
+              ],
+              "value": 5
+            },
+            {
+              "key": [
+                "Real estate fund"
+              ],
+              "value": 4
+            }
+          ],
+          "source_text": "their risk scores are 1, 2, 3, 5 and 4"
+        },
+        {
+          "name": "max_share",
+          "label": "Maximum share per fund",
+          "unit": "fraction",
+          "index_sets": [],
+          "value": 0.35,
+          "entries": [],
+          "source_text": "no more than 35%"
+        },
+        {
+          "name": "min_bond_share",
+          "label": "Minimum bond share",
+          "unit": "fraction",
+          "index_sets": [],
+          "value": 0.3,
+          "entries": [],
+          "source_text": "at least 30% in bonds"
+        },
+        {
+          "name": "max_avg_risk",
+          "label": "Maximum average risk score",
+          "unit": "",
+          "index_sets": [],
+          "value": 3,
+          "entries": [],
+          "source_text": "weighted average risk score of at most 3"
+        }
+      ],
+      "variables": [
+        {
+          "name": "invest",
+          "label": "Amount invested",
+          "unit": "$",
+          "index_sets": [
+            "Funds"
+          ],
+          "domain": "continuous",
+          "nonnegative": true
+        }
+      ],
+      "objective": {
+        "sense": "maximize",
+        "name": "Expected annual return",
+        "unit": "$",
+        "expression": "sum(f in Funds: exp_return[f] * invest[f])"
+      },
+      "constraints": [
+        {
+          "id": "full_investment",
+          "name": "Amount to invest",
+          "forall": "",
+          "lhs": "sum(f in Funds: invest[f])",
+          "sense": "==",
+          "rhs": "budget",
+          "explanation": "All $500,000 must be invested across the five funds.",
+          "source_text": "The whole amount must be invested"
+        },
+        {
+          "id": "fund_cap",
+          "name": "Maximum share per fund",
+          "forall": "f in Funds",
+          "lhs": "invest[f]",
+          "sense": "<=",
+          "rhs": "max_share * budget",
+          "explanation": "No single fund may receive more than 35% of the $500,000, i.e. $175,000.",
+          "source_text": "no more than 35% of it in any single fund"
+        },
+        {
+          "id": "bond_min",
+          "name": "Minimum bond share",
+          "forall": "",
+          "lhs": "invest['Treasury bonds'] + invest['Corporate bonds']",
+          "sense": ">=",
+          "rhs": "min_bond_share * budget",
+          "explanation": "Treasury and corporate bonds together must hold at least 30% of the $500,000, i.e. $150,000.",
+          "source_text": "at least 30% in bonds (Treasury plus corporate)"
+        },
+        {
+          "id": "risk_limit",
+          "name": "Maximum average risk score",
+          "forall": "",
+          "lhs": "sum(f in Funds: risk_score[f] * invest[f])",
+          "sense": "<=",
+          "rhs": "max_avg_risk * budget",
+          "explanation": "The dollar-weighted average risk score (scores 1, 2, 3, 5 and 4) must not exceed 3.",
+          "source_text": "a weighted average risk score of at most 3"
+        }
+      ],
+      "assumptions": [
+        "Any dollar amount can be invested in each fund (amounts are divisible).",
+        "Percentage limits are measured against the full $500,000, which is all invested.",
+        "The weighted average risk score is weighted by dollars invested in each fund.",
+        "Expected returns are fixed and do not depend on the amount invested."
+      ],
+      "missing_info": []
+    }
+  },
+  "repaired_issues": []
+}

@@ -1,0 +1,65 @@
+{
+  "id": "facility_location",
+  "title": "Facility location",
+  "category": "Logistics",
+  "tags": ["MILP", "fixed costs", "24 variables", "network"],
+  "prompt": "A retailer is choosing which of four candidate distribution centers to open. Columbus would cost $120,000 a year to run and can handle 9,000 pallets a year; Memphis $100,000 and 8,000 pallets; Reno $90,000 and 6,000 pallets; Dallas $110,000 and 7,000 pallets. Five markets need pallets each year: New York 4,000, Chicago 3,000, Atlanta 3,500, Los Angeles 4,500 and Houston 2,500. Shipping costs per pallet are: from Columbus $8 to New York, $5 to Chicago, $9 to Atlanta, $30 to Los Angeles and $17 to Houston; from Memphis $14, $8, $6, $26 and $9; from Reno $32, $24, $30, $7 and $22; from Dallas $21, $13, $12, $19 and $4. Only open centers can ship. Which centers should open, and how should the markets be supplied, to minimize total yearly cost?",
+  "expected": {
+    "status": "optimal",
+    "objective": 432000,
+    "values": {
+      "open[Columbus]": 1,
+      "open[Memphis]": 1,
+      "open[Reno]": 1,
+      "open[Dallas]": 0,
+      "ship[Columbus, New York]": 4000,
+      "ship[Columbus, Chicago]": 3000,
+      "ship[Memphis, Atlanta]": 3500,
+      "ship[Memphis, Houston]": 2500,
+      "ship[Reno, Los Angeles]": 4500
+    },
+    "reference": "Hand-built instance; checked by solving the shipping LP for each of the 5 sets of centers with enough capacity: Columbus, Memphis and Reno is the unique best."
+  },
+  "ir": {
+    "ir_version": "1.0",
+    "name": "Distribution center location",
+    "summary": "Decide which distribution centers to open and how many pallets each ships to each market, so every market is supplied at the lowest total of running and shipping costs.",
+    "sets": [
+      {"name": "Centers", "label": "Distribution centers", "elements": ["Columbus", "Memphis", "Reno", "Dallas"]},
+      {"name": "Markets", "label": "Markets", "elements": ["New York", "Chicago", "Atlanta", "Los Angeles", "Houston"]}
+    ],
+    "parameters": [
+      {"name": "fixed_cost", "label": "Yearly running cost", "unit": "$", "index_sets": ["Centers"], "value": null,
+       "entries": [{"key": ["Columbus"], "value": 120000}, {"key": ["Memphis"], "value": 100000}, {"key": ["Reno"], "value": 90000}, {"key": ["Dallas"], "value": 110000}],
+       "default": null, "source_text": "Columbus would cost $120,000 a year to run"},
+      {"name": "capacity", "label": "Yearly capacity", "unit": "pallets", "index_sets": ["Centers"], "value": null,
+       "entries": [{"key": ["Columbus"], "value": 9000}, {"key": ["Memphis"], "value": 8000}, {"key": ["Reno"], "value": 6000}, {"key": ["Dallas"], "value": 7000}],
+       "default": null, "source_text": "can handle 9,000 pallets a year"},
+      {"name": "demand", "label": "Yearly demand", "unit": "pallets", "index_sets": ["Markets"], "value": null,
+       "entries": [{"key": ["New York"], "value": 4000}, {"key": ["Chicago"], "value": 3000}, {"key": ["Atlanta"], "value": 3500}, {"key": ["Los Angeles"], "value": 4500}, {"key": ["Houston"], "value": 2500}],
+       "default": null, "source_text": "New York 4,000, Chicago 3,000, Atlanta 3,500, Los Angeles 4,500 and Houston 2,500"},
+      {"name": "ship_cost", "label": "Shipping cost", "unit": "$/pallet", "index_sets": ["Centers", "Markets"], "value": null,
+       "entries": [
+         {"key": ["Columbus", "New York"], "value": 8}, {"key": ["Columbus", "Chicago"], "value": 5}, {"key": ["Columbus", "Atlanta"], "value": 9}, {"key": ["Columbus", "Los Angeles"], "value": 30}, {"key": ["Columbus", "Houston"], "value": 17},
+         {"key": ["Memphis", "New York"], "value": 14}, {"key": ["Memphis", "Chicago"], "value": 8}, {"key": ["Memphis", "Atlanta"], "value": 6}, {"key": ["Memphis", "Los Angeles"], "value": 26}, {"key": ["Memphis", "Houston"], "value": 9},
+         {"key": ["Reno", "New York"], "value": 32}, {"key": ["Reno", "Chicago"], "value": 24}, {"key": ["Reno", "Atlanta"], "value": 30}, {"key": ["Reno", "Los Angeles"], "value": 7}, {"key": ["Reno", "Houston"], "value": 22},
+         {"key": ["Dallas", "New York"], "value": 21}, {"key": ["Dallas", "Chicago"], "value": 13}, {"key": ["Dallas", "Atlanta"], "value": 12}, {"key": ["Dallas", "Los Angeles"], "value": 19}, {"key": ["Dallas", "Houston"], "value": 4}
+       ],
+       "default": null, "source_text": "Shipping costs per pallet are"}
+    ],
+    "variables": [
+      {"name": "open", "label": "Center open", "unit": null, "index_sets": ["Centers"], "domain": "binary", "lower_bound": 0, "upper_bound": 1},
+      {"name": "ship", "label": "Pallets shipped", "unit": "pallets", "index_sets": ["Centers", "Markets"], "domain": "continuous", "lower_bound": 0, "upper_bound": null}
+    ],
+    "objective": {"sense": "minimize", "name": "Total yearly cost", "unit": "$",
+                  "expression": "sum(c in Centers: fixed_cost[c] * open[c]) + sum(c in Centers, m in Markets: ship_cost[c,m] * ship[c,m])"},
+    "constraints": [
+      {"id": "demand_met", "name": "Market demand", "forall": "m in Markets", "lhs": "sum(c in Centers: ship[c,m])", "sense": ">=", "rhs": "demand[m]",
+       "explanation": "Each market must receive all the pallets it needs each year.", "source_text": "Five markets need pallets each year"},
+      {"id": "open_capacity", "name": "Capacity of open centers", "forall": "c in Centers", "lhs": "sum(m in Markets: ship[c,m])", "sense": "<=", "rhs": "capacity[c] * open[c]",
+       "explanation": "A center ships nothing unless it is open, and an open center ships at most its yearly capacity.", "source_text": "Only open centers can ship"}
+    ],
+    "assumptions": ["A market can be supplied by more than one center.", "Running and shipping costs are the only costs."],
+    "missing_info": []
+  }
+}

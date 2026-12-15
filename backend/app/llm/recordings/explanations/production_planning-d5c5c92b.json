@@ -1,0 +1,195 @@
+{
+  "example_id": "production_planning",
+  "facts_hash": "d5c5c92b0edc9bd0",
+  "topic": "solution",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:07:29+00:00",
+  "attempts": 1,
+  "elapsed_ms": 2700.0,
+  "usage": {
+    "input_tokens": 2502,
+    "output_tokens": 162,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2443
+  },
+  "text": "Run regular time at its full 450 bikes in January, February and March, and build 400 in April. Add 50 overtime bikes in March, and carry 150 bikes into February and 100 into March. Total cost is $366,750. Regular-time capacity in the first three months is what holds cost down. By estimate, one more bike of March capacity would save about $60, February $45 and January $30, within roughly 400 to 500 bikes. April's regular time and most overtime have room to spare.",
+  "facts": {
+    "problem": "Bicycle production plan January to April",
+    "goal": "minimize Total production and storage cost",
+    "objective_unit": "$",
+    "status": "optimal",
+    "objective_value": "$366,750",
+    "decisions": [
+      {
+        "symbol": "reg[January]",
+        "name": "Bikes built on regular time (January)",
+        "value": "450 bikes",
+        "objective_coefficient": "$200 per bike",
+        "plan_stays_optimal_while_coefficient_is": "at most $230 per bike"
+      },
+      {
+        "symbol": "reg[February]",
+        "name": "Bikes built on regular time (February)",
+        "value": "450 bikes",
+        "objective_coefficient": "$200 per bike",
+        "plan_stays_optimal_while_coefficient_is": "at most $245 per bike"
+      },
+      {
+        "symbol": "reg[March]",
+        "name": "Bikes built on regular time (March)",
+        "value": "450 bikes",
+        "objective_coefficient": "$200 per bike",
+        "plan_stays_optimal_while_coefficient_is": "at most $260 per bike"
+      },
+      {
+        "symbol": "reg[April]",
+        "name": "Bikes built on regular time (April)",
+        "value": "400 bikes",
+        "objective_coefficient": "$200 per bike",
+        "plan_stays_optimal_while_coefficient_is": "-$15 per bike to $260 per bike"
+      },
+      {
+        "symbol": "ot[March]",
+        "name": "Bikes built on overtime (March)",
+        "value": "50 bikes",
+        "objective_coefficient": "$260 per bike",
+        "plan_stays_optimal_while_coefficient_is": "$230 per bike to $275 per bike"
+      },
+      {
+        "symbol": "inv[January]",
+        "name": "Bikes in storage at end of month (January)",
+        "value": "150 bikes",
+        "objective_coefficient": "$15 per bike",
+        "plan_stays_optimal_while_coefficient_is": "-$15 per bike to $45 per bike"
+      },
+      {
+        "symbol": "inv[February]",
+        "name": "Bikes in storage at end of month (February)",
+        "value": "100 bikes",
+        "objective_coefficient": "$15 per bike",
+        "plan_stays_optimal_while_coefficient_is": "$0 per bike to $45 per bike"
+      }
+    ],
+    "decisions_at_zero": 5,
+    "binding_limits": [
+      {
+        "name": "Meet demand on time (March)",
+        "rule": "inv[February] + reg[March] + ot[March] − inv[March] = 600",
+        "limit": "600",
+        "used": "600",
+        "objective_change_if_limit_rises_by_one": "+$260 per unit",
+        "that_change_holds_while_limit_is": "550 to 650"
+      },
+      {
+        "name": "Meet demand on time (February)",
+        "rule": "inv[January] + reg[February] + ot[February] − inv[February] = 500",
+        "limit": "500",
+        "used": "500",
+        "objective_change_if_limit_rises_by_one": "+$245 per unit",
+        "that_change_holds_while_limit_is": "450 to 550"
+      },
+      {
+        "name": "Meet demand on time (January)",
+        "rule": "reg[January] + ot[January] − inv[January] = 300",
+        "limit": "300",
+        "used": "300",
+        "objective_change_if_limit_rises_by_one": "+$230 per unit",
+        "that_change_holds_while_limit_is": "250 to 350"
+      },
+      {
+        "name": "Meet demand on time (April)",
+        "rule": "inv[March] + reg[April] + ot[April] − inv[April] = 400",
+        "limit": "400",
+        "used": "400",
+        "objective_change_if_limit_rises_by_one": "+$200 per unit",
+        "that_change_holds_while_limit_is": "0 to 450"
+      },
+      {
+        "name": "Regular-time capacity (March)",
+        "rule": "reg[March] ≤ 450",
+        "limit": "450 bikes/month",
+        "used": "450 bikes/month",
+        "objective_change_if_limit_rises_by_one": "-$60 per bikes/month",
+        "that_change_holds_while_limit_is": "400 bikes/month to 500 bikes/month"
+      },
+      {
+        "name": "Regular-time capacity (February)",
+        "rule": "reg[February] ≤ 450",
+        "limit": "450 bikes/month",
+        "used": "450 bikes/month",
+        "objective_change_if_limit_rises_by_one": "-$45 per bikes/month",
+        "that_change_holds_while_limit_is": "400 bikes/month to 500 bikes/month"
+      },
+      {
+        "name": "Regular-time capacity (January)",
+        "rule": "reg[January] ≤ 450",
+        "limit": "450 bikes/month",
+        "used": "450 bikes/month",
+        "objective_change_if_limit_rises_by_one": "-$30 per bikes/month",
+        "that_change_holds_while_limit_is": "400 bikes/month to 500 bikes/month"
+      }
+    ],
+    "limits_with_room": [
+      {
+        "name": "Regular-time capacity (April)",
+        "rule": "reg[April] ≤ 450",
+        "limit": "450 bikes/month",
+        "used": "400 bikes/month",
+        "margin": "50 bikes/month"
+      },
+      {
+        "name": "Overtime capacity (January)",
+        "rule": "ot[January] ≤ 100",
+        "limit": "100 bikes/month",
+        "used": "0 bikes/month",
+        "margin": "100 bikes/month"
+      },
+      {
+        "name": "Overtime capacity (February)",
+        "rule": "ot[February] ≤ 100",
+        "limit": "100 bikes/month",
+        "used": "0 bikes/month",
+        "margin": "100 bikes/month"
+      },
+      {
+        "name": "Overtime capacity (March)",
+        "rule": "ot[March] ≤ 100",
+        "limit": "100 bikes/month",
+        "used": "50 bikes/month",
+        "margin": "50 bikes/month"
+      },
+      {
+        "name": "Overtime capacity (April)",
+        "rule": "ot[April] ≤ 100",
+        "limit": "100 bikes/month",
+        "used": "0 bikes/month",
+        "margin": "100 bikes/month"
+      }
+    ],
+    "about_these_values": "Every variable is integer, so these numbers come from the LP relaxation (integrality dropped). It reaches the same optimum (366,750), so they describe the integer model near this solution.",
+    "parameters": [
+      {
+        "name": "Regular-time capacity",
+        "value": "450 bikes/month"
+      },
+      {
+        "name": "Overtime capacity",
+        "value": "100 bikes/month"
+      },
+      {
+        "name": "Cost per bike on regular time",
+        "value": "$200 per bike"
+      },
+      {
+        "name": "Cost per bike on overtime",
+        "value": "$260 per bike"
+      },
+      {
+        "name": "Storage cost per bike per month",
+        "value": "$15 per bike-month"
+      }
+    ]
+  }
+}

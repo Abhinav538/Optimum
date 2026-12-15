@@ -1,0 +1,41 @@
+{
+  "id": "infeasible_production",
+  "title": "Infeasible contracts",
+  "category": "Diagnosis",
+  "tags": ["infeasible", "integer", "2 variables"],
+  "prompt": "A workshop makes chairs and tables. Each chair earns $45 profit and takes 2 hours of carpentry; each table earns $80 and takes 5 hours. The workshop has 160 carpentry hours this week. Contracts require at least 30 chairs and 25 tables. Maximize profit.",
+  "expected": {
+    "status": "infeasible",
+    "reference": "The contracts alone need 2*30 + 5*25 = 185 carpentry hours, but only 160 are available."
+  },
+  "ir": {
+    "ir_version": "1.0",
+    "name": "Workshop contracts",
+    "summary": "Choose how many chairs and tables to build to maximize profit while meeting both contracts within the carpentry hours available.",
+    "sets": [],
+    "parameters": [
+      {"name": "profit_chair", "label": "Profit per chair", "unit": "$/chair", "index_sets": [], "value": 45, "entries": [], "default": null, "source_text": "Each chair earns $45 profit"},
+      {"name": "profit_table", "label": "Profit per table", "unit": "$/table", "index_sets": [], "value": 80, "entries": [], "default": null, "source_text": "each table earns $80"},
+      {"name": "hours_chair", "label": "Carpentry hours per chair", "unit": "hours/chair", "index_sets": [], "value": 2, "entries": [], "default": null, "source_text": "takes 2 hours of carpentry"},
+      {"name": "hours_table", "label": "Carpentry hours per table", "unit": "hours/table", "index_sets": [], "value": 5, "entries": [], "default": null, "source_text": "takes 5 hours"},
+      {"name": "carpentry_hours", "label": "Carpentry hours", "unit": "hours", "index_sets": [], "value": 160, "entries": [], "default": null, "source_text": "160 carpentry hours this week"},
+      {"name": "min_chairs", "label": "Chair contract", "unit": "chairs", "index_sets": [], "value": 30, "entries": [], "default": null, "source_text": "at least 30 chairs"},
+      {"name": "min_tables", "label": "Table contract", "unit": "tables", "index_sets": [], "value": 25, "entries": [], "default": null, "source_text": "25 tables"}
+    ],
+    "variables": [
+      {"name": "x", "label": "Chairs", "unit": "chairs", "index_sets": [], "domain": "integer", "lower_bound": 0, "upper_bound": null},
+      {"name": "y", "label": "Tables", "unit": "tables", "index_sets": [], "domain": "integer", "lower_bound": 0, "upper_bound": null}
+    ],
+    "objective": {"sense": "maximize", "name": "Profit", "unit": "$", "expression": "profit_chair*x + profit_table*y"},
+    "constraints": [
+      {"id": "carpentry", "name": "Carpentry hours", "forall": null, "lhs": "hours_chair*x + hours_table*y", "sense": "<=", "rhs": "carpentry_hours",
+       "explanation": "Chairs take 2 hours and tables 5 hours of carpentry; together they cannot use more than the 160 hours available.", "source_text": "The workshop has 160 carpentry hours this week"},
+      {"id": "chair_contract", "name": "Chair contract", "forall": null, "lhs": "x", "sense": ">=", "rhs": "min_chairs",
+       "explanation": "At least 30 chairs must be built to meet the chair contract.", "source_text": "at least 30 chairs"},
+      {"id": "table_contract", "name": "Table contract", "forall": null, "lhs": "y", "sense": ">=", "rhs": "min_tables",
+       "explanation": "At least 25 tables must be built to meet the table contract.", "source_text": "25 tables"}
+    ],
+    "assumptions": ["Chairs and tables are built in whole units.", "Carpentry is the only limited resource."],
+    "missing_info": []
+  }
+}

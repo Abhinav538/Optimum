@@ -1,0 +1,144 @@
+{
+ "id": "product_mix",
+ "title": "Product mix",
+ "category": "Production planning",
+ "tags": [
+  "LP",
+  "integer",
+  "2 variables",
+  "reference"
+ ],
+ "prompt": "Maximize factory profit when Product A earns $40 and Product B earns $30 per unit. Product A requires two labor hours and Product B requires one. We can make at most 100 units total and have 160 labor hours.",
+ "expected": {
+  "status": "optimal",
+  "objective": 3600.0,
+  "values": {
+   "x": 60.0,
+   "y": 40.0
+  },
+  "reference": "Worked by hand: both limits bind at the corner x = 60, y = 40, and 40\u00b760 + 30\u00b740 = $3,600 beats every other corner of the feasible region.",
+  "needs_input": [],
+  "inputs": []
+ },
+ "ir": {
+  "ir_version": "1.0",
+  "name": "Factory product mix",
+  "summary": "Choose how many units of Products A and B to make to maximize profit within capacity and labor limits.",
+  "sets": [],
+  "parameters": [
+   {
+    "name": "profit_a",
+    "label": "Profit per unit of Product A",
+    "unit": "$/unit",
+    "index_sets": [],
+    "value": 40,
+    "entries": [],
+    "default": null,
+    "source_text": "Product A earns $40"
+   },
+   {
+    "name": "profit_b",
+    "label": "Profit per unit of Product B",
+    "unit": "$/unit",
+    "index_sets": [],
+    "value": 30,
+    "entries": [],
+    "default": null,
+    "source_text": "Product B earns $30 per unit"
+   },
+   {
+    "name": "labor_a",
+    "label": "Labor hours per unit of Product A",
+    "unit": "hours/unit",
+    "index_sets": [],
+    "value": 2,
+    "entries": [],
+    "default": null,
+    "source_text": "Product A requires two labor hours"
+   },
+   {
+    "name": "labor_b",
+    "label": "Labor hours per unit of Product B",
+    "unit": "hours/unit",
+    "index_sets": [],
+    "value": 1,
+    "entries": [],
+    "default": null,
+    "source_text": "Product B requires one"
+   },
+   {
+    "name": "max_units",
+    "label": "Production capacity",
+    "unit": "units",
+    "index_sets": [],
+    "value": 100,
+    "entries": [],
+    "default": null,
+    "source_text": "at most 100 units total"
+   },
+   {
+    "name": "labor_hours",
+    "label": "Available labor",
+    "unit": "hours",
+    "index_sets": [],
+    "value": 160,
+    "entries": [],
+    "default": null,
+    "source_text": "160 labor hours"
+   }
+  ],
+  "variables": [
+   {
+    "name": "x",
+    "label": "Product A",
+    "unit": "units",
+    "index_sets": [],
+    "domain": "integer",
+    "lower_bound": 0,
+    "upper_bound": null
+   },
+   {
+    "name": "y",
+    "label": "Product B",
+    "unit": "units",
+    "index_sets": [],
+    "domain": "integer",
+    "lower_bound": 0,
+    "upper_bound": null
+   }
+  ],
+  "objective": {
+   "sense": "maximize",
+   "name": "Profit",
+   "unit": "$",
+   "expression": "profit_a*x + profit_b*y"
+  },
+  "constraints": [
+   {
+    "id": "capacity",
+    "name": "Production capacity",
+    "forall": null,
+    "lhs": "x + y",
+    "sense": "<=",
+    "rhs": "max_units",
+    "explanation": "Together, the two products cannot exceed 100 units of production.",
+    "source_text": "We can make at most 100 units total"
+   },
+   {
+    "id": "labor",
+    "name": "Available labor",
+    "forall": null,
+    "lhs": "labor_a*x + labor_b*y",
+    "sense": "<=",
+    "rhs": "labor_hours",
+    "explanation": "Each unit of A uses 2 labor hours and each unit of B uses 1; the total cannot exceed the 160 hours available.",
+    "source_text": "have 160 labor hours"
+   }
+  ],
+  "assumptions": [
+   "Production quantities are whole units.",
+   "Every unit produced can be sold at the stated profit."
+  ],
+  "missing_info": []
+ }
+}

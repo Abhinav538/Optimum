@@ -1,0 +1,145 @@
+{
+  "example_id": "shift_scheduling",
+  "facts_hash": "e4697a4dfcee9b86",
+  "topic": "solution",
+  "requested_model": "claude-opus-5-5",
+  "model": "claude-opus-5-5",
+  "effort": "low",
+  "recorded_at": "2026-12-14T19:07:37+00:00",
+  "attempts": 1,
+  "elapsed_ms": 2461.0,
+  "usage": {
+    "input_tokens": 1976,
+    "output_tokens": 160,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2443
+  },
+  "text": "Hire 23 employees: 7 starting Monday, 4 on Tuesday, 8 on Thursday and 4 on Saturday, with no one starting on other days. Coverage on Monday, Wednesday, Thursday and Saturday is met exactly, so these days drive the headcount. As a rough estimate, each extra person required on one of those days would add about a third of an employee overall. Tuesday and Friday have spare cover, Friday by about 5 people.",
+  "facts": {
+    "problem": "Weekly staffing",
+    "goal": "minimize Employees",
+    "objective_unit": "employees",
+    "status": "optimal",
+    "objective_value": "23 employees",
+    "decisions": [
+      {
+        "symbol": "start[Monday]",
+        "name": "Employees starting (Monday)",
+        "value": "7 employees",
+        "objective_coefficient": "1 employees/employee",
+        "plan_stays_optimal_while_coefficient_is": "0 employees/employee to 1 employees/employee"
+      },
+      {
+        "symbol": "start[Tuesday]",
+        "name": "Employees starting (Tuesday)",
+        "value": "4 employees",
+        "objective_coefficient": "1 employees/employee",
+        "plan_stays_optimal_while_coefficient_is": "exactly 1 employees/employee"
+      },
+      {
+        "symbol": "start[Thursday]",
+        "name": "Employees starting (Thursday)",
+        "value": "8 employees",
+        "objective_coefficient": "1 employees/employee",
+        "plan_stays_optimal_while_coefficient_is": "0 employees/employee to 1.5 employees/employee"
+      },
+      {
+        "symbol": "start[Saturday]",
+        "name": "Employees starting (Saturday)",
+        "value": "4 employees",
+        "objective_coefficient": "1 employees/employee",
+        "plan_stays_optimal_while_coefficient_is": "0 employees/employee to 1.5 employees/employee"
+      }
+    ],
+    "decisions_at_zero": 3,
+    "binding_limits": [
+      {
+        "name": "Daily coverage (Thursday)",
+        "rule": "start[Monday] + start[Tuesday] + start[Wednesday] + start[Thursday] + start[Sunday] ≥ 19",
+        "limit": "19 employees",
+        "used": "19 employees",
+        "objective_change_if_limit_rises_by_one": "+0.333333 employees per employee",
+        "that_change_holds_while_limit_is": "18 employees to 24 employees"
+      },
+      {
+        "name": "Daily coverage (Monday)",
+        "rule": "start[Monday] + start[Thursday] + start[Friday] + start[Saturday] + start[Sunday] ≥ 17",
+        "limit": "17 employees",
+        "used": "17 employees",
+        "objective_change_if_limit_rises_by_one": "+0.333333 employees per employee",
+        "that_change_holds_while_limit_is": "14.5 employees to 17.5 employees"
+      },
+      {
+        "name": "Daily coverage (Wednesday)",
+        "rule": "start[Monday] + start[Tuesday] + start[Wednesday] + start[Saturday] + start[Sunday] ≥ 15",
+        "limit": "15 employees",
+        "used": "15 employees",
+        "objective_change_if_limit_rises_by_one": "+0.333333 employees per employee",
+        "that_change_holds_while_limit_is": "14 employees to 26 employees"
+      },
+      {
+        "name": "Daily coverage (Saturday)",
+        "rule": "start[Tuesday] + start[Wednesday] + start[Thursday] + start[Friday] + start[Saturday] ≥ 16",
+        "limit": "16 employees",
+        "used": "16 employees",
+        "objective_change_if_limit_rises_by_one": "+0.333333 employees per employee",
+        "that_change_holds_while_limit_is": "13.5 employees to 16.5 employees"
+      },
+      {
+        "name": "Daily coverage (Sunday)",
+        "rule": "start[Wednesday] + start[Thursday] + start[Friday] + start[Saturday] + start[Sunday] ≥ 11",
+        "limit": "11 employees",
+        "used": "11 employees",
+        "objective_change_if_limit_rises_by_one": "0 employees per employee",
+        "that_change_holds_while_limit_is": "10.6667 employees to 12.6667 employees"
+      }
+    ],
+    "limits_with_room": [
+      {
+        "name": "Daily coverage (Tuesday)",
+        "rule": "start[Monday] + start[Tuesday] + start[Friday] + start[Saturday] + start[Sunday] ≥ 13",
+        "limit": "13 employees",
+        "used": "14.6667 employees",
+        "margin": "1.66667 employees"
+      },
+      {
+        "name": "Daily coverage (Friday)",
+        "rule": "start[Monday] + start[Tuesday] + start[Wednesday] + start[Thursday] + start[Friday] ≥ 14",
+        "limit": "14 employees",
+        "used": "19 employees",
+        "margin": "5 employees"
+      }
+    ],
+    "about_these_values": "Every variable is integer, so these numbers come from the LP relaxation (integrality dropped). Its optimum (22.3333) differs from the integer optimum (23), so treat them as indicative only.",
+    "parameters": [
+      {
+        "name": "Employees needed (Monday)",
+        "value": "17 employees"
+      },
+      {
+        "name": "Employees needed (Tuesday)",
+        "value": "13 employees"
+      },
+      {
+        "name": "Employees needed (Wednesday)",
+        "value": "15 employees"
+      },
+      {
+        "name": "Employees needed (Thursday)",
+        "value": "19 employees"
+      },
+      {
+        "name": "Employees needed (Friday)",
+        "value": "14 employees"
+      },
+      {
+        "name": "Employees needed (Saturday)",
+        "value": "16 employees"
+      },
+      {
+        "name": "Employees needed (Sunday)",
+        "value": "11 employees"
+      }
+    ]
+  }
+}
